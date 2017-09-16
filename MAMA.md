@@ -1,5 +1,5 @@
 ## What MAMA does?
-This API returns the MESA adaptive moving average (MAMA) values.  
+This API returns the MESA adaptive moving average (MAMA) values. The related REST API documentation is [here](https://www.alphavantage.co/documentation/#mama)  
 
 ***
 ## Including the MAMA namespace
@@ -40,7 +40,6 @@ To perform a MAMA request you have 2 options:
 
 IAvapiResponse_MAMA Query(string symbol,
 		MAMA_interval interval,
-		int time_period,
 		MAMA_series_type series_type,
 		float fastlimit [OPTIONAL],
 		float slowlimit [OPTIONAL]);
@@ -53,7 +52,6 @@ IAvapiResponse_MAMA Query(string symbol,
 
 IAvapiResponse_MAMA Query(string symbol,
 		string interval,
-		string time_period,
 		string series_type,
 		string fastlimit [OPTIONAL],
 		string slowlimit [OPTIONAL]);
@@ -62,12 +60,11 @@ IAvapiResponse_MAMA Query(string symbol,
 
 ### Parameters
 The parameters below are needed to perform the MAMA request.  
-* **symbol**: The name of the equity of your choice
+* **symbol**: The name of the equity
 * **interval**: The time interval between two consecutive data points in the time series.
-* **time_period**: No description available
-* **series_type**: No description available
-* **fastlimit [OPTIONAL]**: No description available
-* **slowlimit [OPTIONAL]**: No description available
+* **series_type**: The price type in the time series. The types supported are: close, open, high, low
+* **fastlimit [OPTIONAL]**: It is a optional value; positive floats are accepted. By default, fastlimit=0.01
+* **slowlimit [OPTIONAL]**: It is a optional value; positive floats are accepted. By default, slowlimit=0.01
 
 Please notice that the info above are copied from the official alphavantage documentation, that you can find [here](https://www.alphavantage.co/documentation/).  
 
@@ -94,7 +91,7 @@ public enum MAMA_interval
 }
 
 ```  
-**MAMA_series_type**: 
+**MAMA_series_type**: The price type in the time series. The types supported are: close, open, high, low
 ```  
 
 public enum MAMA_series_type
@@ -110,7 +107,7 @@ public enum MAMA_series_type
   
 
 ***
-## MAMA Response?
+## MAMA Response
 The response of a MAMA request is an object that implements the **IAvapiResponse_MAMA** interface.
 ```
 
@@ -129,7 +126,7 @@ public interface IAvapiResponse_MAMA
 ```
 The **IAvapiResponse_MAMA** interface has two members: RowData and Data.
 * **RowData**: represents the json response in string format.
-* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface IAvapiResponse_MAMA_Content.
+* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface **IAvapiResponse_MAMA_Content**.
   
 
 ***
@@ -161,16 +158,12 @@ namespace Avapi
             mama.Query(
                  "MSFT",
                  Const_MAMA.MAMA_interval.n_1min,
-                 10,
                  Const_MAMA.MAMA_series_type.close,
                  0.2f,
                  0.2f);
 
             // Printout the results
+            Console.WriteLine("******** RAW DATA MAMA ********");
             Console.WriteLine(mamaResponse.RowData);
-        }
-    }
-}
 
 ```
-

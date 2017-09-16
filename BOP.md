@@ -1,5 +1,5 @@
 ## What BOP does?
-This API returns the balance of power (BOP) values.  
+This API returns the balance of power (BOP) values. The related REST API documentation is [here](https://www.alphavantage.co/documentation/#bop)  
 
 ***
 ## Including the BOP namespace
@@ -54,7 +54,7 @@ IAvapiResponse_BOP Query(string symbol,
 
 ### Parameters
 The parameters below are needed to perform the BOP request.  
-* **symbol**: The name of the equity of your choice
+* **symbol**: The name of the equity
 * **interval**: The time interval between two consecutive data points in the time series.
 
 Please notice that the info above are copied from the official alphavantage documentation, that you can find [here](https://www.alphavantage.co/documentation/).  
@@ -84,7 +84,7 @@ public enum BOP_interval
   
 
 ***
-## BOP Response?
+## BOP Response
 The response of a BOP request is an object that implements the **IAvapiResponse_BOP** interface.
 ```
 
@@ -103,7 +103,7 @@ public interface IAvapiResponse_BOP
 ```
 The **IAvapiResponse_BOP** interface has two members: RowData and Data.
 * **RowData**: represents the json response in string format.
-* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface IAvapiResponse_BOP_Content.
+* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface **IAvapiResponse_BOP_Content**.
   
 
 ***
@@ -137,10 +137,7 @@ namespace Avapi
                  Const_BOP.BOP_interval.n_1min);
 
             // Printout the results
+            Console.WriteLine("******** RAW DATA BOP ********");
             Console.WriteLine(bopResponse.RowData);
-        }
-    }
-}
 
 ```
-

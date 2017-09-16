@@ -1,5 +1,5 @@
 ## What PLUS_DM does?
-This API returns the plus directional movement (PLUS_DM) values.  
+This API returns the plus directional movement (PLUS_DM) values. The related REST API documentation is [here](https://www.alphavantage.co/documentation/#plusdm)  
 
 ***
 ## Including the PLUS_DM namespace
@@ -56,9 +56,9 @@ IAvapiResponse_PLUS_DM Query(string symbol,
 
 ### Parameters
 The parameters below are needed to perform the PLUS_DM request.  
-* **symbol**: The name of the equity of your choice
+* **symbol**: The name of the equity
 * **interval**: The time interval between two consecutive data points in the time series.
-* **time_period**: No description available
+* **time_period**: Number of data points used to calculate each PLUS_DM value.
 
 Please notice that the info above are copied from the official alphavantage documentation, that you can find [here](https://www.alphavantage.co/documentation/).  
 
@@ -87,7 +87,7 @@ public enum PLUS_DM_interval
   
 
 ***
-## PLUS_DM Response?
+## PLUS_DM Response
 The response of a PLUS_DM request is an object that implements the **IAvapiResponse_PLUS_DM** interface.
 ```
 
@@ -106,7 +106,7 @@ public interface IAvapiResponse_PLUS_DM
 ```
 The **IAvapiResponse_PLUS_DM** interface has two members: RowData and Data.
 * **RowData**: represents the json response in string format.
-* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface IAvapiResponse_PLUS_DM_Content.
+* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface **IAvapiResponse_PLUS_DM_Content**.
   
 
 ***
@@ -141,10 +141,7 @@ namespace Avapi
                  10);
 
             // Printout the results
+            Console.WriteLine("******** RAW DATA PLUS_DM ********");
             Console.WriteLine(plus_dmResponse.RowData);
-        }
-    }
-}
 
 ```
-

@@ -1,5 +1,5 @@
 ## What MIDPRICE does?
-This API returns the midpoint price (MIDPRICE) values. MIDPRICE = (highest high + lowest low)/2  
+This API returns the midpoint price (MIDPRICE) values. MIDPRICE = (highest high + lowest low)/2. The related REST API documentation is [here](https://www.alphavantage.co/documentation/#midprice)  
 
 ***
 ## Including the MIDPRICE namespace
@@ -56,9 +56,9 @@ IAvapiResponse_MIDPRICE Query(string symbol,
 
 ### Parameters
 The parameters below are needed to perform the MIDPRICE request.  
-* **symbol**: The name of the equity of your choice
+* **symbol**: The name of the equity
 * **interval**: The time interval between two consecutive data points in the time series.
-* **time_period**: No description available
+* **time_period**: Number of data points used to calculate each MIDPRICE value.
 
 Please notice that the info above are copied from the official alphavantage documentation, that you can find [here](https://www.alphavantage.co/documentation/).  
 
@@ -87,7 +87,7 @@ public enum MIDPRICE_interval
   
 
 ***
-## MIDPRICE Response?
+## MIDPRICE Response
 The response of a MIDPRICE request is an object that implements the **IAvapiResponse_MIDPRICE** interface.
 ```
 
@@ -106,7 +106,7 @@ public interface IAvapiResponse_MIDPRICE
 ```
 The **IAvapiResponse_MIDPRICE** interface has two members: RowData and Data.
 * **RowData**: represents the json response in string format.
-* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface IAvapiResponse_MIDPRICE_Content.
+* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface **IAvapiResponse_MIDPRICE_Content**.
   
 
 ***
@@ -141,10 +141,7 @@ namespace Avapi
                  10);
 
             // Printout the results
+            Console.WriteLine("******** RAW DATA MIDPRICE ********");
             Console.WriteLine(midpriceResponse.RowData);
-        }
-    }
-}
 
 ```
-

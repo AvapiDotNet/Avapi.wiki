@@ -1,5 +1,5 @@
 ## What HT_DCPERIOD does?
-This API returns the Hilbert transform, dominant cycle period (HT_DCPERIOD) values.  
+This API returns the Hilbert transform, dominant cycle period (HT_DCPERIOD) values. The related REST API documentation is [here](https://www.alphavantage.co/documentation/#htdcperiod)  
 
 ***
 ## Including the HT_DCPERIOD namespace
@@ -56,9 +56,9 @@ IAvapiResponse_HT_DCPERIOD Query(string symbol,
 
 ### Parameters
 The parameters below are needed to perform the HT_DCPERIOD request.  
-* **symbol**: The name of the equity of your choice
+* **symbol**: The name of the equity
 * **interval**: The time interval between two consecutive data points in the time series.
-* **series_type**: No description available
+* **series_type**: The price type in the time series. The types supported are: close, open, high, low
 
 Please notice that the info above are copied from the official alphavantage documentation, that you can find [here](https://www.alphavantage.co/documentation/).  
 
@@ -85,7 +85,7 @@ public enum HT_DCPERIOD_interval
 }
 
 ```  
-**HT_DCPERIOD_series_type**: 
+**HT_DCPERIOD_series_type**: The price type in the time series. The types supported are: close, open, high, low
 ```  
 
 public enum HT_DCPERIOD_series_type
@@ -101,7 +101,7 @@ public enum HT_DCPERIOD_series_type
   
 
 ***
-## HT_DCPERIOD Response?
+## HT_DCPERIOD Response
 The response of a HT_DCPERIOD request is an object that implements the **IAvapiResponse_HT_DCPERIOD** interface.
 ```
 
@@ -120,7 +120,7 @@ public interface IAvapiResponse_HT_DCPERIOD
 ```
 The **IAvapiResponse_HT_DCPERIOD** interface has two members: RowData and Data.
 * **RowData**: represents the json response in string format.
-* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface IAvapiResponse_HT_DCPERIOD_Content.
+* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface **IAvapiResponse_HT_DCPERIOD_Content**.
   
 
 ***
@@ -155,10 +155,7 @@ namespace Avapi
                  Const_HT_DCPERIOD.HT_DCPERIOD_series_type.close);
 
             // Printout the results
+            Console.WriteLine("******** RAW DATA HT_DCPERIOD ********");
             Console.WriteLine(ht_dcperiodResponse.RowData);
-        }
-    }
-}
 
 ```
-

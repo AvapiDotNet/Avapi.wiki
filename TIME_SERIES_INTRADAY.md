@@ -59,7 +59,7 @@ IAvapiResponse_TIME_SERIES_INTRADAY Query(string symbol,
 
 ### Parameters
 The parameters below are needed to perform the TIME_SERIES_INTRADAY request.  
-* **symbol**: The name of the equity of your choice
+* **symbol**: The name of the equity
 * **interval**: The time interval between two consecutive data points in the time series.
 * **outputsize [OPTIONAL]**: It is a optional value; compact and full are accepted with the following specifications: compact returns only the latest 100 data points in the intraday time series; full returns the full-length intraday time series. The "compact" option is recommended if you would like to reduce the data size of each API call.
 * **datatype [OPTIONAL]**: It is a optional value; json and csv are accepted with the following specifications: json returns the intraday time series in JSON format; csv returns the time series as a CSV (comma separated value) file.
@@ -112,7 +112,7 @@ public enum TIME_SERIES_INTRADAY_datatype
   
 
 ***
-## TIME_SERIES_INTRADAY Response?
+## TIME_SERIES_INTRADAY Response
 The response of a TIME_SERIES_INTRADAY request is an object that implements the **IAvapiResponse_TIME_SERIES_INTRADAY** interface.
 ```
 
@@ -131,7 +131,7 @@ public interface IAvapiResponse_TIME_SERIES_INTRADAY
 ```
 The **IAvapiResponse_TIME_SERIES_INTRADAY** interface has two members: RowData and Data.
 * **RowData**: represents the json response in string format.
-* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface IAvapiResponse_TIME_SERIES_INTRADAY_Content.
+* **Data**: It represents the parsed response in an object implementing the interface **IAvapiResponse_TIME_SERIES_INTRADAY_Content**.
   
 
 ***
@@ -167,10 +167,38 @@ namespace Avapi
                  Const_TIME_SERIES_INTRADAY.TIME_SERIES_INTRADAY_datatype.json);
 
             // Printout the results
+            Console.WriteLine("******** RAW DATA TIME_SERIES_INTRADAY ********");
             Console.WriteLine(time_series_intradayResponse.RowData);
+
+            Console.WriteLine("******** STRUCTURED DATA TIME_SERIES_INTRADAY ********");
+            var data = time_series_intradayResponse.Data;
+            if (data.Error)
+            {
+                Console.WriteLine(data.ErrorMessage);
+            }
+            else
+            {
+                Console.WriteLine("Information: " + data.MetaData.Information);
+                Console.WriteLine("Symbol: " + data.MetaData.Symbol);
+                Console.WriteLine("LastRefreshed: " + data.MetaData.LastRefreshed);
+                Console.WriteLine("Interval: " + data.MetaData.Interval);
+                Console.WriteLine("OutputSize: " + data.MetaData.OutputSize);
+                Console.WriteLine("TimeZone: " + data.MetaData.TimeZone);
+                Console.WriteLine("========================");
+                Console.WriteLine("========================");
+                foreach (var timeseries in data.TimeSeries)
+                {
+                    Console.WriteLine("open: " + timeseries.open);
+                    Console.WriteLine("high: " + timeseries.high);
+                    Console.WriteLine("low: " + timeseries.low);
+                    Console.WriteLine("close: " + timeseries.close);
+                    Console.WriteLine("volume: " + timeseries.volume);
+                    Console.WriteLine("DateTime: " + timeseries.DateTime);
+                    Console.WriteLine("========================");
+                }
+            }
         }
     }
 }
 
 ```
-

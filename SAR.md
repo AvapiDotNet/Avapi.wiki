@@ -1,5 +1,5 @@
 ## What SAR does?
-This API returns the parabolic SAR (SAR) values.  
+This API returns the parabolic SAR (SAR) values. The related REST API documentation is [here](https://www.alphavantage.co/documentation/#sar)  
 
 ***
 ## Including the SAR namespace
@@ -58,10 +58,10 @@ IAvapiResponse_SAR Query(string symbol,
 
 ### Parameters
 The parameters below are needed to perform the SAR request.  
-* **symbol**: The name of the equity of your choice
+* **symbol**: The name of the equity
 * **interval**: The time interval between two consecutive data points in the time series.
-* **acceleration [OPTIONAL]**: No description available
-* **maximum [OPTIONAL]**: No description available
+* **acceleration [OPTIONAL]**: The acceleration factor. It is a optional value; positive float are accepted. By default, acceleration=0.01
+* **maximum [OPTIONAL]**: The maximum value for the accelleration. It is a optional value; positive float are accepted. By default, maximum=0.20
 
 Please notice that the info above are copied from the official alphavantage documentation, that you can find [here](https://www.alphavantage.co/documentation/).  
 
@@ -90,7 +90,7 @@ public enum SAR_interval
   
 
 ***
-## SAR Response?
+## SAR Response
 The response of a SAR request is an object that implements the **IAvapiResponse_SAR** interface.
 ```
 
@@ -109,7 +109,7 @@ public interface IAvapiResponse_SAR
 ```
 The **IAvapiResponse_SAR** interface has two members: RowData and Data.
 * **RowData**: represents the json response in string format.
-* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface IAvapiResponse_SAR_Content.
+* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface **IAvapiResponse_SAR_Content**.
   
 
 ***
@@ -145,10 +145,7 @@ namespace Avapi
                  0.2f);
 
             // Printout the results
+            Console.WriteLine("******** RAW DATA SAR ********");
             Console.WriteLine(sarResponse.RowData);
-        }
-    }
-}
 
 ```
-

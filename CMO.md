@@ -1,5 +1,5 @@
 ## What CMO does?
-This API returns the Chande momentum oscillator (CMO) values.  
+This API returns the Chande momentum oscillator (CMO) values. The related REST API documentation is [here](https://www.alphavantage.co/documentation/#cmo)  
 
 ***
 ## Including the CMO namespace
@@ -58,10 +58,10 @@ IAvapiResponse_CMO Query(string symbol,
 
 ### Parameters
 The parameters below are needed to perform the CMO request.  
-* **symbol**: The name of the equity of your choice
+* **symbol**: The name of the equity
 * **interval**: The time interval between two consecutive data points in the time series.
-* **time_period**: No description available
-* **series_type**: No description available
+* **time_period**: Number of data points used to calculate each CMO value.
+* **series_type**: The price type in the time series. The types supported are: close, open, high, low
 
 Please notice that the info above are copied from the official alphavantage documentation, that you can find [here](https://www.alphavantage.co/documentation/).  
 
@@ -88,7 +88,7 @@ public enum CMO_interval
 }
 
 ```  
-**CMO_series_type**: 
+**CMO_series_type**: The price type in the time series. The types supported are: close, open, high, low
 ```  
 
 public enum CMO_series_type
@@ -104,7 +104,7 @@ public enum CMO_series_type
   
 
 ***
-## CMO Response?
+## CMO Response
 The response of a CMO request is an object that implements the **IAvapiResponse_CMO** interface.
 ```
 
@@ -123,7 +123,7 @@ public interface IAvapiResponse_CMO
 ```
 The **IAvapiResponse_CMO** interface has two members: RowData and Data.
 * **RowData**: represents the json response in string format.
-* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface IAvapiResponse_CMO_Content.
+* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface **IAvapiResponse_CMO_Content**.
   
 
 ***
@@ -159,10 +159,7 @@ namespace Avapi
                  Const_CMO.CMO_series_type.close);
 
             // Printout the results
+            Console.WriteLine("******** RAW DATA CMO ********");
             Console.WriteLine(cmoResponse.RowData);
-        }
-    }
-}
 
 ```
-

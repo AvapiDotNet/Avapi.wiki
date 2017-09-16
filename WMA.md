@@ -1,5 +1,5 @@
 ## What WMA does?
-This API returns the weighted moving average (WMA) values.  
+This API returns the weighted moving average (WMA) values. The related REST API documentation is [here](https://www.alphavantage.co/documentation/#wma)  
 
 ***
 ## Including the WMA namespace
@@ -58,10 +58,10 @@ IAvapiResponse_WMA Query(string symbol,
 
 ### Parameters
 The parameters below are needed to perform the WMA request.  
-* **symbol**: The name of the equity of your choice
+* **symbol**: The name of the equity
 * **interval**: The time interval between two consecutive data points in the time series.
-* **time_period**: No description available
-* **series_type**: No description available
+* **time_period**: Number of data points used to calculate each moving average value.
+* **series_type**: The price type in the time series. The types supported are: close, open, high, low
 
 Please notice that the info above are copied from the official alphavantage documentation, that you can find [here](https://www.alphavantage.co/documentation/).  
 
@@ -88,7 +88,7 @@ public enum WMA_interval
 }
 
 ```  
-**WMA_series_type**: 
+**WMA_series_type**: The price type in the time series. The types supported are: close, open, high, low
 ```  
 
 public enum WMA_series_type
@@ -104,7 +104,7 @@ public enum WMA_series_type
   
 
 ***
-## WMA Response?
+## WMA Response
 The response of a WMA request is an object that implements the **IAvapiResponse_WMA** interface.
 ```
 
@@ -123,7 +123,7 @@ public interface IAvapiResponse_WMA
 ```
 The **IAvapiResponse_WMA** interface has two members: RowData and Data.
 * **RowData**: represents the json response in string format.
-* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface IAvapiResponse_WMA_Content.
+* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface **IAvapiResponse_WMA_Content**.
   
 
 ***
@@ -159,10 +159,7 @@ namespace Avapi
                  Const_WMA.WMA_series_type.close);
 
             // Printout the results
+            Console.WriteLine("******** RAW DATA WMA ********");
             Console.WriteLine(wmaResponse.RowData);
-        }
-    }
-}
 
 ```
-

@@ -8,7 +8,7 @@ The request with constants implies the use of different enums:
   
 
 ***
-## SECTOR Response?
+## SECTOR Response
 The response of a SECTOR request is an object that implements the **IAvapiResponse_SECTOR** interface.
 ```
 
@@ -27,7 +27,7 @@ public interface IAvapiResponse_SECTOR
 ```
 The **IAvapiResponse_SECTOR** interface has two members: RowData and Data.
 * **RowData**: represents the json response in string format.
-* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface IAvapiResponse_SECTOR_Content.
+* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface **IAvapiResponse_SECTOR_Content**.
   
 
 ***
@@ -59,10 +59,7 @@ namespace Avapi
             sector.Query();
 
             // Printout the results
+            Console.WriteLine("******** RAW DATA SECTOR ********");
             Console.WriteLine(sectorResponse.RowData);
-        }
-    }
-}
 
 ```
-

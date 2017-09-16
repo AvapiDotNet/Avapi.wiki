@@ -1,5 +1,5 @@
 ## What TRANGE does?
-This API returns the true range (TRANGE) values.  
+This API returns the true range (TRANGE) values. The related REST API documentation is [here](https://www.alphavantage.co/documentation/#trange)  
 
 ***
 ## Including the TRANGE namespace
@@ -54,7 +54,7 @@ IAvapiResponse_TRANGE Query(string symbol,
 
 ### Parameters
 The parameters below are needed to perform the TRANGE request.  
-* **symbol**: The name of the equity of your choice
+* **symbol**: The name of the equity
 * **interval**: The time interval between two consecutive data points in the time series.
 
 Please notice that the info above are copied from the official alphavantage documentation, that you can find [here](https://www.alphavantage.co/documentation/).  
@@ -84,7 +84,7 @@ public enum TRANGE_interval
   
 
 ***
-## TRANGE Response?
+## TRANGE Response
 The response of a TRANGE request is an object that implements the **IAvapiResponse_TRANGE** interface.
 ```
 
@@ -103,7 +103,7 @@ public interface IAvapiResponse_TRANGE
 ```
 The **IAvapiResponse_TRANGE** interface has two members: RowData and Data.
 * **RowData**: represents the json response in string format.
-* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface IAvapiResponse_TRANGE_Content.
+* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface **IAvapiResponse_TRANGE_Content**.
   
 
 ***
@@ -137,10 +137,7 @@ namespace Avapi
                  Const_TRANGE.TRANGE_interval.n_1min);
 
             // Printout the results
+            Console.WriteLine("******** RAW DATA TRANGE ********");
             Console.WriteLine(trangeResponse.RowData);
-        }
-    }
-}
 
 ```
-

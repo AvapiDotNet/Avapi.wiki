@@ -1,5 +1,5 @@
 ## What PPO does?
-This API returns the percentage price oscillator (PPO) values.   
+This API returns the percentage price oscillator (PPO) values. The related REST API documentation is [here](https://www.alphavantage.co/documentation/#ppo)  
 
 ***
 ## Including the PPO namespace
@@ -62,12 +62,12 @@ IAvapiResponse_PPO Query(string symbol,
 
 ### Parameters
 The parameters below are needed to perform the PPO request.  
-* **symbol**: The name of the equity of your choice
+* **symbol**: The name of the equity
 * **interval**: The time interval between two consecutive data points in the time series.
-* **series_type**: No description available
-* **fastperiod [OPTIONAL]**: No description available
-* **slowperiod [OPTIONAL]**: No description available
-* **matype [OPTIONAL]**: No description available
+* **series_type**: The price type in the time series. The types supported are: close, open, high, low
+* **fastperiod [OPTIONAL]**: It is a optional value; positive integers are accepted. By default, fastperiod=12
+* **slowperiod [OPTIONAL]**: It is a optional value; positive integers are accepted. By default, slowperiod=26
+* **matype [OPTIONAL]**: Moving average type, it is a optional value. By default: matype=0, check the Alphavantage documentation for the mapping. 
 
 Please notice that the info above are copied from the official alphavantage documentation, that you can find [here](https://www.alphavantage.co/documentation/).  
 
@@ -95,7 +95,7 @@ public enum PPO_interval
 }
 
 ```  
-**PPO_series_type**: 
+**PPO_series_type**: The price type in the time series. The types supported are: close, open, high, low
 ```  
 
 public enum PPO_series_type
@@ -108,7 +108,7 @@ public enum PPO_series_type
 }
 
 ```  
-**PPO_matype**: 
+**PPO_matype**: Moving average type, it is a optional value. By default: matype=0, check the Alphavantage documentation for the mapping. 
 ```  
 
 public enum PPO_matype
@@ -129,7 +129,7 @@ public enum PPO_matype
   
 
 ***
-## PPO Response?
+## PPO Response
 The response of a PPO request is an object that implements the **IAvapiResponse_PPO** interface.
 ```
 
@@ -148,7 +148,7 @@ public interface IAvapiResponse_PPO
 ```
 The **IAvapiResponse_PPO** interface has two members: RowData and Data.
 * **RowData**: represents the json response in string format.
-* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface IAvapiResponse_PPO_Content.
+* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface **IAvapiResponse_PPO_Content**.
   
 
 ***
@@ -186,10 +186,7 @@ namespace Avapi
                  Const_PPO.PPO_matype.n_0);
 
             // Printout the results
+            Console.WriteLine("******** RAW DATA PPO ********");
             Console.WriteLine(ppoResponse.RowData);
-        }
-    }
-}
 
 ```
-

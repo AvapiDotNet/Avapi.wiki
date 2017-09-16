@@ -1,5 +1,5 @@
 ## What MACDEXT does?
-This API returns the moving average convergence / divergence values with controllable moving average type.  
+This API returns the moving average convergence / divergence values with controllable moving average type. The related REST API documentation is [here](https://www.alphavantage.co/documentation/#macdext)  
 
 ***
 ## Including the MACDEXT namespace
@@ -68,15 +68,15 @@ IAvapiResponse_MACDEXT Query(string symbol,
 
 ### Parameters
 The parameters below are needed to perform the MACDEXT request.  
-* **symbol**: The name of the equity of your choice
+* **symbol**: The name of the equity
 * **interval**: The time interval between two consecutive data points in the time series.
-* **series_type**: No description available
-* **fastperiod [OPTIONAL]**: No description available
-* **slowperiod [OPTIONAL]**: No description available
-* **signalperiod [OPTIONAL]**: No description available
-* **fastmatype [OPTIONAL]**: No description available
-* **slowmatype [OPTIONAL]**: No description available
-* **signalmatype [OPTIONAL]**: No description available
+* **series_type**: The price type in the time series. The types supported are: close, open, high, low
+* **fastperiod [OPTIONAL]**: It is a optional value; positive integers are accepted. By default, fastperiod=12
+* **slowperiod [OPTIONAL]**: It is a optional value; positive integers are accepted. By default, slowperiod=26
+* **signalperiod [OPTIONAL]**: It is a optional value; positive integers are accepted. By default, signalperiod=9
+* **fastmatype [OPTIONAL]**: Moving average type for the faster moving average, it is a optional value. By default: fastmatype=0, check the Alphavantage documentation for the mapping. 
+* **slowmatype [OPTIONAL]**: Moving average type for the slower moving average, it is a optional value. By default: slowmatype=0, check the Alphavantage documentation for the mapping. 
+* **signalmatype [OPTIONAL]**: Moving average type for the signal moving average, it is a optional value. By default: signalmatype=0, check the Alphavantage documentation for the mapping. 
 
 Please notice that the info above are copied from the official alphavantage documentation, that you can find [here](https://www.alphavantage.co/documentation/).  
 
@@ -106,7 +106,7 @@ public enum MACDEXT_interval
 }
 
 ```  
-**MACDEXT_series_type**: 
+**MACDEXT_series_type**: The price type in the time series. The types supported are: close, open, high, low
 ```  
 
 public enum MACDEXT_series_type
@@ -119,7 +119,7 @@ public enum MACDEXT_series_type
 }
 
 ```  
-**MACDEXT_fastmatype**: 
+**MACDEXT_fastmatype**: Moving average type for the faster moving average, it is a optional value. By default: fastmatype=0, check the Alphavantage documentation for the mapping. 
 ```  
 
 public enum MACDEXT_fastmatype
@@ -137,7 +137,7 @@ public enum MACDEXT_fastmatype
 }
 
 ```  
-**MACDEXT_slowmatype**: 
+**MACDEXT_slowmatype**: Moving average type for the slower moving average, it is a optional value. By default: slowmatype=0, check the Alphavantage documentation for the mapping. 
 ```  
 
 public enum MACDEXT_slowmatype
@@ -155,7 +155,7 @@ public enum MACDEXT_slowmatype
 }
 
 ```  
-**MACDEXT_signalmatype**: 
+**MACDEXT_signalmatype**: Moving average type for the signal moving average, it is a optional value. By default: signalmatype=0, check the Alphavantage documentation for the mapping. 
 ```  
 
 public enum MACDEXT_signalmatype
@@ -176,7 +176,7 @@ public enum MACDEXT_signalmatype
   
 
 ***
-## MACDEXT Response?
+## MACDEXT Response
 The response of a MACDEXT request is an object that implements the **IAvapiResponse_MACDEXT** interface.
 ```
 
@@ -195,7 +195,7 @@ public interface IAvapiResponse_MACDEXT
 ```
 The **IAvapiResponse_MACDEXT** interface has two members: RowData and Data.
 * **RowData**: represents the json response in string format.
-* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface IAvapiResponse_MACDEXT_Content.
+* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface **IAvapiResponse_MACDEXT_Content**.
   
 
 ***
@@ -236,10 +236,7 @@ namespace Avapi
                  Const_MACDEXT.MACDEXT_signalmatype.n_0);
 
             // Printout the results
+            Console.WriteLine("******** RAW DATA MACDEXT ********");
             Console.WriteLine(macdextResponse.RowData);
-        }
-    }
-}
 
 ```
-

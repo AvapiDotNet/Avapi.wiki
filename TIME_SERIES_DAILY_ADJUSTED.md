@@ -1,5 +1,5 @@
 ## What TIME_SERIES_DAILY_ADJUSTED does?
-This API returns daily time series (date, daily open, daily high, daily low, daily close, daily split/dividend-adjusted close, daily volume, dividend amount, split coefficient) of the equity specified, covering up to 20 years of historical data. The most recent data point is the current trading day (updated realtime).  
+This API returns daily time series (date, daily open, daily high, daily low, daily close, daily split/dividend-adjusted close, daily volume, dividend amount, split coefficient) of the equity specified, covering up to 20 years of historical data. The most recent data point is the current trading day (updated realtime). The related REST API documentation is [here](https://www.alphavantage.co/documentation/#dailyadj)  
 
 ***
 ## Including the TIME_SERIES_DAILY_ADJUSTED namespace
@@ -56,9 +56,9 @@ IAvapiResponse_TIME_SERIES_DAILY_ADJUSTED Query(string symbol,
 
 ### Parameters
 The parameters below are needed to perform the TIME_SERIES_DAILY_ADJUSTED request.  
-* **symbol**: The name of the equity of your choice
-* **outputsize [OPTIONAL]**: No description available
-* **datatype [OPTIONAL]**: No description available
+* **symbol**: The name of the equity
+* **outputsize [OPTIONAL]**: It is a optional value; compact and full are accepted with the following specifications: ccompact returns only the latest 100 data points; full returns the full-length time series of up to 20 years of historical data. The "compact" option is recommended if you would like to reduce the data size of each API call.
+* **datatype [OPTIONAL]**: It is a optional value; json and csv are accepted with the following specifications: json returns the daily time series in JSON format; csv returns the time series as a CSV (comma separated value) file.
 
 Please notice that the info above are copied from the official alphavantage documentation, that you can find [here](https://www.alphavantage.co/documentation/).  
 
@@ -68,7 +68,7 @@ The request with constants implies the use of different enums:
 * **TIME_SERIES_DAILY_ADJUSTED_outputsize**
 * **TIME_SERIES_DAILY_ADJUSTED_datatype**
 
-**TIME_SERIES_DAILY_ADJUSTED_outputsize**: 
+**TIME_SERIES_DAILY_ADJUSTED_outputsize**: It is a optional value; compact and full are accepted with the following specifications: ccompact returns only the latest 100 data points; full returns the full-length time series of up to 20 years of historical data. The "compact" option is recommended if you would like to reduce the data size of each API call.
 ```  
 
 public enum TIME_SERIES_DAILY_ADJUSTED_outputsize
@@ -79,7 +79,7 @@ public enum TIME_SERIES_DAILY_ADJUSTED_outputsize
 }
 
 ```  
-**TIME_SERIES_DAILY_ADJUSTED_datatype**: 
+**TIME_SERIES_DAILY_ADJUSTED_datatype**: It is a optional value; json and csv are accepted with the following specifications: json returns the daily time series in JSON format; csv returns the time series as a CSV (comma separated value) file.
 ```  
 
 public enum TIME_SERIES_DAILY_ADJUSTED_datatype
@@ -93,7 +93,7 @@ public enum TIME_SERIES_DAILY_ADJUSTED_datatype
   
 
 ***
-## TIME_SERIES_DAILY_ADJUSTED Response?
+## TIME_SERIES_DAILY_ADJUSTED Response
 The response of a TIME_SERIES_DAILY_ADJUSTED request is an object that implements the **IAvapiResponse_TIME_SERIES_DAILY_ADJUSTED** interface.
 ```
 
@@ -112,7 +112,7 @@ public interface IAvapiResponse_TIME_SERIES_DAILY_ADJUSTED
 ```
 The **IAvapiResponse_TIME_SERIES_DAILY_ADJUSTED** interface has two members: RowData and Data.
 * **RowData**: represents the json response in string format.
-* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface IAvapiResponse_TIME_SERIES_DAILY_ADJUSTED_Content.
+* **Data**: It represents the parsed response in an object implementing the interface **IAvapiResponse_TIME_SERIES_DAILY_ADJUSTED_Content**.
   
 
 ***
@@ -147,10 +147,40 @@ namespace Avapi
                  Const_TIME_SERIES_DAILY_ADJUSTED.TIME_SERIES_DAILY_ADJUSTED_datatype.json);
 
             // Printout the results
+            Console.WriteLine("******** RAW DATA TIME_SERIES_DAILY_ADJUSTED ********");
             Console.WriteLine(time_series_daily_adjustedResponse.RowData);
+
+            Console.WriteLine("******** STRUCTURED DATA TIME_SERIES_DAILY_ADJUSTED ********");
+            var data = time_series_daily_adjustedResponse.Data;
+            if (data.Error)
+            {
+                Console.WriteLine(data.ErrorMessage);
+            }
+            else
+            {
+                Console.WriteLine("Information: " + data.MetaData.Information);
+                Console.WriteLine("Symbol: " + data.MetaData.Symbol);
+                Console.WriteLine("LastRefreshed: " + data.MetaData.LastRefreshed);
+                Console.WriteLine("OutputSize: " + data.MetaData.OutputSize);
+                Console.WriteLine("TimeZone: " + data.MetaData.TimeZone);
+                Console.WriteLine("========================");
+                Console.WriteLine("========================");
+                foreach (var timeseries in data.TimeSeries)
+                {
+                    Console.WriteLine("open: " + timeseries.open);
+                    Console.WriteLine("high: " + timeseries.high);
+                    Console.WriteLine("low: " + timeseries.low);
+                    Console.WriteLine("close: " + timeseries.close);
+                    Console.WriteLine("adjustedclose: " + timeseries.adjustedclose);
+                    Console.WriteLine("volume: " + timeseries.volume);
+                    Console.WriteLine("dividendamount: " + timeseries.dividendamount);
+                    Console.WriteLine("splitcoefficient: " + timeseries.splitcoefficient);
+                    Console.WriteLine("DateTime: " + timeseries.DateTime);
+                    Console.WriteLine("========================");
+                }
+            }
         }
     }
 }
 
 ```
-

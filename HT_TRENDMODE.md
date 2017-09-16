@@ -1,5 +1,5 @@
 ## What HT_TRENDMODE does?
-This API returns the Hilbert transform, trend vs cycle mode (HT_TRENDMODE) values.  
+This API returns the Hilbert transform, trend vs cycle mode (HT_TRENDMODE) values. The related REST API documentation is [here](https://www.alphavantage.co/documentation/#httrendmode)  
 
 ***
 ## Including the HT_TRENDMODE namespace
@@ -56,9 +56,9 @@ IAvapiResponse_HT_TRENDMODE Query(string symbol,
 
 ### Parameters
 The parameters below are needed to perform the HT_TRENDMODE request.  
-* **symbol**: The name of the equity of your choice
+* **symbol**: The name of the equity
 * **interval**: The time interval between two consecutive data points in the time series.
-* **series_type**: No description available
+* **series_type**: The price type in the time series. The types supported are: close, open, high, low
 
 Please notice that the info above are copied from the official alphavantage documentation, that you can find [here](https://www.alphavantage.co/documentation/).  
 
@@ -85,7 +85,7 @@ public enum HT_TRENDMODE_interval
 }
 
 ```  
-**HT_TRENDMODE_series_type**: 
+**HT_TRENDMODE_series_type**: The price type in the time series. The types supported are: close, open, high, low
 ```  
 
 public enum HT_TRENDMODE_series_type
@@ -101,7 +101,7 @@ public enum HT_TRENDMODE_series_type
   
 
 ***
-## HT_TRENDMODE Response?
+## HT_TRENDMODE Response
 The response of a HT_TRENDMODE request is an object that implements the **IAvapiResponse_HT_TRENDMODE** interface.
 ```
 
@@ -120,7 +120,7 @@ public interface IAvapiResponse_HT_TRENDMODE
 ```
 The **IAvapiResponse_HT_TRENDMODE** interface has two members: RowData and Data.
 * **RowData**: represents the json response in string format.
-* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface IAvapiResponse_HT_TRENDMODE_Content.
+* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface **IAvapiResponse_HT_TRENDMODE_Content**.
   
 
 ***
@@ -155,10 +155,7 @@ namespace Avapi
                  Const_HT_TRENDMODE.HT_TRENDMODE_series_type.close);
 
             // Printout the results
+            Console.WriteLine("******** RAW DATA HT_TRENDMODE ********");
             Console.WriteLine(ht_trendmodeResponse.RowData);
-        }
-    }
-}
 
 ```
-

@@ -1,5 +1,5 @@
 ## What ULTOSC does?
-This API returns the ultimate oscillator (ULTOSC) values.  
+This API returns the ultimate oscillator (ULTOSC) values. The related REST API documentation is [here](https://www.alphavantage.co/documentation/#ultosc)  
 
 ***
 ## Including the ULTOSC namespace
@@ -60,11 +60,11 @@ IAvapiResponse_ULTOSC Query(string symbol,
 
 ### Parameters
 The parameters below are needed to perform the ULTOSC request.  
-* **symbol**: The name of the equity of your choice
+* **symbol**: The name of the equity
 * **interval**: The time interval between two consecutive data points in the time series.
-* **timeperiod1 [OPTIONAL]**: No description available
-* **timeperiod2 [OPTIONAL]**: No description available
-* **timeperiod3 [OPTIONAL]**: No description available
+* **timeperiod1 [OPTIONAL]**: The first time period for the indicator. It is a optional value; positive integers are accepted. By default, timeperiod1=7
+* **timeperiod2 [OPTIONAL]**: The second time period for the indicator. It is a optional value; positive integers are accepted. By default, timeperiod2=14
+* **timeperiod3 [OPTIONAL]**: The third time period for the indicator. It is a optional value; positive integers are accepted. By default, timeperiod3=28
 
 Please notice that the info above are copied from the official alphavantage documentation, that you can find [here](https://www.alphavantage.co/documentation/).  
 
@@ -93,7 +93,7 @@ public enum ULTOSC_interval
   
 
 ***
-## ULTOSC Response?
+## ULTOSC Response
 The response of a ULTOSC request is an object that implements the **IAvapiResponse_ULTOSC** interface.
 ```
 
@@ -112,7 +112,7 @@ public interface IAvapiResponse_ULTOSC
 ```
 The **IAvapiResponse_ULTOSC** interface has two members: RowData and Data.
 * **RowData**: represents the json response in string format.
-* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface IAvapiResponse_ULTOSC_Content.
+* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface **IAvapiResponse_ULTOSC_Content**.
   
 
 ***
@@ -149,10 +149,7 @@ namespace Avapi
                  10);
 
             // Printout the results
+            Console.WriteLine("******** RAW DATA ULTOSC ********");
             Console.WriteLine(ultoscResponse.RowData);
-        }
-    }
-}
 
 ```
-

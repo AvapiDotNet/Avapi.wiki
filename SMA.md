@@ -1,5 +1,5 @@
 ## What SMA does?
-This API returns the simple moving average (SMA) values  
+This API returns the simple moving average (SMA) values. The related REST API documentation is [here](https://www.alphavantage.co/documentation/#sma)  
 
 ***
 ## Including the SMA namespace
@@ -58,10 +58,10 @@ IAvapiResponse_SMA Query(string symbol,
 
 ### Parameters
 The parameters below are needed to perform the SMA request.  
-* **symbol**: The name of the equity of your choice
+* **symbol**: The name of the equity
 * **interval**: The time interval between two consecutive data points in the time series.
-* **time_period**: No description available
-* **series_type**: No description available
+* **time_period**: Number of data points used to calculate each moving average value
+* **series_type**: The price type in the time series. The types supported are: close, open, high, low
 
 Please notice that the info above are copied from the official alphavantage documentation, that you can find [here](https://www.alphavantage.co/documentation/).  
 
@@ -88,7 +88,7 @@ public enum SMA_interval
 }
 
 ```  
-**SMA_series_type**: 
+**SMA_series_type**: The price type in the time series. The types supported are: close, open, high, low
 ```  
 
 public enum SMA_series_type
@@ -104,7 +104,7 @@ public enum SMA_series_type
   
 
 ***
-## SMA Response?
+## SMA Response
 The response of a SMA request is an object that implements the **IAvapiResponse_SMA** interface.
 ```
 
@@ -123,7 +123,7 @@ public interface IAvapiResponse_SMA
 ```
 The **IAvapiResponse_SMA** interface has two members: RowData and Data.
 * **RowData**: represents the json response in string format.
-* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface IAvapiResponse_SMA_Content.
+* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface **IAvapiResponse_SMA_Content**.
   
 
 ***
@@ -159,10 +159,7 @@ namespace Avapi
                  Const_SMA.SMA_series_type.close);
 
             // Printout the results
+            Console.WriteLine("******** RAW DATA SMA ********");
             Console.WriteLine(smaResponse.RowData);
-        }
-    }
-}
 
 ```
-

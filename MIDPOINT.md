@@ -1,5 +1,5 @@
 ## What MIDPOINT does?
-This API returns the midpoint (MIDPOINT) values. MIDPOINT = (highest value + lowest value)/2  
+This API returns the midpoint (MIDPOINT) values. MIDPOINT = (highest value + lowest value)/2. The related REST API documentation is [here](https://www.alphavantage.co/documentation/#midpoint)  
 
 ***
 ## Including the MIDPOINT namespace
@@ -58,10 +58,10 @@ IAvapiResponse_MIDPOINT Query(string symbol,
 
 ### Parameters
 The parameters below are needed to perform the MIDPOINT request.  
-* **symbol**: The name of the equity of your choice
+* **symbol**: The name of the equity
 * **interval**: The time interval between two consecutive data points in the time series.
-* **time_period**: No description available
-* **series_type**: No description available
+* **time_period**: Number of data points used to calculate each MIDPOINT value. 
+* **series_type**: The price type in the time series. The types supported are: close, open, high, low
 
 Please notice that the info above are copied from the official alphavantage documentation, that you can find [here](https://www.alphavantage.co/documentation/).  
 
@@ -88,7 +88,7 @@ public enum MIDPOINT_interval
 }
 
 ```  
-**MIDPOINT_series_type**: 
+**MIDPOINT_series_type**: The price type in the time series. The types supported are: close, open, high, low
 ```  
 
 public enum MIDPOINT_series_type
@@ -104,7 +104,7 @@ public enum MIDPOINT_series_type
   
 
 ***
-## MIDPOINT Response?
+## MIDPOINT Response
 The response of a MIDPOINT request is an object that implements the **IAvapiResponse_MIDPOINT** interface.
 ```
 
@@ -123,7 +123,7 @@ public interface IAvapiResponse_MIDPOINT
 ```
 The **IAvapiResponse_MIDPOINT** interface has two members: RowData and Data.
 * **RowData**: represents the json response in string format.
-* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface IAvapiResponse_MIDPOINT_Content.
+* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface **IAvapiResponse_MIDPOINT_Content**.
   
 
 ***
@@ -159,10 +159,7 @@ namespace Avapi
                  Const_MIDPOINT.MIDPOINT_series_type.close);
 
             // Printout the results
+            Console.WriteLine("******** RAW DATA MIDPOINT ********");
             Console.WriteLine(midpointResponse.RowData);
-        }
-    }
-}
 
 ```
-

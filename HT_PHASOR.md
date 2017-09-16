@@ -1,5 +1,5 @@
 ## What HT_PHASOR does?
-This API returns the Hilbert transform, phasor components (HT_PHASOR) values.  
+This API returns the Hilbert transform, phasor components (HT_PHASOR) values. The related REST API documentation is [here](https://www.alphavantage.co/documentation/#htphasor)  
 
 ***
 ## Including the HT_PHASOR namespace
@@ -56,9 +56,9 @@ IAvapiResponse_HT_PHASOR Query(string symbol,
 
 ### Parameters
 The parameters below are needed to perform the HT_PHASOR request.  
-* **symbol**: The name of the equity of your choice
+* **symbol**: The name of the equity
 * **interval**: The time interval between two consecutive data points in the time series.
-* **series_type**: No description available
+* **series_type**: The price type in the time series. The types supported are: close, open, high, low
 
 Please notice that the info above are copied from the official alphavantage documentation, that you can find [here](https://www.alphavantage.co/documentation/).  
 
@@ -85,7 +85,7 @@ public enum HT_PHASOR_interval
 }
 
 ```  
-**HT_PHASOR_series_type**: 
+**HT_PHASOR_series_type**: The price type in the time series. The types supported are: close, open, high, low
 ```  
 
 public enum HT_PHASOR_series_type
@@ -101,7 +101,7 @@ public enum HT_PHASOR_series_type
   
 
 ***
-## HT_PHASOR Response?
+## HT_PHASOR Response
 The response of a HT_PHASOR request is an object that implements the **IAvapiResponse_HT_PHASOR** interface.
 ```
 
@@ -120,7 +120,7 @@ public interface IAvapiResponse_HT_PHASOR
 ```
 The **IAvapiResponse_HT_PHASOR** interface has two members: RowData and Data.
 * **RowData**: represents the json response in string format.
-* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface IAvapiResponse_HT_PHASOR_Content.
+* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface **IAvapiResponse_HT_PHASOR_Content**.
   
 
 ***
@@ -155,10 +155,7 @@ namespace Avapi
                  Const_HT_PHASOR.HT_PHASOR_series_type.close);
 
             // Printout the results
+            Console.WriteLine("******** RAW DATA HT_PHASOR ********");
             Console.WriteLine(ht_phasorResponse.RowData);
-        }
-    }
-}
 
 ```
-

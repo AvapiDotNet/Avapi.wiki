@@ -1,5 +1,5 @@
 ## What MACD does?
-This API returns the moving average convergence / divergence (MACD) values).  
+This API returns the moving average convergence / divergence (MACD) values). The related REST API documentation is [here](https://www.alphavantage.co/documentation/#macd)  
 
 ***
 ## Including the MACD namespace
@@ -62,12 +62,12 @@ IAvapiResponse_MACD Query(string symbol,
 
 ### Parameters
 The parameters below are needed to perform the MACD request.  
-* **symbol**: The name of the equity of your choice
+* **symbol**: The name of the equity
 * **interval**: The time interval between two consecutive data points in the time series.
-* **series_type**: No description available
-* **fastperiod [OPTIONAL]**: No description available
-* **slowperiod [OPTIONAL]**: No description available
-* **signalperiod [OPTIONAL]**: No description available
+* **series_type**: The price type in the time series. The types supported are: close, open, high, low
+* **fastperiod [OPTIONAL]**: It is a optional value; positive integers are accepted. By default, fastperiod=12
+* **slowperiod [OPTIONAL]**: It is a optional value; positive integers are accepted. By default, slowperiod=26
+* **signalperiod [OPTIONAL]**: It is a optional value; positive integers are accepted. By default, signalperiod=9
 
 Please notice that the info above are copied from the official alphavantage documentation, that you can find [here](https://www.alphavantage.co/documentation/).  
 
@@ -94,7 +94,7 @@ public enum MACD_interval
 }
 
 ```  
-**MACD_series_type**: 
+**MACD_series_type**: The price type in the time series. The types supported are: close, open, high, low
 ```  
 
 public enum MACD_series_type
@@ -110,7 +110,7 @@ public enum MACD_series_type
   
 
 ***
-## MACD Response?
+## MACD Response
 The response of a MACD request is an object that implements the **IAvapiResponse_MACD** interface.
 ```
 
@@ -129,7 +129,7 @@ public interface IAvapiResponse_MACD
 ```
 The **IAvapiResponse_MACD** interface has two members: RowData and Data.
 * **RowData**: represents the json response in string format.
-* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface IAvapiResponse_MACD_Content.
+* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface **IAvapiResponse_MACD_Content**.
   
 
 ***
@@ -167,10 +167,7 @@ namespace Avapi
                  10);
 
             // Printout the results
+            Console.WriteLine("******** RAW DATA MACD ********");
             Console.WriteLine(macdResponse.RowData);
-        }
-    }
-}
 
 ```
-

@@ -1,5 +1,5 @@
 ## What ROCR does?
-This API returns the rate of change ratio (ROCR) values.  
+This API returns the rate of change ratio (ROCR) values. The related REST API documentation is [here](https://www.alphavantage.co/documentation/#rocr)  
 
 ***
 ## Including the ROCR namespace
@@ -58,10 +58,10 @@ IAvapiResponse_ROCR Query(string symbol,
 
 ### Parameters
 The parameters below are needed to perform the ROCR request.  
-* **symbol**: The name of the equity of your choice
+* **symbol**: The name of the equity
 * **interval**: The time interval between two consecutive data points in the time series.
-* **time_period**: No description available
-* **series_type**: No description available
+* **time_period**: Number of data points used to calculate each ROCR value. 
+* **series_type**: The price type in the time series. The types supported are: close, open, high, low
 
 Please notice that the info above are copied from the official alphavantage documentation, that you can find [here](https://www.alphavantage.co/documentation/).  
 
@@ -88,7 +88,7 @@ public enum ROCR_interval
 }
 
 ```  
-**ROCR_series_type**: 
+**ROCR_series_type**: The price type in the time series. The types supported are: close, open, high, low
 ```  
 
 public enum ROCR_series_type
@@ -104,7 +104,7 @@ public enum ROCR_series_type
   
 
 ***
-## ROCR Response?
+## ROCR Response
 The response of a ROCR request is an object that implements the **IAvapiResponse_ROCR** interface.
 ```
 
@@ -123,7 +123,7 @@ public interface IAvapiResponse_ROCR
 ```
 The **IAvapiResponse_ROCR** interface has two members: RowData and Data.
 * **RowData**: represents the json response in string format.
-* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface IAvapiResponse_ROCR_Content.
+* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface **IAvapiResponse_ROCR_Content**.
   
 
 ***
@@ -159,10 +159,7 @@ namespace Avapi
                  Const_ROCR.ROCR_series_type.close);
 
             // Printout the results
+            Console.WriteLine("******** RAW DATA ROCR ********");
             Console.WriteLine(rocrResponse.RowData);
-        }
-    }
-}
 
 ```
-

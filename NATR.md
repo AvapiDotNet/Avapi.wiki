@@ -1,5 +1,5 @@
 ## What NATR does?
-This API returns the normalized average true range (NATR) values.  
+This API returns the normalized average true range (NATR) values. The related REST API documentation is [here](https://www.alphavantage.co/documentation/#natr)  
 
 ***
 ## Including the NATR namespace
@@ -56,9 +56,9 @@ IAvapiResponse_NATR Query(string symbol,
 
 ### Parameters
 The parameters below are needed to perform the NATR request.  
-* **symbol**: The name of the equity of your choice
+* **symbol**: The name of the equity
 * **interval**: The time interval between two consecutive data points in the time series.
-* **time_period**: No description available
+* **time_period**: Number of data points used to calculate each NATR value.
 
 Please notice that the info above are copied from the official alphavantage documentation, that you can find [here](https://www.alphavantage.co/documentation/).  
 
@@ -87,7 +87,7 @@ public enum NATR_interval
   
 
 ***
-## NATR Response?
+## NATR Response
 The response of a NATR request is an object that implements the **IAvapiResponse_NATR** interface.
 ```
 
@@ -106,7 +106,7 @@ public interface IAvapiResponse_NATR
 ```
 The **IAvapiResponse_NATR** interface has two members: RowData and Data.
 * **RowData**: represents the json response in string format.
-* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface IAvapiResponse_NATR_Content.
+* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface **IAvapiResponse_NATR_Content**.
   
 
 ***
@@ -141,10 +141,7 @@ namespace Avapi
                  10);
 
             // Printout the results
+            Console.WriteLine("******** RAW DATA NATR ********");
             Console.WriteLine(natrResponse.RowData);
-        }
-    }
-}
 
 ```
-

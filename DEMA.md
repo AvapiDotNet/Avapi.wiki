@@ -1,5 +1,5 @@
 ## What DEMA does?
-This API returns the double exponential moving average (DEMA) values.  
+This API returns the double exponential moving average (DEMA) values. The related REST API documentation is [here](https://www.alphavantage.co/documentation/#dema)  
 
 ***
 ## Including the DEMA namespace
@@ -58,10 +58,10 @@ IAvapiResponse_DEMA Query(string symbol,
 
 ### Parameters
 The parameters below are needed to perform the DEMA request.  
-* **symbol**: The name of the equity of your choice
+* **symbol**: The name of the equity
 * **interval**: The time interval between two consecutive data points in the time series.
-* **time_period**: No description available
-* **series_type**: No description available
+* **time_period**: Number of data points used to calculate each moving average value.
+* **series_type**: The price type in the time series. The types supported are: close, open, high, low
 
 Please notice that the info above are copied from the official alphavantage documentation, that you can find [here](https://www.alphavantage.co/documentation/).  
 
@@ -88,7 +88,7 @@ public enum DEMA_interval
 }
 
 ```  
-**DEMA_series_type**: 
+**DEMA_series_type**: The price type in the time series. The types supported are: close, open, high, low
 ```  
 
 public enum DEMA_series_type
@@ -104,7 +104,7 @@ public enum DEMA_series_type
   
 
 ***
-## DEMA Response?
+## DEMA Response
 The response of a DEMA request is an object that implements the **IAvapiResponse_DEMA** interface.
 ```
 
@@ -123,7 +123,7 @@ public interface IAvapiResponse_DEMA
 ```
 The **IAvapiResponse_DEMA** interface has two members: RowData and Data.
 * **RowData**: represents the json response in string format.
-* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface IAvapiResponse_DEMA_Content.
+* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface **IAvapiResponse_DEMA_Content**.
   
 
 ***
@@ -159,10 +159,7 @@ namespace Avapi
                  Const_DEMA.DEMA_series_type.close);
 
             // Printout the results
+            Console.WriteLine("******** RAW DATA DEMA ********");
             Console.WriteLine(demaResponse.RowData);
-        }
-    }
-}
 
 ```
-

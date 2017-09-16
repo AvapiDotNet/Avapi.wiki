@@ -3,9 +3,7 @@ This library acts as a .NET CORE Wrapper of Alpha Vantage REST API. You can find
 Alpha Vantage APIs are grouped into three categories:
 1. Time Series Data
 2. Technical Indicators
-3. Sector Performances  
-
-For more information about the data returned please referred to the official documentation of the provider: [Alpha Vantage official site](https://www.alphavantage.co/documentation/).  
+3. Sector Performances   
 
 ### Time Series Data
 Time Series Data provides realtime and historical equity data in four different temporal resolutions:

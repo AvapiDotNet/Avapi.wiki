@@ -1,5 +1,5 @@
 ## What ADX does?
-This API returns the average directional movement index (ADX) values.  
+This API returns the average directional movement index (ADX) values. The related REST API documentation is [here](https://www.alphavantage.co/documentation/#adx)  
 
 ***
 ## Including the ADX namespace
@@ -56,9 +56,9 @@ IAvapiResponse_ADX Query(string symbol,
 
 ### Parameters
 The parameters below are needed to perform the ADX request.  
-* **symbol**: The name of the equity of your choice
+* **symbol**: The name of the equity
 * **interval**: The time interval between two consecutive data points in the time series.
-* **time_period**: No description available
+* **time_period**: Number of data points used to calculate each ADX value. 
 
 Please notice that the info above are copied from the official alphavantage documentation, that you can find [here](https://www.alphavantage.co/documentation/).  
 
@@ -87,7 +87,7 @@ public enum ADX_interval
   
 
 ***
-## ADX Response?
+## ADX Response
 The response of a ADX request is an object that implements the **IAvapiResponse_ADX** interface.
 ```
 
@@ -106,7 +106,7 @@ public interface IAvapiResponse_ADX
 ```
 The **IAvapiResponse_ADX** interface has two members: RowData and Data.
 * **RowData**: represents the json response in string format.
-* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface IAvapiResponse_ADX_Content.
+* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface **IAvapiResponse_ADX_Content**.
   
 
 ***
@@ -141,10 +141,7 @@ namespace Avapi
                  10);
 
             // Printout the results
+            Console.WriteLine("******** RAW DATA ADX ********");
             Console.WriteLine(adxResponse.RowData);
-        }
-    }
-}
 
 ```
-

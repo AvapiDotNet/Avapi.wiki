@@ -1,5 +1,5 @@
 ## What STOCH does?
-This API returns the stochastic oscillator (STOCH) values.  
+This API returns the stochastic oscillator (STOCH) values. The related REST API documentation is [here](https://www.alphavantage.co/documentation/#stoch)  
 
 ***
 ## Including the STOCH namespace
@@ -64,13 +64,13 @@ IAvapiResponse_STOCH Query(string symbol,
 
 ### Parameters
 The parameters below are needed to perform the STOCH request.  
-* **symbol**: The name of the equity of your choice
+* **symbol**: The name of the equity
 * **interval**: The time interval between two consecutive data points in the time series.
-* **fastkperiod [OPTIONAL]**: No description available
-* **slowkperiod [OPTIONAL]**: No description available
-* **slowdperiod [OPTIONAL]**: No description available
-* **slowkmatype [OPTIONAL]**: No description available
-* **slowdmatype [OPTIONAL]**: No description available
+* **fastkperiod [OPTIONAL]**: It is a optional value; positive integers are accepted. By default, fastkperiod=5
+* **slowkperiod [OPTIONAL]**: It is a optional value; positive integers are accepted. By default, slowkperiod=3
+* **slowdperiod [OPTIONAL]**: It is a optional value; positive integers are accepted. By default, slowdperiod=3
+* **slowkmatype [OPTIONAL]**: Moving average type for the slowk moving average, it is a optional value. By default: slowkmatype=0, check the Alphavantage documentation for the mapping. 
+* **slowdmatype [OPTIONAL]**: Moving average type for the slowd moving average, it is a optional value. By default: slowdmatype=0, check the Alphavantage documentation for the mapping. 
 
 Please notice that the info above are copied from the official alphavantage documentation, that you can find [here](https://www.alphavantage.co/documentation/).  
 
@@ -98,7 +98,7 @@ public enum STOCH_interval
 }
 
 ```  
-**STOCH_slowkmatype**: 
+**STOCH_slowkmatype**: Moving average type for the slowk moving average, it is a optional value. By default: slowkmatype=0, check the Alphavantage documentation for the mapping. 
 ```  
 
 public enum STOCH_slowkmatype
@@ -116,7 +116,7 @@ public enum STOCH_slowkmatype
 }
 
 ```  
-**STOCH_slowdmatype**: 
+**STOCH_slowdmatype**: Moving average type for the slowd moving average, it is a optional value. By default: slowdmatype=0, check the Alphavantage documentation for the mapping. 
 ```  
 
 public enum STOCH_slowdmatype
@@ -137,7 +137,7 @@ public enum STOCH_slowdmatype
   
 
 ***
-## STOCH Response?
+## STOCH Response
 The response of a STOCH request is an object that implements the **IAvapiResponse_STOCH** interface.
 ```
 
@@ -156,7 +156,7 @@ public interface IAvapiResponse_STOCH
 ```
 The **IAvapiResponse_STOCH** interface has two members: RowData and Data.
 * **RowData**: represents the json response in string format.
-* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface IAvapiResponse_STOCH_Content.
+* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface **IAvapiResponse_STOCH_Content**.
   
 
 ***
@@ -195,10 +195,7 @@ namespace Avapi
                  Const_STOCH.STOCH_slowdmatype.n_0);
 
             // Printout the results
+            Console.WriteLine("******** RAW DATA STOCH ********");
             Console.WriteLine(stochResponse.RowData);
-        }
-    }
-}
 
 ```
-

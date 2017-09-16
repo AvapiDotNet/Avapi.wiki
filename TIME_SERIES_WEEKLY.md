@@ -1,5 +1,5 @@
 ## What TIME_SERIES_WEEKLY does?
-This API returns weekly time series (last trading day of each week, weekly open, weekly high, weekly low, weekly close, weekly volume) of the equity specified, covering up to 20 years of historical data. The latest data point is the week that contains the current trading day (updated realtime).  
+This API returns weekly time series (last trading day of each week, weekly open, weekly high, weekly low, weekly close, weekly volume) of the equity specified, covering up to 20 years of historical data. The latest data point is the week that contains the current trading day (updated realtime). The related REST API documentation is [here](https://www.alphavantage.co/documentation/#weekly)  
 
 ***
 ## Including the TIME_SERIES_WEEKLY namespace
@@ -54,8 +54,8 @@ IAvapiResponse_TIME_SERIES_WEEKLY Query(string symbol,
 
 ### Parameters
 The parameters below are needed to perform the TIME_SERIES_WEEKLY request.  
-* **symbol**: The name of the equity of your choice
-* **datatype [OPTIONAL]**: No description available
+* **symbol**: The name of the equity
+* **datatype [OPTIONAL]**: It is a optional value; json and csv are accepted with the following specifications: json returns the weekly time series in JSON format; csv returns the time series as a CSV (comma separated value) file.
 
 Please notice that the info above are copied from the official alphavantage documentation, that you can find [here](https://www.alphavantage.co/documentation/).  
 
@@ -64,7 +64,7 @@ Please notice that the info above are copied from the official alphavantage docu
 The request with constants implies the use of different enums:
 * **TIME_SERIES_WEEKLY_datatype**
 
-**TIME_SERIES_WEEKLY_datatype**: 
+**TIME_SERIES_WEEKLY_datatype**: It is a optional value; json and csv are accepted with the following specifications: json returns the weekly time series in JSON format; csv returns the time series as a CSV (comma separated value) file.
 ```  
 
 public enum TIME_SERIES_WEEKLY_datatype
@@ -78,7 +78,7 @@ public enum TIME_SERIES_WEEKLY_datatype
   
 
 ***
-## TIME_SERIES_WEEKLY Response?
+## TIME_SERIES_WEEKLY Response
 The response of a TIME_SERIES_WEEKLY request is an object that implements the **IAvapiResponse_TIME_SERIES_WEEKLY** interface.
 ```
 
@@ -97,7 +97,7 @@ public interface IAvapiResponse_TIME_SERIES_WEEKLY
 ```
 The **IAvapiResponse_TIME_SERIES_WEEKLY** interface has two members: RowData and Data.
 * **RowData**: represents the json response in string format.
-* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface IAvapiResponse_TIME_SERIES_WEEKLY_Content.
+* **Data**: It represents the parsed response in an object implementing the interface **IAvapiResponse_TIME_SERIES_WEEKLY_Content**.
   
 
 ***
@@ -131,10 +131,36 @@ namespace Avapi
                  Const_TIME_SERIES_WEEKLY.TIME_SERIES_WEEKLY_datatype.json);
 
             // Printout the results
+            Console.WriteLine("******** RAW DATA TIME_SERIES_WEEKLY ********");
             Console.WriteLine(time_series_weeklyResponse.RowData);
+
+            Console.WriteLine("******** STRUCTURED DATA TIME_SERIES_WEEKLY ********");
+            var data = time_series_weeklyResponse.Data;
+            if (data.Error)
+            {
+                Console.WriteLine(data.ErrorMessage);
+            }
+            else
+            {
+                Console.WriteLine("Information: " + data.MetaData.Information);
+                Console.WriteLine("Symbol: " + data.MetaData.Symbol);
+                Console.WriteLine("LastRefreshed: " + data.MetaData.LastRefreshed);
+                Console.WriteLine("TimeZone: " + data.MetaData.TimeZone);
+                Console.WriteLine("========================");
+                Console.WriteLine("========================");
+                foreach (var timeseries in data.TimeSeries)
+                {
+                    Console.WriteLine("open: " + timeseries.open);
+                    Console.WriteLine("high: " + timeseries.high);
+                    Console.WriteLine("low: " + timeseries.low);
+                    Console.WriteLine("close: " + timeseries.close);
+                    Console.WriteLine("volume: " + timeseries.volume);
+                    Console.WriteLine("DateTime: " + timeseries.DateTime);
+                    Console.WriteLine("========================");
+                }
+            }
         }
     }
 }
 
 ```
-

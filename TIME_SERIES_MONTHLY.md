@@ -1,5 +1,5 @@
 ## What TIME_SERIES_MONTHLY does?
-This API returns monthly time series (last trading day of each month, monthly open, monthly high, monthly low, monthly close, monthly volume) of the equity specified, covering up to 20 years of historical data. The latest data point is the month that contains the current trading day (updated realtime).  
+This API returns monthly time series (last trading day of each month, monthly open, monthly high, monthly low, monthly close, monthly volume) of the equity specified, covering up to 20 years of historical data. The latest data point is the month that contains the current trading day (updated realtime). The related REST API documentation is [here](https://www.alphavantage.co/documentation/#monthly)  
 
 ***
 ## Including the TIME_SERIES_MONTHLY namespace
@@ -54,8 +54,8 @@ IAvapiResponse_TIME_SERIES_MONTHLY Query(string symbol,
 
 ### Parameters
 The parameters below are needed to perform the TIME_SERIES_MONTHLY request.  
-* **symbol**: The name of the equity of your choice
-* **datatype [OPTIONAL]**: No description available
+* **symbol**: The name of the equity
+* **datatype [OPTIONAL]**: It is a optional value; json and csv are accepted with the following specifications: json returns the monthly time series in JSON format; csv returns the time series as a CSV (comma separated value) file.
 
 Please notice that the info above are copied from the official alphavantage documentation, that you can find [here](https://www.alphavantage.co/documentation/).  
 
@@ -64,7 +64,7 @@ Please notice that the info above are copied from the official alphavantage docu
 The request with constants implies the use of different enums:
 * **TIME_SERIES_MONTHLY_datatype**
 
-**TIME_SERIES_MONTHLY_datatype**: 
+**TIME_SERIES_MONTHLY_datatype**: It is a optional value; json and csv are accepted with the following specifications: json returns the monthly time series in JSON format; csv returns the time series as a CSV (comma separated value) file.
 ```  
 
 public enum TIME_SERIES_MONTHLY_datatype
@@ -78,7 +78,7 @@ public enum TIME_SERIES_MONTHLY_datatype
   
 
 ***
-## TIME_SERIES_MONTHLY Response?
+## TIME_SERIES_MONTHLY Response
 The response of a TIME_SERIES_MONTHLY request is an object that implements the **IAvapiResponse_TIME_SERIES_MONTHLY** interface.
 ```
 
@@ -97,7 +97,7 @@ public interface IAvapiResponse_TIME_SERIES_MONTHLY
 ```
 The **IAvapiResponse_TIME_SERIES_MONTHLY** interface has two members: RowData and Data.
 * **RowData**: represents the json response in string format.
-* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface IAvapiResponse_TIME_SERIES_MONTHLY_Content.
+* **Data**: It represents the parsed response in an object implementing the interface **IAvapiResponse_TIME_SERIES_MONTHLY_Content**.
   
 
 ***
@@ -131,10 +131,36 @@ namespace Avapi
                  Const_TIME_SERIES_MONTHLY.TIME_SERIES_MONTHLY_datatype.json);
 
             // Printout the results
+            Console.WriteLine("******** RAW DATA TIME_SERIES_MONTHLY ********");
             Console.WriteLine(time_series_monthlyResponse.RowData);
+
+            Console.WriteLine("******** STRUCTURED DATA TIME_SERIES_MONTHLY ********");
+            var data = time_series_monthlyResponse.Data;
+            if (data.Error)
+            {
+                Console.WriteLine(data.ErrorMessage);
+            }
+            else
+            {
+                Console.WriteLine("Information: " + data.MetaData.Information);
+                Console.WriteLine("Symbol: " + data.MetaData.Symbol);
+                Console.WriteLine("LastRefreshed: " + data.MetaData.LastRefreshed);
+                Console.WriteLine("TimeZone: " + data.MetaData.TimeZone);
+                Console.WriteLine("========================");
+                Console.WriteLine("========================");
+                foreach (var timeseries in data.TimeSeries)
+                {
+                    Console.WriteLine("open: " + timeseries.open);
+                    Console.WriteLine("high: " + timeseries.high);
+                    Console.WriteLine("low: " + timeseries.low);
+                    Console.WriteLine("close: " + timeseries.close);
+                    Console.WriteLine("volume: " + timeseries.volume);
+                    Console.WriteLine("DateTime: " + timeseries.DateTime);
+                    Console.WriteLine("========================");
+                }
+            }
         }
     }
 }
 
 ```
-

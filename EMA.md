@@ -1,5 +1,5 @@
 ## What EMA does?
-This API returns the exponential moving average (EMA) values.  
+This API returns the exponential moving average (EMA) values. The related REST API documentation is [here](https://www.alphavantage.co/documentation/#ema)  
 
 ***
 ## Including the EMA namespace
@@ -58,10 +58,10 @@ IAvapiResponse_EMA Query(string symbol,
 
 ### Parameters
 The parameters below are needed to perform the EMA request.  
-* **symbol**: The name of the equity of your choice
+* **symbol**: The name of the equity
 * **interval**: The time interval between two consecutive data points in the time series.
-* **time_period**: No description available
-* **series_type**: No description available
+* **time_period**: Number of data points used to calculate each moving average value.
+* **series_type**: The price type in the time series. The types supported are: close, open, high, low
 
 Please notice that the info above are copied from the official alphavantage documentation, that you can find [here](https://www.alphavantage.co/documentation/).  
 
@@ -88,7 +88,7 @@ public enum EMA_interval
 }
 
 ```  
-**EMA_series_type**: 
+**EMA_series_type**: The price type in the time series. The types supported are: close, open, high, low
 ```  
 
 public enum EMA_series_type
@@ -104,7 +104,7 @@ public enum EMA_series_type
   
 
 ***
-## EMA Response?
+## EMA Response
 The response of a EMA request is an object that implements the **IAvapiResponse_EMA** interface.
 ```
 
@@ -123,7 +123,7 @@ public interface IAvapiResponse_EMA
 ```
 The **IAvapiResponse_EMA** interface has two members: RowData and Data.
 * **RowData**: represents the json response in string format.
-* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface IAvapiResponse_EMA_Content.
+* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface **IAvapiResponse_EMA_Content**.
   
 
 ***
@@ -159,10 +159,7 @@ namespace Avapi
                  Const_EMA.EMA_series_type.close);
 
             // Printout the results
+            Console.WriteLine("******** RAW DATA EMA ********");
             Console.WriteLine(emaResponse.RowData);
-        }
-    }
-}
 
 ```
-

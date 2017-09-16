@@ -1,5 +1,5 @@
 ## What HT_SINE does?
-This API returns the Hilbert transform, sine wave (HT_SINE) values.  
+This API returns the Hilbert transform, sine wave (HT_SINE) values. The related REST API documentation is [here](https://www.alphavantage.co/documentation/#htsine)  
 
 ***
 ## Including the HT_SINE namespace
@@ -56,9 +56,9 @@ IAvapiResponse_HT_SINE Query(string symbol,
 
 ### Parameters
 The parameters below are needed to perform the HT_SINE request.  
-* **symbol**: The name of the equity of your choice
+* **symbol**: The name of the equity
 * **interval**: The time interval between two consecutive data points in the time series.
-* **series_type**: No description available
+* **series_type**: The price type in the time series. The types supported are: close, open, high, low
 
 Please notice that the info above are copied from the official alphavantage documentation, that you can find [here](https://www.alphavantage.co/documentation/).  
 
@@ -85,7 +85,7 @@ public enum HT_SINE_interval
 }
 
 ```  
-**HT_SINE_series_type**: 
+**HT_SINE_series_type**: The price type in the time series. The types supported are: close, open, high, low
 ```  
 
 public enum HT_SINE_series_type
@@ -101,7 +101,7 @@ public enum HT_SINE_series_type
   
 
 ***
-## HT_SINE Response?
+## HT_SINE Response
 The response of a HT_SINE request is an object that implements the **IAvapiResponse_HT_SINE** interface.
 ```
 
@@ -120,7 +120,7 @@ public interface IAvapiResponse_HT_SINE
 ```
 The **IAvapiResponse_HT_SINE** interface has two members: RowData and Data.
 * **RowData**: represents the json response in string format.
-* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface IAvapiResponse_HT_SINE_Content.
+* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface **IAvapiResponse_HT_SINE_Content**.
   
 
 ***
@@ -155,10 +155,7 @@ namespace Avapi
                  Const_HT_SINE.HT_SINE_series_type.close);
 
             // Printout the results
+            Console.WriteLine("******** RAW DATA HT_SINE ********");
             Console.WriteLine(ht_sineResponse.RowData);
-        }
-    }
-}
 
 ```
-

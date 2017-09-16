@@ -1,5 +1,5 @@
 ## What MOM does?
-his API returns the momentum (MOM) values.  
+his API returns the momentum (MOM) values. The related REST API documentation is [here](https://www.alphavantage.co/documentation/#mom)  
 
 ***
 ## Including the MOM namespace
@@ -58,10 +58,10 @@ IAvapiResponse_MOM Query(string symbol,
 
 ### Parameters
 The parameters below are needed to perform the MOM request.  
-* **symbol**: The name of the equity of your choice
+* **symbol**: The name of the equity
 * **interval**: The time interval between two consecutive data points in the time series.
-* **time_period**: No description available
-* **series_type**: No description available
+* **time_period**: Number of data points used to calculate each MOM value.
+* **series_type**: The price type in the time series. The types supported are: close, open, high, low
 
 Please notice that the info above are copied from the official alphavantage documentation, that you can find [here](https://www.alphavantage.co/documentation/).  
 
@@ -88,7 +88,7 @@ public enum MOM_interval
 }
 
 ```  
-**MOM_series_type**: 
+**MOM_series_type**: The price type in the time series. The types supported are: close, open, high, low
 ```  
 
 public enum MOM_series_type
@@ -104,7 +104,7 @@ public enum MOM_series_type
   
 
 ***
-## MOM Response?
+## MOM Response
 The response of a MOM request is an object that implements the **IAvapiResponse_MOM** interface.
 ```
 
@@ -123,7 +123,7 @@ public interface IAvapiResponse_MOM
 ```
 The **IAvapiResponse_MOM** interface has two members: RowData and Data.
 * **RowData**: represents the json response in string format.
-* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface IAvapiResponse_MOM_Content.
+* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface **IAvapiResponse_MOM_Content**.
   
 
 ***
@@ -159,10 +159,7 @@ namespace Avapi
                  Const_MOM.MOM_series_type.close);
 
             // Printout the results
+            Console.WriteLine("******** RAW DATA MOM ********");
             Console.WriteLine(momResponse.RowData);
-        }
-    }
-}
 
 ```
-

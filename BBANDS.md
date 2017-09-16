@@ -1,5 +1,5 @@
 ## What BBANDS does?
-This API returns the Bollinger bands (BBANDS) values.  
+This API returns the Bollinger bands (BBANDS) values. The related REST API documentation is [here](https://www.alphavantage.co/documentation/#bbands)  
 
 ***
 ## Including the BBANDS namespace
@@ -64,13 +64,13 @@ IAvapiResponse_BBANDS Query(string symbol,
 
 ### Parameters
 The parameters below are needed to perform the BBANDS request.  
-* **symbol**: The name of the equity of your choice
+* **symbol**: The name of the equity
 * **interval**: The time interval between two consecutive data points in the time series.
-* **time_period**: No description available
-* **series_type**: No description available
-* **nbdevup [OPTIONAL]**: No description available
-* **nbdevdn [OPTIONAL]**: No description available
-* **matype [OPTIONAL]**: No description available
+* **time_period**: Number of data points used to calculate each BBANDS value.
+* **series_type**: The price type in the time series. The types supported are: close, open, high, low
+* **nbdevup [OPTIONAL]**: The standard deviation multiplier of the upper band. It is a optional value; positive integers are accepted. By default, nbdevup=2
+* **nbdevdn [OPTIONAL]**: The standard deviation multiplier of the lower band. It is a optional value; positive integers are accepted. By default, nbdevdn=2
+* **matype [OPTIONAL]**: Moving average type of the time series. It is a optional value; positive integers are accepted. By default, matype=0, check the Alphavantage documentation for the mapping.
 
 Please notice that the info above are copied from the official alphavantage documentation, that you can find [here](https://www.alphavantage.co/documentation/).  
 
@@ -98,7 +98,7 @@ public enum BBANDS_interval
 }
 
 ```  
-**BBANDS_series_type**: 
+**BBANDS_series_type**: The price type in the time series. The types supported are: close, open, high, low
 ```  
 
 public enum BBANDS_series_type
@@ -111,7 +111,7 @@ public enum BBANDS_series_type
 }
 
 ```  
-**BBANDS_matype**: 
+**BBANDS_matype**: Moving average type of the time series. It is a optional value; positive integers are accepted. By default, matype=0, check the Alphavantage documentation for the mapping.
 ```  
 
 public enum BBANDS_matype
@@ -132,7 +132,7 @@ public enum BBANDS_matype
   
 
 ***
-## BBANDS Response?
+## BBANDS Response
 The response of a BBANDS request is an object that implements the **IAvapiResponse_BBANDS** interface.
 ```
 
@@ -151,7 +151,7 @@ public interface IAvapiResponse_BBANDS
 ```
 The **IAvapiResponse_BBANDS** interface has two members: RowData and Data.
 * **RowData**: represents the json response in string format.
-* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface IAvapiResponse_BBANDS_Content.
+* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface **IAvapiResponse_BBANDS_Content**.
   
 
 ***
@@ -190,10 +190,7 @@ namespace Avapi
                  Const_BBANDS.BBANDS_matype.n_0);
 
             // Printout the results
+            Console.WriteLine("******** RAW DATA BBANDS ********");
             Console.WriteLine(bbandsResponse.RowData);
-        }
-    }
-}
 
 ```
-

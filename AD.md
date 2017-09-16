@@ -1,5 +1,5 @@
 ## What AD does?
-This API returns the Chaikin A/D line (AD) values.  
+This API returns the Chaikin A/D line (AD) values. The related REST API documentation is [here](https://www.alphavantage.co/documentation/#ad)  
 
 ***
 ## Including the AD namespace
@@ -54,7 +54,7 @@ IAvapiResponse_AD Query(string symbol,
 
 ### Parameters
 The parameters below are needed to perform the AD request.  
-* **symbol**: The name of the equity of your choice
+* **symbol**: The name of the equity
 * **interval**: The time interval between two consecutive data points in the time series.
 
 Please notice that the info above are copied from the official alphavantage documentation, that you can find [here](https://www.alphavantage.co/documentation/).  
@@ -84,7 +84,7 @@ public enum AD_interval
   
 
 ***
-## AD Response?
+## AD Response
 The response of a AD request is an object that implements the **IAvapiResponse_AD** interface.
 ```
 
@@ -103,7 +103,7 @@ public interface IAvapiResponse_AD
 ```
 The **IAvapiResponse_AD** interface has two members: RowData and Data.
 * **RowData**: represents the json response in string format.
-* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface IAvapiResponse_AD_Content.
+* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface **IAvapiResponse_AD_Content**.
   
 
 ***
@@ -137,10 +137,7 @@ namespace Avapi
                  Const_AD.AD_interval.n_1min);
 
             // Printout the results
+            Console.WriteLine("******** RAW DATA AD ********");
             Console.WriteLine(adResponse.RowData);
-        }
-    }
-}
 
 ```
-

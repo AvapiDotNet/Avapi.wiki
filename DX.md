@@ -1,5 +1,5 @@
 ## What DX does?
-This API returns the directional movement index (DX) values.  
+This API returns the directional movement index (DX) values. The related REST API documentation is [here](https://www.alphavantage.co/documentation/#dx)  
 
 ***
 ## Including the DX namespace
@@ -56,9 +56,9 @@ IAvapiResponse_DX Query(string symbol,
 
 ### Parameters
 The parameters below are needed to perform the DX request.  
-* **symbol**: The name of the equity of your choice
+* **symbol**: The name of the equity
 * **interval**: The time interval between two consecutive data points in the time series.
-* **time_period**: No description available
+* **time_period**: Number of data points used to calculate each DX value. 
 
 Please notice that the info above are copied from the official alphavantage documentation, that you can find [here](https://www.alphavantage.co/documentation/).  
 
@@ -87,7 +87,7 @@ public enum DX_interval
   
 
 ***
-## DX Response?
+## DX Response
 The response of a DX request is an object that implements the **IAvapiResponse_DX** interface.
 ```
 
@@ -106,7 +106,7 @@ public interface IAvapiResponse_DX
 ```
 The **IAvapiResponse_DX** interface has two members: RowData and Data.
 * **RowData**: represents the json response in string format.
-* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface IAvapiResponse_DX_Content.
+* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface **IAvapiResponse_DX_Content**.
   
 
 ***
@@ -141,10 +141,7 @@ namespace Avapi
                  10);
 
             // Printout the results
+            Console.WriteLine("******** RAW DATA DX ********");
             Console.WriteLine(dxResponse.RowData);
-        }
-    }
-}
 
 ```
-

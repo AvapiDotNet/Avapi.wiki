@@ -1,5 +1,5 @@
 ## What ADOSC does?
-This API returns the Chaikin A/D oscillator (ADOSC) values.  
+This API returns the Chaikin A/D oscillator (ADOSC) values. The related REST API documentation is [here](https://www.alphavantage.co/documentation/#adosc)  
 
 ***
 ## Including the ADOSC namespace
@@ -40,8 +40,8 @@ To perform a ADOSC request you have 2 options:
 
 IAvapiResponse_ADOSC Query(string symbol,
 		ADOSC_interval interval,
-		float fastperiod [OPTIONAL],
-		float slowperiod [OPTIONAL]);
+		int fastperiod [OPTIONAL],
+		int slowperiod [OPTIONAL]);
 
 ```  
 
@@ -58,10 +58,10 @@ IAvapiResponse_ADOSC Query(string symbol,
 
 ### Parameters
 The parameters below are needed to perform the ADOSC request.  
-* **symbol**: The name of the equity of your choice
+* **symbol**: The name of the equity
 * **interval**: The time interval between two consecutive data points in the time series.
-* **fastperiod [OPTIONAL]**: No description available
-* **slowperiod [OPTIONAL]**: No description available
+* **fastperiod [OPTIONAL]**: It is a optional value; positive integers are accepted. By default, fastperiod=3
+* **slowperiod [OPTIONAL]**: It is a optional value; positive integers are accepted. By default, slowperiod=10
 
 Please notice that the info above are copied from the official alphavantage documentation, that you can find [here](https://www.alphavantage.co/documentation/).  
 
@@ -90,7 +90,7 @@ public enum ADOSC_interval
   
 
 ***
-## ADOSC Response?
+## ADOSC Response
 The response of a ADOSC request is an object that implements the **IAvapiResponse_ADOSC** interface.
 ```
 
@@ -109,7 +109,7 @@ public interface IAvapiResponse_ADOSC
 ```
 The **IAvapiResponse_ADOSC** interface has two members: RowData and Data.
 * **RowData**: represents the json response in string format.
-* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface IAvapiResponse_ADOSC_Content.
+* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface **IAvapiResponse_ADOSC_Content**.
   
 
 ***
@@ -141,14 +141,11 @@ namespace Avapi
             adosc.Query(
                  "MSFT",
                  Const_ADOSC.ADOSC_interval.n_1min,
-                 0.2f,
-                 0.2f);
+                 10,
+                 10);
 
             // Printout the results
+            Console.WriteLine("******** RAW DATA ADOSC ********");
             Console.WriteLine(adoscResponse.RowData);
-        }
-    }
-}
 
 ```
-

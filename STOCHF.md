@@ -1,5 +1,5 @@
 ## What STOCHF does?
-This API returns the stochastic fast (STOCHF) values.   
+This API returns the stochastic fast (STOCHF) values. The related REST API documentation is [here](https://www.alphavantage.co/documentation/#stochf)  
 
 ***
 ## Including the STOCHF namespace
@@ -60,11 +60,11 @@ IAvapiResponse_STOCHF Query(string symbol,
 
 ### Parameters
 The parameters below are needed to perform the STOCHF request.  
-* **symbol**: The name of the equity of your choice
+* **symbol**: The name of the equity
 * **interval**: The time interval between two consecutive data points in the time series.
-* **fastkperiod [OPTIONAL]**: No description available
-* **fastdperiod [OPTIONAL]**: No description available
-* **fastdmatype [OPTIONAL]**: No description available
+* **fastkperiod [OPTIONAL]**: It is a optional value; positive integers are accepted. By default, fastkperiod=5
+* **fastdperiod [OPTIONAL]**: It is a optional value; positive integers are accepted. By default, fastdperiod=3
+* **fastdmatype [OPTIONAL]**: Moving average type for the fastd moving average, it is a optional value. By default: fastdmatype=0, check the Alphavantage documentation for the mapping. 
 
 Please notice that the info above are copied from the official alphavantage documentation, that you can find [here](https://www.alphavantage.co/documentation/).  
 
@@ -91,7 +91,7 @@ public enum STOCHF_interval
 }
 
 ```  
-**STOCHF_fastdmatype**: 
+**STOCHF_fastdmatype**: Moving average type for the fastd moving average, it is a optional value. By default: fastdmatype=0, check the Alphavantage documentation for the mapping. 
 ```  
 
 public enum STOCHF_fastdmatype
@@ -112,7 +112,7 @@ public enum STOCHF_fastdmatype
   
 
 ***
-## STOCHF Response?
+## STOCHF Response
 The response of a STOCHF request is an object that implements the **IAvapiResponse_STOCHF** interface.
 ```
 
@@ -131,7 +131,7 @@ public interface IAvapiResponse_STOCHF
 ```
 The **IAvapiResponse_STOCHF** interface has two members: RowData and Data.
 * **RowData**: represents the json response in string format.
-* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface IAvapiResponse_STOCHF_Content.
+* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface **IAvapiResponse_STOCHF_Content**.
   
 
 ***
@@ -168,10 +168,7 @@ namespace Avapi
                  Const_STOCHF.STOCHF_fastdmatype.n_0);
 
             // Printout the results
+            Console.WriteLine("******** RAW DATA STOCHF ********");
             Console.WriteLine(stochfResponse.RowData);
-        }
-    }
-}
 
 ```
-

@@ -1,5 +1,5 @@
 ## What STOCHRSI does?
-This API returns the stochastic relative strength index (STOCHRSI) values.  
+This API returns the stochastic relative strength index (STOCHRSI) values. The related REST API documentation is [here](https://www.alphavantage.co/documentation/#stochrsi)  
 
 ***
 ## Including the STOCHRSI namespace
@@ -64,13 +64,13 @@ IAvapiResponse_STOCHRSI Query(string symbol,
 
 ### Parameters
 The parameters below are needed to perform the STOCHRSI request.  
-* **symbol**: The name of the equity of your choice
+* **symbol**: The name of the equity
 * **interval**: The time interval between two consecutive data points in the time series.
-* **time_period**: No description available
-* **series_type**: No description available
-* **fastkperiod [OPTIONAL]**: No description available
-* **fastdperiod [OPTIONAL]**: No description available
-* **fastdmatype [OPTIONAL]**: No description available
+* **time_period**: Number of data points used to calculate each STOCHRSI value
+* **series_type**: The price type in the time series. The types supported are: close, open, high, low
+* **fastkperiod [OPTIONAL]**: It is a optional value; positive integers are accepted. By default, fastkperiod=5
+* **fastdperiod [OPTIONAL]**: It is a optional value; positive integers are accepted. By default, fastkperiod=5
+* **fastdmatype [OPTIONAL]**: Moving average type for the fastd moving average, it is a optional value. By default: fastdmatype=0, check the Alphavantage documentation for the mapping. 
 
 Please notice that the info above are copied from the official alphavantage documentation, that you can find [here](https://www.alphavantage.co/documentation/).  
 
@@ -98,7 +98,7 @@ public enum STOCHRSI_interval
 }
 
 ```  
-**STOCHRSI_series_type**: 
+**STOCHRSI_series_type**: The price type in the time series. The types supported are: close, open, high, low
 ```  
 
 public enum STOCHRSI_series_type
@@ -111,7 +111,7 @@ public enum STOCHRSI_series_type
 }
 
 ```  
-**STOCHRSI_fastdmatype**: 
+**STOCHRSI_fastdmatype**: Moving average type for the fastd moving average, it is a optional value. By default: fastdmatype=0, check the Alphavantage documentation for the mapping. 
 ```  
 
 public enum STOCHRSI_fastdmatype
@@ -132,7 +132,7 @@ public enum STOCHRSI_fastdmatype
   
 
 ***
-## STOCHRSI Response?
+## STOCHRSI Response
 The response of a STOCHRSI request is an object that implements the **IAvapiResponse_STOCHRSI** interface.
 ```
 
@@ -151,7 +151,7 @@ public interface IAvapiResponse_STOCHRSI
 ```
 The **IAvapiResponse_STOCHRSI** interface has two members: RowData and Data.
 * **RowData**: represents the json response in string format.
-* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface IAvapiResponse_STOCHRSI_Content.
+* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface **IAvapiResponse_STOCHRSI_Content**.
   
 
 ***
@@ -190,10 +190,7 @@ namespace Avapi
                  Const_STOCHRSI.STOCHRSI_fastdmatype.n_0);
 
             // Printout the results
+            Console.WriteLine("******** RAW DATA STOCHRSI ********");
             Console.WriteLine(stochrsiResponse.RowData);
-        }
-    }
-}
 
 ```
-

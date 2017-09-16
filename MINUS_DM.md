@@ -1,5 +1,5 @@
 ## What MINUS_DM does?
-This API returns the minus directional movement (MINUS_DM) values.  
+This API returns the minus directional movement (MINUS_DM) values. The related REST API documentation is [here](https://www.alphavantage.co/documentation/#minusdm)  
 
 ***
 ## Including the MINUS_DM namespace
@@ -56,9 +56,9 @@ IAvapiResponse_MINUS_DM Query(string symbol,
 
 ### Parameters
 The parameters below are needed to perform the MINUS_DM request.  
-* **symbol**: The name of the equity of your choice
+* **symbol**: The name of the equity
 * **interval**: The time interval between two consecutive data points in the time series.
-* **time_period**: No description available
+* **time_period**: Number of data points used to calculate each MINUS_DM value. 
 
 Please notice that the info above are copied from the official alphavantage documentation, that you can find [here](https://www.alphavantage.co/documentation/).  
 
@@ -87,7 +87,7 @@ public enum MINUS_DM_interval
   
 
 ***
-## MINUS_DM Response?
+## MINUS_DM Response
 The response of a MINUS_DM request is an object that implements the **IAvapiResponse_MINUS_DM** interface.
 ```
 
@@ -106,7 +106,7 @@ public interface IAvapiResponse_MINUS_DM
 ```
 The **IAvapiResponse_MINUS_DM** interface has two members: RowData and Data.
 * **RowData**: represents the json response in string format.
-* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface IAvapiResponse_MINUS_DM_Content.
+* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface **IAvapiResponse_MINUS_DM_Content**.
   
 
 ***
@@ -141,10 +141,7 @@ namespace Avapi
                  10);
 
             // Printout the results
+            Console.WriteLine("******** RAW DATA MINUS_DM ********");
             Console.WriteLine(minus_dmResponse.RowData);
-        }
-    }
-}
 
 ```
-
