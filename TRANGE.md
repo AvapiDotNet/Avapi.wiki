@@ -70,11 +70,6 @@ The request with constants implies the use of different enums:
 public enum TRANGE_interval
 {
 	none,
-	n_1min,
-	n_5min,
-	n_15min,
-	n_30min,
-	n_60min,
 	daily,
 	weekly,
 	monthly
@@ -90,7 +85,7 @@ The response of a TRANGE request is an object that implements the **IAvapiRespon
 
 public interface IAvapiResponse_TRANGE
 {
-    string RowData
+    string RawData
     {
         get;
     }
@@ -101,9 +96,9 @@ public interface IAvapiResponse_TRANGE
 }
 
 ```
-The **IAvapiResponse_TRANGE** interface has two members: RowData and Data.
-* **RowData**: represents the json response in string format.
-* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface **IAvapiResponse_TRANGE_Content**.
+The **IAvapiResponse_TRANGE** interface has two members: RawData and Data.
+* **RawData**: represents the json response in string format.
+* **Data**: It represents the parsed response in an object implementing the interface **IAvapiResponse_TRANGE_Content**.
   
 
 ***
@@ -134,10 +129,36 @@ namespace Avapi
             IAvapiResponse_TRANGE trangeResponse = 
             trange.Query(
                  "MSFT",
-                 Const_TRANGE.TRANGE_interval.n_1min);
+                 Const_TRANGE.TRANGE_interval.daily);
 
             // Printout the results
             Console.WriteLine("******** RAW DATA TRANGE ********");
-            Console.WriteLine(trangeResponse.RowData);
+            Console.WriteLine(trangeResponse.RawData);
+
+            Console.WriteLine("******** STRUCTURED DATA TRANGE ********");
+            var data = trangeResponse.Data;
+            if (data.Error)
+            {
+                Console.WriteLine(data.ErrorMessage);
+            }
+            else
+            {
+                Console.WriteLine("Symbol: " + data.MetaData.Symbol);
+                Console.WriteLine("Indicator: " + data.MetaData.Indicator);
+                Console.WriteLine("LastRefreshed: " + data.MetaData.LastRefreshed);
+                Console.WriteLine("Interval: " + data.MetaData.Interval);
+                Console.WriteLine("TimeZone: " + data.MetaData.TimeZone);
+                Console.WriteLine("========================");
+                Console.WriteLine("========================");
+                foreach (var technical in data.TechnicalIndicator)
+                {
+                    Console.WriteLine("TRANGE: " + technical.TRANGE);
+                    Console.WriteLine("DateTime: " + technical.DateTime);
+                    Console.WriteLine("========================");
+                }
+            }
+        }
+    }
+}
 
 ```

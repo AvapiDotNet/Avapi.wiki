@@ -77,11 +77,6 @@ The request with constants implies the use of different enums:
 public enum TEMA_interval
 {
 	none,
-	n_1min,
-	n_5min,
-	n_15min,
-	n_30min,
-	n_60min,
 	daily,
 	weekly,
 	monthly
@@ -110,7 +105,7 @@ The response of a TEMA request is an object that implements the **IAvapiResponse
 
 public interface IAvapiResponse_TEMA
 {
-    string RowData
+    string RawData
     {
         get;
     }
@@ -121,9 +116,9 @@ public interface IAvapiResponse_TEMA
 }
 
 ```
-The **IAvapiResponse_TEMA** interface has two members: RowData and Data.
-* **RowData**: represents the json response in string format.
-* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface **IAvapiResponse_TEMA_Content**.
+The **IAvapiResponse_TEMA** interface has two members: RawData and Data.
+* **RawData**: represents the json response in string format.
+* **Data**: It represents the parsed response in an object implementing the interface **IAvapiResponse_TEMA_Content**.
   
 
 ***
@@ -154,12 +149,40 @@ namespace Avapi
             IAvapiResponse_TEMA temaResponse = 
             tema.Query(
                  "MSFT",
-                 Const_TEMA.TEMA_interval.n_1min,
+                 Const_TEMA.TEMA_interval.daily,
                  10,
                  Const_TEMA.TEMA_series_type.close);
 
             // Printout the results
             Console.WriteLine("******** RAW DATA TEMA ********");
-            Console.WriteLine(temaResponse.RowData);
+            Console.WriteLine(temaResponse.RawData);
+
+            Console.WriteLine("******** STRUCTURED DATA TEMA ********");
+            var data = temaResponse.Data;
+            if (data.Error)
+            {
+                Console.WriteLine(data.ErrorMessage);
+            }
+            else
+            {
+                Console.WriteLine("Symbol: " + data.MetaData.Symbol);
+                Console.WriteLine("Indicator: " + data.MetaData.Indicator);
+                Console.WriteLine("LastRefreshed: " + data.MetaData.LastRefreshed);
+                Console.WriteLine("Interval: " + data.MetaData.Interval);
+                Console.WriteLine("TimePeriod: " + data.MetaData.TimePeriod);
+                Console.WriteLine("SeriesType: " + data.MetaData.SeriesType);
+                Console.WriteLine("TimeZone: " + data.MetaData.TimeZone);
+                Console.WriteLine("========================");
+                Console.WriteLine("========================");
+                foreach (var technical in data.TechnicalIndicator)
+                {
+                    Console.WriteLine("TEMA: " + technical.TEMA);
+                    Console.WriteLine("DateTime: " + technical.DateTime);
+                    Console.WriteLine("========================");
+                }
+            }
+        }
+    }
+}
 
 ```

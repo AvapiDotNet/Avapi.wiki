@@ -70,11 +70,6 @@ The request with constants implies the use of different enums:
 public enum BOP_interval
 {
 	none,
-	n_1min,
-	n_5min,
-	n_15min,
-	n_30min,
-	n_60min,
 	daily,
 	weekly,
 	monthly
@@ -90,7 +85,7 @@ The response of a BOP request is an object that implements the **IAvapiResponse_
 
 public interface IAvapiResponse_BOP
 {
-    string RowData
+    string RawData
     {
         get;
     }
@@ -101,9 +96,9 @@ public interface IAvapiResponse_BOP
 }
 
 ```
-The **IAvapiResponse_BOP** interface has two members: RowData and Data.
-* **RowData**: represents the json response in string format.
-* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface **IAvapiResponse_BOP_Content**.
+The **IAvapiResponse_BOP** interface has two members: RawData and Data.
+* **RawData**: represents the json response in string format.
+* **Data**: It represents the parsed response in an object implementing the interface **IAvapiResponse_BOP_Content**.
   
 
 ***
@@ -134,10 +129,36 @@ namespace Avapi
             IAvapiResponse_BOP bopResponse = 
             bop.Query(
                  "MSFT",
-                 Const_BOP.BOP_interval.n_1min);
+                 Const_BOP.BOP_interval.daily);
 
             // Printout the results
             Console.WriteLine("******** RAW DATA BOP ********");
-            Console.WriteLine(bopResponse.RowData);
+            Console.WriteLine(bopResponse.RawData);
+
+            Console.WriteLine("******** STRUCTURED DATA BOP ********");
+            var data = bopResponse.Data;
+            if (data.Error)
+            {
+                Console.WriteLine(data.ErrorMessage);
+            }
+            else
+            {
+                Console.WriteLine("Symbol: " + data.MetaData.Symbol);
+                Console.WriteLine("Indicator: " + data.MetaData.Indicator);
+                Console.WriteLine("LastRefreshed: " + data.MetaData.LastRefreshed);
+                Console.WriteLine("Interval: " + data.MetaData.Interval);
+                Console.WriteLine("TimeZone: " + data.MetaData.TimeZone);
+                Console.WriteLine("========================");
+                Console.WriteLine("========================");
+                foreach (var technical in data.TechnicalIndicator)
+                {
+                    Console.WriteLine("BOP: " + technical.BOP);
+                    Console.WriteLine("DateTime: " + technical.DateTime);
+                    Console.WriteLine("========================");
+                }
+            }
+        }
+    }
+}
 
 ```

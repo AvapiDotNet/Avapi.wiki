@@ -83,11 +83,6 @@ The request with constants implies the use of different enums:
 public enum MACD_interval
 {
 	none,
-	n_1min,
-	n_5min,
-	n_15min,
-	n_30min,
-	n_60min,
 	daily,
 	weekly,
 	monthly
@@ -116,7 +111,7 @@ The response of a MACD request is an object that implements the **IAvapiResponse
 
 public interface IAvapiResponse_MACD
 {
-    string RowData
+    string RawData
     {
         get;
     }
@@ -127,9 +122,9 @@ public interface IAvapiResponse_MACD
 }
 
 ```
-The **IAvapiResponse_MACD** interface has two members: RowData and Data.
-* **RowData**: represents the json response in string format.
-* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface **IAvapiResponse_MACD_Content**.
+The **IAvapiResponse_MACD** interface has two members: RawData and Data.
+* **RawData**: represents the json response in string format.
+* **Data**: It represents the parsed response in an object implementing the interface **IAvapiResponse_MACD_Content**.
   
 
 ***
@@ -160,7 +155,7 @@ namespace Avapi
             IAvapiResponse_MACD macdResponse = 
             macd.Query(
                  "MSFT",
-                 Const_MACD.MACD_interval.n_1min,
+                 Const_MACD.MACD_interval.daily,
                  Const_MACD.MACD_series_type.close,
                  10,
                  10,
@@ -168,6 +163,38 @@ namespace Avapi
 
             // Printout the results
             Console.WriteLine("******** RAW DATA MACD ********");
-            Console.WriteLine(macdResponse.RowData);
+            Console.WriteLine(macdResponse.RawData);
+
+            Console.WriteLine("******** STRUCTURED DATA MACD ********");
+            var data = macdResponse.Data;
+            if (data.Error)
+            {
+                Console.WriteLine(data.ErrorMessage);
+            }
+            else
+            {
+                Console.WriteLine("Symbol: " + data.MetaData.Symbol);
+                Console.WriteLine("Indicator: " + data.MetaData.Indicator);
+                Console.WriteLine("LastRefreshed: " + data.MetaData.LastRefreshed);
+                Console.WriteLine("Interval: " + data.MetaData.Interval);
+                Console.WriteLine("FastPeriod: " + data.MetaData.FastPeriod);
+                Console.WriteLine("SlowPeriod: " + data.MetaData.SlowPeriod);
+                Console.WriteLine("SignalPeriod: " + data.MetaData.SignalPeriod);
+                Console.WriteLine("SeriesType: " + data.MetaData.SeriesType);
+                Console.WriteLine("TimeZone: " + data.MetaData.TimeZone);
+                Console.WriteLine("========================");
+                Console.WriteLine("========================");
+                foreach (var technical in data.TechnicalIndicator)
+                {
+                    Console.WriteLine("MACD_Hist: " + technical.MACD_Hist);
+                    Console.WriteLine("MACD_Signal: " + technical.MACD_Signal);
+                    Console.WriteLine("MACD: " + technical.MACD);
+                    Console.WriteLine("DateTime: " + technical.DateTime);
+                    Console.WriteLine("========================");
+                }
+            }
+        }
+    }
+}
 
 ```

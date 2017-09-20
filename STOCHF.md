@@ -80,11 +80,6 @@ The request with constants implies the use of different enums:
 public enum STOCHF_interval
 {
 	none,
-	n_1min,
-	n_5min,
-	n_15min,
-	n_30min,
-	n_60min,
 	daily,
 	weekly,
 	monthly
@@ -118,7 +113,7 @@ The response of a STOCHF request is an object that implements the **IAvapiRespon
 
 public interface IAvapiResponse_STOCHF
 {
-    string RowData
+    string RawData
     {
         get;
     }
@@ -129,9 +124,9 @@ public interface IAvapiResponse_STOCHF
 }
 
 ```
-The **IAvapiResponse_STOCHF** interface has two members: RowData and Data.
-* **RowData**: represents the json response in string format.
-* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface **IAvapiResponse_STOCHF_Content**.
+The **IAvapiResponse_STOCHF** interface has two members: RawData and Data.
+* **RawData**: represents the json response in string format.
+* **Data**: It represents the parsed response in an object implementing the interface **IAvapiResponse_STOCHF_Content**.
   
 
 ***
@@ -162,13 +157,43 @@ namespace Avapi
             IAvapiResponse_STOCHF stochfResponse = 
             stochf.Query(
                  "MSFT",
-                 Const_STOCHF.STOCHF_interval.n_1min,
+                 Const_STOCHF.STOCHF_interval.daily,
                  10,
                  10,
                  Const_STOCHF.STOCHF_fastdmatype.n_0);
 
             // Printout the results
             Console.WriteLine("******** RAW DATA STOCHF ********");
-            Console.WriteLine(stochfResponse.RowData);
+            Console.WriteLine(stochfResponse.RawData);
+
+            Console.WriteLine("******** STRUCTURED DATA STOCHF ********");
+            var data = stochfResponse.Data;
+            if (data.Error)
+            {
+                Console.WriteLine(data.ErrorMessage);
+            }
+            else
+            {
+                Console.WriteLine("Symbol: " + data.MetaData.Symbol);
+                Console.WriteLine("Indicator: " + data.MetaData.Indicator);
+                Console.WriteLine("LastRefreshed: " + data.MetaData.LastRefreshed);
+                Console.WriteLine("Interval: " + data.MetaData.Interval);
+                Console.WriteLine("FastKPeriod: " + data.MetaData.FastKPeriod);
+                Console.WriteLine("FastDPeriod: " + data.MetaData.FastDPeriod);
+                Console.WriteLine("FastDMAType: " + data.MetaData.FastDMAType);
+                Console.WriteLine("TimeZone: " + data.MetaData.TimeZone);
+                Console.WriteLine("========================");
+                Console.WriteLine("========================");
+                foreach (var technical in data.TechnicalIndicator)
+                {
+                    Console.WriteLine("FastK: " + technical.FastK);
+                    Console.WriteLine("FastD: " + technical.FastD);
+                    Console.WriteLine("DateTime: " + technical.DateTime);
+                    Console.WriteLine("========================");
+                }
+            }
+        }
+    }
+}
 
 ```

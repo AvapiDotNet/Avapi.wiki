@@ -14,7 +14,7 @@ The response of a SECTOR request is an object that implements the **IAvapiRespon
 
 public interface IAvapiResponse_SECTOR
 {
-    string RowData
+    string RawData
     {
         get;
     }
@@ -25,8 +25,8 @@ public interface IAvapiResponse_SECTOR
 }
 
 ```
-The **IAvapiResponse_SECTOR** interface has two members: RowData and Data.
-* **RowData**: represents the json response in string format.
+The **IAvapiResponse_SECTOR** interface has two members: RawData and Data.
+* **RawData**: represents the json response in string format.
 * **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface **IAvapiResponse_SECTOR_Content**.
   
 
@@ -60,6 +60,6 @@ namespace Avapi
 
             // Printout the results
             Console.WriteLine("******** RAW DATA SECTOR ********");
-            Console.WriteLine(sectorResponse.RowData);
+            Console.WriteLine(sectorResponse.RawData);
 
 ```

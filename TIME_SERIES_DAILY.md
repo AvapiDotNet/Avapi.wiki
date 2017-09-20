@@ -99,7 +99,7 @@ The response of a TIME_SERIES_DAILY request is an object that implements the **I
 
 public interface IAvapiResponse_TIME_SERIES_DAILY
 {
-    string RowData
+    string RawData
     {
         get;
     }
@@ -110,8 +110,8 @@ public interface IAvapiResponse_TIME_SERIES_DAILY
 }
 
 ```
-The **IAvapiResponse_TIME_SERIES_DAILY** interface has two members: RowData and Data.
-* **RowData**: represents the json response in string format.
+The **IAvapiResponse_TIME_SERIES_DAILY** interface has two members: RawData and Data.
+* **RawData**: represents the json response in string format.
 * **Data**: It represents the parsed response in an object implementing the interface **IAvapiResponse_TIME_SERIES_DAILY_Content**.
   
 
@@ -148,7 +148,7 @@ namespace Avapi
 
             // Printout the results
             Console.WriteLine("******** RAW DATA TIME_SERIES_DAILY ********");
-            Console.WriteLine(time_series_dailyResponse.RowData);
+            Console.WriteLine(time_series_dailyResponse.RawData);
 
             Console.WriteLine("******** STRUCTURED DATA TIME_SERIES_DAILY ********");
             var data = time_series_dailyResponse.Data;

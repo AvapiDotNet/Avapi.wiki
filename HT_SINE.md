@@ -74,11 +74,6 @@ The request with constants implies the use of different enums:
 public enum HT_SINE_interval
 {
 	none,
-	n_1min,
-	n_5min,
-	n_15min,
-	n_30min,
-	n_60min,
 	daily,
 	weekly,
 	monthly
@@ -107,7 +102,7 @@ The response of a HT_SINE request is an object that implements the **IAvapiRespo
 
 public interface IAvapiResponse_HT_SINE
 {
-    string RowData
+    string RawData
     {
         get;
     }
@@ -118,9 +113,9 @@ public interface IAvapiResponse_HT_SINE
 }
 
 ```
-The **IAvapiResponse_HT_SINE** interface has two members: RowData and Data.
-* **RowData**: represents the json response in string format.
-* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface **IAvapiResponse_HT_SINE_Content**.
+The **IAvapiResponse_HT_SINE** interface has two members: RawData and Data.
+* **RawData**: represents the json response in string format.
+* **Data**: It represents the parsed response in an object implementing the interface **IAvapiResponse_HT_SINE_Content**.
   
 
 ***
@@ -151,11 +146,39 @@ namespace Avapi
             IAvapiResponse_HT_SINE ht_sineResponse = 
             ht_sine.Query(
                  "MSFT",
-                 Const_HT_SINE.HT_SINE_interval.n_1min,
+                 Const_HT_SINE.HT_SINE_interval.daily,
                  Const_HT_SINE.HT_SINE_series_type.close);
 
             // Printout the results
             Console.WriteLine("******** RAW DATA HT_SINE ********");
-            Console.WriteLine(ht_sineResponse.RowData);
+            Console.WriteLine(ht_sineResponse.RawData);
+
+            Console.WriteLine("******** STRUCTURED DATA HT_SINE ********");
+            var data = ht_sineResponse.Data;
+            if (data.Error)
+            {
+                Console.WriteLine(data.ErrorMessage);
+            }
+            else
+            {
+                Console.WriteLine("Symbol: " + data.MetaData.Symbol);
+                Console.WriteLine("Indicator: " + data.MetaData.Indicator);
+                Console.WriteLine("LastRefreshed: " + data.MetaData.LastRefreshed);
+                Console.WriteLine("Interval: " + data.MetaData.Interval);
+                Console.WriteLine("SeriesType: " + data.MetaData.SeriesType);
+                Console.WriteLine("TimeZone: " + data.MetaData.TimeZone);
+                Console.WriteLine("========================");
+                Console.WriteLine("========================");
+                foreach (var technical in data.TechnicalIndicator)
+                {
+                    Console.WriteLine("SINE: " + technical.SINE);
+                    Console.WriteLine("LEAD_SINE: " + technical.LEAD_SINE);
+                    Console.WriteLine("DateTime: " + technical.DateTime);
+                    Console.WriteLine("========================");
+                }
+            }
+        }
+    }
+}
 
 ```

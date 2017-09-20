@@ -118,7 +118,7 @@ The response of a TIME_SERIES_INTRADAY request is an object that implements the 
 
 public interface IAvapiResponse_TIME_SERIES_INTRADAY
 {
-    string RowData
+    string RawData
     {
         get;
     }
@@ -129,8 +129,8 @@ public interface IAvapiResponse_TIME_SERIES_INTRADAY
 }
 
 ```
-The **IAvapiResponse_TIME_SERIES_INTRADAY** interface has two members: RowData and Data.
-* **RowData**: represents the json response in string format.
+The **IAvapiResponse_TIME_SERIES_INTRADAY** interface has two members: RawData and Data.
+* **RawData**: represents the json response in string format.
 * **Data**: It represents the parsed response in an object implementing the interface **IAvapiResponse_TIME_SERIES_INTRADAY_Content**.
   
 
@@ -168,7 +168,7 @@ namespace Avapi
 
             // Printout the results
             Console.WriteLine("******** RAW DATA TIME_SERIES_INTRADAY ********");
-            Console.WriteLine(time_series_intradayResponse.RowData);
+            Console.WriteLine(time_series_intradayResponse.RawData);
 
             Console.WriteLine("******** STRUCTURED DATA TIME_SERIES_INTRADAY ********");
             var data = time_series_intradayResponse.Data;

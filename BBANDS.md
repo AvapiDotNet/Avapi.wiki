@@ -87,11 +87,6 @@ The request with constants implies the use of different enums:
 public enum BBANDS_interval
 {
 	none,
-	n_1min,
-	n_5min,
-	n_15min,
-	n_30min,
-	n_60min,
 	daily,
 	weekly,
 	monthly
@@ -138,7 +133,7 @@ The response of a BBANDS request is an object that implements the **IAvapiRespon
 
 public interface IAvapiResponse_BBANDS
 {
-    string RowData
+    string RawData
     {
         get;
     }
@@ -149,9 +144,9 @@ public interface IAvapiResponse_BBANDS
 }
 
 ```
-The **IAvapiResponse_BBANDS** interface has two members: RowData and Data.
-* **RowData**: represents the json response in string format.
-* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface **IAvapiResponse_BBANDS_Content**.
+The **IAvapiResponse_BBANDS** interface has two members: RawData and Data.
+* **RawData**: represents the json response in string format.
+* **Data**: It represents the parsed response in an object implementing the interface **IAvapiResponse_BBANDS_Content**.
   
 
 ***
@@ -182,7 +177,7 @@ namespace Avapi
             IAvapiResponse_BBANDS bbandsResponse = 
             bbands.Query(
                  "MSFT",
-                 Const_BBANDS.BBANDS_interval.n_1min,
+                 Const_BBANDS.BBANDS_interval.daily,
                  10,
                  Const_BBANDS.BBANDS_series_type.close,
                  10,
@@ -191,6 +186,39 @@ namespace Avapi
 
             // Printout the results
             Console.WriteLine("******** RAW DATA BBANDS ********");
-            Console.WriteLine(bbandsResponse.RowData);
+            Console.WriteLine(bbandsResponse.RawData);
+
+            Console.WriteLine("******** STRUCTURED DATA BBANDS ********");
+            var data = bbandsResponse.Data;
+            if (data.Error)
+            {
+                Console.WriteLine(data.ErrorMessage);
+            }
+            else
+            {
+                Console.WriteLine("Symbol: " + data.MetaData.Symbol);
+                Console.WriteLine("Indicator: " + data.MetaData.Indicator);
+                Console.WriteLine("LastRefreshed: " + data.MetaData.LastRefreshed);
+                Console.WriteLine("Interval: " + data.MetaData.Interval);
+                Console.WriteLine("TimePeriod: " + data.MetaData.TimePeriod);
+                Console.WriteLine("DeviationUpper: " + data.MetaData.DeviationUpper);
+                Console.WriteLine("DeviationLower: " + data.MetaData.DeviationLower);
+                Console.WriteLine("MAType: " + data.MetaData.MAType);
+                Console.WriteLine("SeriesType: " + data.MetaData.SeriesType);
+                Console.WriteLine("TimeZone: " + data.MetaData.TimeZone);
+                Console.WriteLine("========================");
+                Console.WriteLine("========================");
+                foreach (var technical in data.TechnicalIndicator)
+                {
+                    Console.WriteLine("LowerBand: " + technical.LowerBand);
+                    Console.WriteLine("UpperBand: " + technical.UpperBand);
+                    Console.WriteLine("MiddleBand: " + technical.MiddleBand);
+                    Console.WriteLine("DateTime: " + technical.DateTime);
+                    Console.WriteLine("========================");
+                }
+            }
+        }
+    }
+}
 
 ```

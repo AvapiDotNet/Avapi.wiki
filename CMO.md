@@ -77,11 +77,6 @@ The request with constants implies the use of different enums:
 public enum CMO_interval
 {
 	none,
-	n_1min,
-	n_5min,
-	n_15min,
-	n_30min,
-	n_60min,
 	daily,
 	weekly,
 	monthly
@@ -110,7 +105,7 @@ The response of a CMO request is an object that implements the **IAvapiResponse_
 
 public interface IAvapiResponse_CMO
 {
-    string RowData
+    string RawData
     {
         get;
     }
@@ -121,9 +116,9 @@ public interface IAvapiResponse_CMO
 }
 
 ```
-The **IAvapiResponse_CMO** interface has two members: RowData and Data.
-* **RowData**: represents the json response in string format.
-* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface **IAvapiResponse_CMO_Content**.
+The **IAvapiResponse_CMO** interface has two members: RawData and Data.
+* **RawData**: represents the json response in string format.
+* **Data**: It represents the parsed response in an object implementing the interface **IAvapiResponse_CMO_Content**.
   
 
 ***
@@ -154,12 +149,40 @@ namespace Avapi
             IAvapiResponse_CMO cmoResponse = 
             cmo.Query(
                  "MSFT",
-                 Const_CMO.CMO_interval.n_1min,
+                 Const_CMO.CMO_interval.daily,
                  10,
                  Const_CMO.CMO_series_type.close);
 
             // Printout the results
             Console.WriteLine("******** RAW DATA CMO ********");
-            Console.WriteLine(cmoResponse.RowData);
+            Console.WriteLine(cmoResponse.RawData);
+
+            Console.WriteLine("******** STRUCTURED DATA CMO ********");
+            var data = cmoResponse.Data;
+            if (data.Error)
+            {
+                Console.WriteLine(data.ErrorMessage);
+            }
+            else
+            {
+                Console.WriteLine("Symbol: " + data.MetaData.Symbol);
+                Console.WriteLine("Indicator: " + data.MetaData.Indicator);
+                Console.WriteLine("LastRefreshed: " + data.MetaData.LastRefreshed);
+                Console.WriteLine("Interval: " + data.MetaData.Interval);
+                Console.WriteLine("TimePeriod: " + data.MetaData.TimePeriod);
+                Console.WriteLine("SeriesType: " + data.MetaData.SeriesType);
+                Console.WriteLine("TimeZone: " + data.MetaData.TimeZone);
+                Console.WriteLine("========================");
+                Console.WriteLine("========================");
+                foreach (var technical in data.TechnicalIndicator)
+                {
+                    Console.WriteLine("CMO: " + technical.CMO);
+                    Console.WriteLine("DateTime: " + technical.DateTime);
+                    Console.WriteLine("========================");
+                }
+            }
+        }
+    }
+}
 
 ```

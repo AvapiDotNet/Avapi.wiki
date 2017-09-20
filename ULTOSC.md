@@ -79,11 +79,6 @@ The request with constants implies the use of different enums:
 public enum ULTOSC_interval
 {
 	none,
-	n_1min,
-	n_5min,
-	n_15min,
-	n_30min,
-	n_60min,
 	daily,
 	weekly,
 	monthly
@@ -99,7 +94,7 @@ The response of a ULTOSC request is an object that implements the **IAvapiRespon
 
 public interface IAvapiResponse_ULTOSC
 {
-    string RowData
+    string RawData
     {
         get;
     }
@@ -110,9 +105,9 @@ public interface IAvapiResponse_ULTOSC
 }
 
 ```
-The **IAvapiResponse_ULTOSC** interface has two members: RowData and Data.
-* **RowData**: represents the json response in string format.
-* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface **IAvapiResponse_ULTOSC_Content**.
+The **IAvapiResponse_ULTOSC** interface has two members: RawData and Data.
+* **RawData**: represents the json response in string format.
+* **Data**: It represents the parsed response in an object implementing the interface **IAvapiResponse_ULTOSC_Content**.
   
 
 ***
@@ -143,13 +138,42 @@ namespace Avapi
             IAvapiResponse_ULTOSC ultoscResponse = 
             ultosc.Query(
                  "MSFT",
-                 Const_ULTOSC.ULTOSC_interval.n_1min,
+                 Const_ULTOSC.ULTOSC_interval.daily,
                  10,
                  10,
                  10);
 
             // Printout the results
             Console.WriteLine("******** RAW DATA ULTOSC ********");
-            Console.WriteLine(ultoscResponse.RowData);
+            Console.WriteLine(ultoscResponse.RawData);
+
+            Console.WriteLine("******** STRUCTURED DATA ULTOSC ********");
+            var data = ultoscResponse.Data;
+            if (data.Error)
+            {
+                Console.WriteLine(data.ErrorMessage);
+            }
+            else
+            {
+                Console.WriteLine("Symbol: " + data.MetaData.Symbol);
+                Console.WriteLine("Indicator: " + data.MetaData.Indicator);
+                Console.WriteLine("LastRefreshed: " + data.MetaData.LastRefreshed);
+                Console.WriteLine("Interval: " + data.MetaData.Interval);
+                Console.WriteLine("TimePeriod1: " + data.MetaData.TimePeriod1);
+                Console.WriteLine("TimePeriod2: " + data.MetaData.TimePeriod2);
+                Console.WriteLine("TimePeriod3: " + data.MetaData.TimePeriod3);
+                Console.WriteLine("TimeZone: " + data.MetaData.TimeZone);
+                Console.WriteLine("========================");
+                Console.WriteLine("========================");
+                foreach (var technical in data.TechnicalIndicator)
+                {
+                    Console.WriteLine("ULTOSC: " + technical.ULTOSC);
+                    Console.WriteLine("DateTime: " + technical.DateTime);
+                    Console.WriteLine("========================");
+                }
+            }
+        }
+    }
+}
 
 ```

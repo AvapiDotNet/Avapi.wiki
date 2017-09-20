@@ -84,7 +84,7 @@ The response of a TIME_SERIES_MONTHLY request is an object that implements the *
 
 public interface IAvapiResponse_TIME_SERIES_MONTHLY
 {
-    string RowData
+    string RawData
     {
         get;
     }
@@ -95,8 +95,8 @@ public interface IAvapiResponse_TIME_SERIES_MONTHLY
 }
 
 ```
-The **IAvapiResponse_TIME_SERIES_MONTHLY** interface has two members: RowData and Data.
-* **RowData**: represents the json response in string format.
+The **IAvapiResponse_TIME_SERIES_MONTHLY** interface has two members: RawData and Data.
+* **RawData**: represents the json response in string format.
 * **Data**: It represents the parsed response in an object implementing the interface **IAvapiResponse_TIME_SERIES_MONTHLY_Content**.
   
 
@@ -132,7 +132,7 @@ namespace Avapi
 
             // Printout the results
             Console.WriteLine("******** RAW DATA TIME_SERIES_MONTHLY ********");
-            Console.WriteLine(time_series_monthlyResponse.RowData);
+            Console.WriteLine(time_series_monthlyResponse.RawData);
 
             Console.WriteLine("******** STRUCTURED DATA TIME_SERIES_MONTHLY ********");
             var data = time_series_monthlyResponse.Data;

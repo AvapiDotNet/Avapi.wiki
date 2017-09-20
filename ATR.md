@@ -73,11 +73,6 @@ The request with constants implies the use of different enums:
 public enum ATR_interval
 {
 	none,
-	n_1min,
-	n_5min,
-	n_15min,
-	n_30min,
-	n_60min,
 	daily,
 	weekly,
 	monthly
@@ -93,7 +88,7 @@ The response of a ATR request is an object that implements the **IAvapiResponse_
 
 public interface IAvapiResponse_ATR
 {
-    string RowData
+    string RawData
     {
         get;
     }
@@ -104,9 +99,9 @@ public interface IAvapiResponse_ATR
 }
 
 ```
-The **IAvapiResponse_ATR** interface has two members: RowData and Data.
-* **RowData**: represents the json response in string format.
-* **Data**: it is not implemented yet, but it represents the parsed response in an object implementing the interface **IAvapiResponse_ATR_Content**.
+The **IAvapiResponse_ATR** interface has two members: RawData and Data.
+* **RawData**: represents the json response in string format.
+* **Data**: It represents the parsed response in an object implementing the interface **IAvapiResponse_ATR_Content**.
   
 
 ***
@@ -137,11 +132,38 @@ namespace Avapi
             IAvapiResponse_ATR atrResponse = 
             atr.Query(
                  "MSFT",
-                 Const_ATR.ATR_interval.n_1min,
+                 Const_ATR.ATR_interval.daily,
                  10);
 
             // Printout the results
             Console.WriteLine("******** RAW DATA ATR ********");
-            Console.WriteLine(atrResponse.RowData);
+            Console.WriteLine(atrResponse.RawData);
+
+            Console.WriteLine("******** STRUCTURED DATA ATR ********");
+            var data = atrResponse.Data;
+            if (data.Error)
+            {
+                Console.WriteLine(data.ErrorMessage);
+            }
+            else
+            {
+                Console.WriteLine("Symbol: " + data.MetaData.Symbol);
+                Console.WriteLine("Indicator: " + data.MetaData.Indicator);
+                Console.WriteLine("LastRefreshed: " + data.MetaData.LastRefreshed);
+                Console.WriteLine("Interval: " + data.MetaData.Interval);
+                Console.WriteLine("TimePeriod: " + data.MetaData.TimePeriod);
+                Console.WriteLine("TimeZone: " + data.MetaData.TimeZone);
+                Console.WriteLine("========================");
+                Console.WriteLine("========================");
+                foreach (var technical in data.TechnicalIndicator)
+                {
+                    Console.WriteLine("ATR: " + technical.ATR);
+                    Console.WriteLine("DateTime: " + technical.DateTime);
+                    Console.WriteLine("========================");
+                }
+            }
+        }
+    }
+}
 
 ```
