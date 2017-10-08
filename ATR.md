@@ -73,6 +73,11 @@ The request with constants implies the use of different enums:
 public enum ATR_interval
 {
 	none,
+	n_1min,
+	n_5min,
+	n_15min,
+	n_30min,
+	n_60min,
 	daily,
 	weekly,
 	monthly
@@ -132,7 +137,7 @@ namespace Avapi
             IAvapiResponse_ATR atrResponse = 
             atr.Query(
                  "MSFT",
-                 Const_ATR.ATR_interval.daily,
+                 Const_ATR.ATR_interval.n_1min,
                  10);
 
             // Printout the results

@@ -70,6 +70,11 @@ The request with constants implies the use of different enums:
 public enum AD_interval
 {
 	none,
+	n_1min,
+	n_5min,
+	n_15min,
+	n_30min,
+	n_60min,
 	daily,
 	weekly,
 	monthly
@@ -129,7 +134,7 @@ namespace Avapi
             IAvapiResponse_AD adResponse = 
             ad.Query(
                  "MSFT",
-                 Const_AD.AD_interval.daily);
+                 Const_AD.AD_interval.n_1min);
 
             // Printout the results
             Console.WriteLine("******** RAW DATA AD ********");
@@ -152,7 +157,7 @@ namespace Avapi
                 Console.WriteLine("========================");
                 foreach (var technical in data.TechnicalIndicator)
                 {
-                    Console.WriteLine("AD: " + technical.AD);
+                    Console.WriteLine("ChaikinAD: " + technical.ChaikinAD);
                     Console.WriteLine("DateTime: " + technical.DateTime);
                     Console.WriteLine("========================");
                 }

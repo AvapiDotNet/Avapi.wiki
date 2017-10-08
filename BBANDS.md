@@ -87,6 +87,11 @@ The request with constants implies the use of different enums:
 public enum BBANDS_interval
 {
 	none,
+	n_1min,
+	n_5min,
+	n_15min,
+	n_30min,
+	n_60min,
 	daily,
 	weekly,
 	monthly
@@ -177,7 +182,7 @@ namespace Avapi
             IAvapiResponse_BBANDS bbandsResponse = 
             bbands.Query(
                  "MSFT",
-                 Const_BBANDS.BBANDS_interval.daily,
+                 Const_BBANDS.BBANDS_interval.n_1min,
                  10,
                  Const_BBANDS.BBANDS_series_type.close,
                  10,
@@ -210,9 +215,9 @@ namespace Avapi
                 Console.WriteLine("========================");
                 foreach (var technical in data.TechnicalIndicator)
                 {
-                    Console.WriteLine("LowerBand: " + technical.LowerBand);
-                    Console.WriteLine("UpperBand: " + technical.UpperBand);
-                    Console.WriteLine("MiddleBand: " + technical.MiddleBand);
+                    Console.WriteLine("RealLowerBand: " + technical.RealLowerBand);
+                    Console.WriteLine("RealUpperBand: " + technical.RealUpperBand);
+                    Console.WriteLine("RealMiddleBand: " + technical.RealMiddleBand);
                     Console.WriteLine("DateTime: " + technical.DateTime);
                     Console.WriteLine("========================");
                 }

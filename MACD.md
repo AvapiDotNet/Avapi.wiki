@@ -83,6 +83,11 @@ The request with constants implies the use of different enums:
 public enum MACD_interval
 {
 	none,
+	n_1min,
+	n_5min,
+	n_15min,
+	n_30min,
+	n_60min,
 	daily,
 	weekly,
 	monthly
@@ -155,7 +160,7 @@ namespace Avapi
             IAvapiResponse_MACD macdResponse = 
             macd.Query(
                  "MSFT",
-                 Const_MACD.MACD_interval.daily,
+                 Const_MACD.MACD_interval.n_1min,
                  Const_MACD.MACD_series_type.close,
                  10,
                  10,

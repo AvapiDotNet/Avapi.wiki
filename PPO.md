@@ -84,6 +84,11 @@ The request with constants implies the use of different enums:
 public enum PPO_interval
 {
 	none,
+	n_1min,
+	n_5min,
+	n_15min,
+	n_30min,
+	n_60min,
 	daily,
 	weekly,
 	monthly
@@ -174,7 +179,7 @@ namespace Avapi
             IAvapiResponse_PPO ppoResponse = 
             ppo.Query(
                  "MSFT",
-                 Const_PPO.PPO_interval.daily,
+                 Const_PPO.PPO_interval.n_1min,
                  Const_PPO.PPO_series_type.close,
                  10,
                  10,

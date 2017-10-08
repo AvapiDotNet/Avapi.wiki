@@ -74,6 +74,11 @@ The request with constants implies the use of different enums:
 public enum HT_TRENDMODE_interval
 {
 	none,
+	n_1min,
+	n_5min,
+	n_15min,
+	n_30min,
+	n_60min,
 	daily,
 	weekly,
 	monthly
@@ -146,7 +151,7 @@ namespace Avapi
             IAvapiResponse_HT_TRENDMODE ht_trendmodeResponse = 
             ht_trendmode.Query(
                  "MSFT",
-                 Const_HT_TRENDMODE.HT_TRENDMODE_interval.daily,
+                 Const_HT_TRENDMODE.HT_TRENDMODE_interval.n_1min,
                  Const_HT_TRENDMODE.HT_TRENDMODE_series_type.close);
 
             // Printout the results
@@ -171,7 +176,7 @@ namespace Avapi
                 Console.WriteLine("========================");
                 foreach (var technical in data.TechnicalIndicator)
                 {
-                    Console.WriteLine("HT_TRENDMODE: " + technical.HT_TRENDMODE);
+                    Console.WriteLine("TRENDMODE: " + technical.TRENDMODE);
                     Console.WriteLine("DateTime: " + technical.DateTime);
                     Console.WriteLine("========================");
                 }

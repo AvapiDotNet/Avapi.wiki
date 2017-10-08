@@ -77,6 +77,11 @@ The request with constants implies the use of different enums:
 public enum TRIX_interval
 {
 	none,
+	n_1min,
+	n_5min,
+	n_15min,
+	n_30min,
+	n_60min,
 	daily,
 	weekly,
 	monthly
@@ -149,7 +154,7 @@ namespace Avapi
             IAvapiResponse_TRIX trixResponse = 
             trix.Query(
                  "MSFT",
-                 Const_TRIX.TRIX_interval.daily,
+                 Const_TRIX.TRIX_interval.n_1min,
                  10,
                  Const_TRIX.TRIX_series_type.close);
 

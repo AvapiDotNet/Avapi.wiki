@@ -70,6 +70,11 @@ The request with constants implies the use of different enums:
 public enum OBV_interval
 {
 	none,
+	n_1min,
+	n_5min,
+	n_15min,
+	n_30min,
+	n_60min,
 	daily,
 	weekly,
 	monthly
@@ -129,7 +134,7 @@ namespace Avapi
             IAvapiResponse_OBV obvResponse = 
             obv.Query(
                  "MSFT",
-                 Const_OBV.OBV_interval.daily);
+                 Const_OBV.OBV_interval.n_1min);
 
             // Printout the results
             Console.WriteLine("******** RAW DATA OBV ********");

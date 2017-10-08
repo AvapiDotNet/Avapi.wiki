@@ -77,6 +77,11 @@ The request with constants implies the use of different enums:
 public enum MIDPOINT_interval
 {
 	none,
+	n_1min,
+	n_5min,
+	n_15min,
+	n_30min,
+	n_60min,
 	daily,
 	weekly,
 	monthly
@@ -149,7 +154,7 @@ namespace Avapi
             IAvapiResponse_MIDPOINT midpointResponse = 
             midpoint.Query(
                  "MSFT",
-                 Const_MIDPOINT.MIDPOINT_interval.daily,
+                 Const_MIDPOINT.MIDPOINT_interval.n_1min,
                  10,
                  Const_MIDPOINT.MIDPOINT_series_type.close);
 

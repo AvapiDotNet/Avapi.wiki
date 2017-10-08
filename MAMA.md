@@ -80,6 +80,11 @@ The request with constants implies the use of different enums:
 public enum MAMA_interval
 {
 	none,
+	n_1min,
+	n_5min,
+	n_15min,
+	n_30min,
+	n_60min,
 	daily,
 	weekly,
 	monthly
@@ -152,7 +157,7 @@ namespace Avapi
             IAvapiResponse_MAMA mamaResponse = 
             mama.Query(
                  "MSFT",
-                 Const_MAMA.MAMA_interval.daily,
+                 Const_MAMA.MAMA_interval.n_1min,
                  Const_MAMA.MAMA_series_type.close,
                  0.2f,
                  0.2f);
