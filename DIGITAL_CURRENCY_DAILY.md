@@ -59,7 +59,7 @@ IAvapiResponse_DIGITAL_CURRENCY_DAILY Query(string symbol,
 The parameters below are needed to perform the DIGITAL_CURRENCY_DAILY request.  
 * **symbol**: The digital/crypto currency of your choice
 * **market**: The exchange market of your choice
-* **datatype [OPTIONAL]**: It is a optional value; json and csv are accepted with the following specifications: json returns the intraday time series in JSON format; csv returns the time series as a CSV (comma separated value) file.
+* **datatype [OPTIONAL]**: It is a optional value; json and csv are accepted with the following specifications: json returns the daily time series in JSON format; csv returns the time series as a CSV (comma separated value) file.
 
 Please notice that the info above are copied from the official alphavantage documentation, that you can find [here](https://www.alphavantage.co/documentation/).  
 
@@ -68,7 +68,7 @@ Please notice that the info above are copied from the official alphavantage docu
 The request with constants implies the use of different enums:
 * **DIGITAL_CURRENCY_DAILY_datatype**
 
-**DIGITAL_CURRENCY_DAILY_datatype**: It is a optional value; json and csv are accepted with the following specifications: json returns the intraday time series in JSON format; csv returns the time series as a CSV (comma separated value) file.
+**DIGITAL_CURRENCY_DAILY_datatype**: It is a optional value; json and csv are accepted with the following specifications: json returns the daily time series in JSON format; csv returns the time series as a CSV (comma separated value) file.
 ```  
 
 public enum DIGITAL_CURRENCY_DAILY_datatype
