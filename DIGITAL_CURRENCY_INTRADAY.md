@@ -101,6 +101,7 @@ public interface IAvapiResponse_DIGITAL_CURRENCY_INTRADAY
 ```
 The **IAvapiResponse_DIGITAL_CURRENCY_INTRADAY** interface has two members: RawData and Data.
 * **RawData**: represents the json response in string format.
+* **Data**: It represents the parsed response in an object implementing the interface **IAvapiResponse_DIGITAL_CURRENCY_INTRADAY_Content**.
   
 
 ***
@@ -130,7 +131,9 @@ namespace Avapi
             // Perform the DIGITAL_CURRENCY_INTRADAY request and get the result
             IAvapiResponse_DIGITAL_CURRENCY_INTRADAY digital_currency_intradayResponse = 
             digital_currency_intraday.Query(
-                 "BTC", "CNY", null);
+                 "MSFT",
+                 null,
+                 Const_DIGITAL_CURRENCY_INTRADAY.DIGITAL_CURRENCY_INTRADAY_datatype.json);
 
             // Printout the results
             Console.WriteLine("******** RAW DATA DIGITAL_CURRENCY_INTRADAY ********");

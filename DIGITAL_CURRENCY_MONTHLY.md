@@ -101,6 +101,7 @@ public interface IAvapiResponse_DIGITAL_CURRENCY_MONTHLY
 ```
 The **IAvapiResponse_DIGITAL_CURRENCY_MONTHLY** interface has two members: RawData and Data.
 * **RawData**: represents the json response in string format.
+* **Data**: It represents the parsed response in an object implementing the interface **IAvapiResponse_DIGITAL_CURRENCY_MONTHLY_Content**.
   
 
 ***
@@ -130,7 +131,9 @@ namespace Avapi
             // Perform the DIGITAL_CURRENCY_MONTHLY request and get the result
             IAvapiResponse_DIGITAL_CURRENCY_MONTHLY digital_currency_monthlyResponse = 
             digital_currency_monthly.Query(
-                 "BTC", "CNY", null);
+                 "MSFT",
+                 null,
+                 Const_DIGITAL_CURRENCY_MONTHLY.DIGITAL_CURRENCY_MONTHLY_datatype.json);
 
             // Printout the results
             Console.WriteLine("******** RAW DATA DIGITAL_CURRENCY_MONTHLY ********");

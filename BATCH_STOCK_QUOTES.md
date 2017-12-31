@@ -97,6 +97,7 @@ public interface IAvapiResponse_BATCH_STOCK_QUOTES
 ```
 The **IAvapiResponse_BATCH_STOCK_QUOTES** interface has two members: RawData and Data.
 * **RawData**: represents the json response in string format.
+* **Data**: It represents the parsed response in an object implementing the interface **IAvapiResponse_BATCH_STOCK_QUOTES_Content**.
   
 
 ***
@@ -126,11 +127,36 @@ namespace Avapi
             // Perform the BATCH_STOCK_QUOTES request and get the result
             IAvapiResponse_BATCH_STOCK_QUOTES batch_stock_quotesResponse = 
             batch_stock_quotes.Query(
-                 null,
-                 Const_BATCH_STOCK_QUOTES.BATCH_STOCK_QUOTES_datatype.json);
+                "MSFT,FB", null);
 
             // Printout the results
             Console.WriteLine("******** RAW DATA BATCH_STOCK_QUOTES ********");
             Console.WriteLine(batch_stock_quotesResponse.RawData);
+
+            Console.WriteLine("******** STRUCTURED DATA BATCH_STOCK_QUOTES ********");
+            var data = batch_stock_quotesResponse.Data;
+            if (data.Error)
+            {
+                Console.WriteLine(data.ErrorMessage);
+            }
+            else
+            {
+                Console.WriteLine("Information: " + data.MetaData.Information);
+                Console.WriteLine("Notes: " + data.MetaData.Notes);
+                Console.WriteLine("TimeZone: " + data.MetaData.TimeZone);
+                Console.WriteLine("========================");
+                Console.WriteLine("========================");
+                foreach (var stockQuotes in data.StockQuotes)
+                {
+                    Console.WriteLine("Symbol: " + stockQuotes.Symbol);
+                    Console.WriteLine("Price: " + stockQuotes.Price);
+                    Console.WriteLine("Volume: " + stockQuotes.Volume);
+                    Console.WriteLine("TimeStamp: " + stockQuotes.TimeStamp);
+                    Console.WriteLine("========================");
+                }
+            }
+        }
+    }
+}
 
 ```

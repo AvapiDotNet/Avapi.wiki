@@ -101,6 +101,7 @@ public interface IAvapiResponse_DIGITAL_CURRENCY_WEEKLY
 ```
 The **IAvapiResponse_DIGITAL_CURRENCY_WEEKLY** interface has two members: RawData and Data.
 * **RawData**: represents the json response in string format.
+* **Data**: It represents the parsed response in an object implementing the interface **IAvapiResponse_DIGITAL_CURRENCY_WEEKLY_Content**.
   
 
 ***
@@ -130,7 +131,9 @@ namespace Avapi
             // Perform the DIGITAL_CURRENCY_WEEKLY request and get the result
             IAvapiResponse_DIGITAL_CURRENCY_WEEKLY digital_currency_weeklyResponse = 
             digital_currency_weekly.Query(
-                 "BTC", "CNY", null);
+                 "MSFT",
+                 null,
+                 Const_DIGITAL_CURRENCY_WEEKLY.DIGITAL_CURRENCY_WEEKLY_datatype.json);
 
             // Printout the results
             Console.WriteLine("******** RAW DATA DIGITAL_CURRENCY_WEEKLY ********");

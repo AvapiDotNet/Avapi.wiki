@@ -115,7 +115,8 @@ namespace Avapi
             // Perform the CURRENCY_EXCHANGE_RATE request and get the result
             IAvapiResponse_CURRENCY_EXCHANGE_RATE currency_exchange_rateResponse = 
             currency_exchange_rate.Query(
-                 "GBP","EUR");
+                 null,
+                 null);
 
             // Printout the results
             Console.WriteLine("******** RAW DATA CURRENCY_EXCHANGE_RATE ********");
