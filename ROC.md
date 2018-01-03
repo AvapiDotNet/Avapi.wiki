@@ -32,7 +32,7 @@ Int_ROC roc =
 
 ```
 
-## Perform a ROC Request
+## Perform a ROC Synchronous Request
 To perform a ROC request you have 2 options:
 1. **The request with constants**:
 
@@ -50,6 +50,30 @@ IAvapiResponse_ROC Query(string symbol,
 ```
 
 IAvapiResponse_ROC Query(string symbol,
+		string interval,
+		string time_period,
+		string series_type);
+
+```  
+
+## Perform an ROC Asynchronous Request
+To perform an ROC asynchronous request you have 2 options:
+1. **The request with constants**:
+
+```
+
+async Task<IAvapiResponse_ROC> Query(string symbol,
+		ROC_interval interval,
+		int time_period,
+		ROC_series_type series_type);
+
+```  
+
+2. **The request without constants**:
+
+```
+
+async Task<IAvapiResponse_ROC> Query(string symbol,
 		string interval,
 		string time_period,
 		string series_type);
@@ -127,7 +151,7 @@ The **IAvapiResponse_ROC** interface has two members: RawData and Data.
   
 
 ***
-## Complete Example: Display the result of a ROC request
+## Complete Example of a Console App: Display the result of a ROC request by using the method **Query** (synchronous request)
 ```
 
 using System;
@@ -184,6 +208,81 @@ namespace Avapi
                     Console.WriteLine("ROC: " + technical.ROC);
                     Console.WriteLine("DateTime: " + technical.DateTime);
                     Console.WriteLine("========================");
+                }
+            }
+        }
+    }
+}
+
+```
+## Complete Example of a Windows Form App: Display the result of a ROC request by using the method **QueryAsync** (asynchronous request)
+```
+
+using Avapi;
+using Avapi.AvapiROC
+using System;
+using System.Windows.Forms;
+
+namespace WindowsFormsApp1
+{
+    public partial class Form1 : Form
+    {
+        private IAvapiConnection m_connection = AvapiConnection.Instance;
+        private Int_ROC m_roc;
+        private IAvapiResponse_ROC m_rocResponse;
+
+        public Form1()
+        {
+            InitializeComponent();
+        }
+
+        protected override void OnLoad(EventArgs e)
+        {
+            // Set up the connection and pass the API_KEY provided by alphavantage.co
+            m_connection.Connect("Your Alpha Vantage Key");
+
+            // Get the ROC query object
+            m_roc = m_connection.GetQueryObject_ROC();
+
+            base.OnLoad(e);
+        }
+
+        private async void ROCAsyncButton_Click(object sender, EventArgs e)
+        {
+            // Perform the ROC request and get the result
+            m_rocResponse = 
+                await m_roc.QueryAsync(
+                     "MSFT",
+                     Const_ROC.ROC_interval.n_1min,
+                     10,
+                     Const_ROC.ROC_series_type.close);
+
+             // Show the results
+            resultTextBox.AppendText("******** RAW DATA ROC ********" + "\n");
+            resultTextBox.AppendText(m_rocResponse.RawData + "\n");
+
+            resultTextBox.AppendText("******** STRUCTURED DATA ROC ********" + "\n");
+            var data = m_rocResponse.Data;
+            if (data.Error)
+            {
+                resultTextBox.AppendText(data.ErrorMessage + "\n");
+            }
+            else
+            {
+                resultTextBox.AppendText("Symbol: " + data.MetaData.Symbol + "\n");
+                resultTextBox.AppendText("Indicator: " + data.MetaData.Indicator + "\n");
+                resultTextBox.AppendText("LastRefreshed: " + data.MetaData.LastRefreshed + "\n");
+                resultTextBox.AppendText("Interval: " + data.MetaData.Interval + "\n");
+                resultTextBox.AppendText("TimePeriod: " + data.MetaData.TimePeriod + "\n");
+                resultTextBox.AppendText("SeriesType: " + data.MetaData.SeriesType + "\n");
+                resultTextBox.AppendText("TimeZone: " + data.MetaData.TimeZone + "\n");
+                resultTextBox.AppendText("========================" + "\n");
+                resultTextBox.AppendText("========================" + "\n");
+                foreach (var technical in data.TechnicalIndicator)
+                {
+                    resultTextBox.AppendText("ROC: " + technical.ROC + "\n");
+                    resultTextBox.AppendText("DateTime: " + technical.DateTime + "\n");
+                    resultTextBox.AppendText("========================" + "\n");
                 }
             }
         }

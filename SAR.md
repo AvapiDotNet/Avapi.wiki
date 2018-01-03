@@ -32,7 +32,7 @@ Int_SAR sar =
 
 ```
 
-## Perform a SAR Request
+## Perform a SAR Synchronous Request
 To perform a SAR request you have 2 options:
 1. **The request with constants**:
 
@@ -50,6 +50,30 @@ IAvapiResponse_SAR Query(string symbol,
 ```
 
 IAvapiResponse_SAR Query(string symbol,
+		string interval,
+		string acceleration [OPTIONAL],
+		string maximum [OPTIONAL]);
+
+```  
+
+## Perform an SAR Asynchronous Request
+To perform an SAR asynchronous request you have 2 options:
+1. **The request with constants**:
+
+```
+
+async Task<IAvapiResponse_SAR> Query(string symbol,
+		SAR_interval interval,
+		float acceleration [OPTIONAL],
+		float maximum [OPTIONAL]);
+
+```  
+
+2. **The request without constants**:
+
+```
+
+async Task<IAvapiResponse_SAR> Query(string symbol,
 		string interval,
 		string acceleration [OPTIONAL],
 		string maximum [OPTIONAL]);
@@ -113,7 +137,7 @@ The **IAvapiResponse_SAR** interface has two members: RawData and Data.
   
 
 ***
-## Complete Example: Display the result of a SAR request
+## Complete Example of a Console App: Display the result of a SAR request by using the method **Query** (synchronous request)
 ```
 
 using System;
@@ -170,6 +194,81 @@ namespace Avapi
                     Console.WriteLine("SAR: " + technical.SAR);
                     Console.WriteLine("DateTime: " + technical.DateTime);
                     Console.WriteLine("========================");
+                }
+            }
+        }
+    }
+}
+
+```
+## Complete Example of a Windows Form App: Display the result of a SAR request by using the method **QueryAsync** (asynchronous request)
+```
+
+using Avapi;
+using Avapi.AvapiSAR
+using System;
+using System.Windows.Forms;
+
+namespace WindowsFormsApp1
+{
+    public partial class Form1 : Form
+    {
+        private IAvapiConnection m_connection = AvapiConnection.Instance;
+        private Int_SAR m_sar;
+        private IAvapiResponse_SAR m_sarResponse;
+
+        public Form1()
+        {
+            InitializeComponent();
+        }
+
+        protected override void OnLoad(EventArgs e)
+        {
+            // Set up the connection and pass the API_KEY provided by alphavantage.co
+            m_connection.Connect("Your Alpha Vantage Key");
+
+            // Get the SAR query object
+            m_sar = m_connection.GetQueryObject_SAR();
+
+            base.OnLoad(e);
+        }
+
+        private async void SARAsyncButton_Click(object sender, EventArgs e)
+        {
+            // Perform the SAR request and get the result
+            m_sarResponse = 
+                await m_sar.QueryAsync(
+                     "MSFT",
+                     Const_SAR.SAR_interval.n_1min,
+                     0.2f,
+                     0.2f);
+
+             // Show the results
+            resultTextBox.AppendText("******** RAW DATA SAR ********" + "\n");
+            resultTextBox.AppendText(m_sarResponse.RawData + "\n");
+
+            resultTextBox.AppendText("******** STRUCTURED DATA SAR ********" + "\n");
+            var data = m_sarResponse.Data;
+            if (data.Error)
+            {
+                resultTextBox.AppendText(data.ErrorMessage + "\n");
+            }
+            else
+            {
+                resultTextBox.AppendText("Symbol: " + data.MetaData.Symbol + "\n");
+                resultTextBox.AppendText("Indicator: " + data.MetaData.Indicator + "\n");
+                resultTextBox.AppendText("LastRefreshed: " + data.MetaData.LastRefreshed + "\n");
+                resultTextBox.AppendText("Interval: " + data.MetaData.Interval + "\n");
+                resultTextBox.AppendText("Acceleration: " + data.MetaData.Acceleration + "\n");
+                resultTextBox.AppendText("Maximum: " + data.MetaData.Maximum + "\n");
+                resultTextBox.AppendText("TimeZone: " + data.MetaData.TimeZone + "\n");
+                resultTextBox.AppendText("========================" + "\n");
+                resultTextBox.AppendText("========================" + "\n");
+                foreach (var technical in data.TechnicalIndicator)
+                {
+                    resultTextBox.AppendText("SAR: " + technical.SAR + "\n");
+                    resultTextBox.AppendText("DateTime: " + technical.DateTime + "\n");
+                    resultTextBox.AppendText("========================" + "\n");
                 }
             }
         }

@@ -32,7 +32,7 @@ Int_TRANGE trange =
 
 ```
 
-## Perform a TRANGE Request
+## Perform a TRANGE Synchronous Request
 To perform a TRANGE request you have 2 options:
 1. **The request with constants**:
 
@@ -48,6 +48,26 @@ IAvapiResponse_TRANGE Query(string symbol,
 ```
 
 IAvapiResponse_TRANGE Query(string symbol,
+		string interval);
+
+```  
+
+## Perform an TRANGE Asynchronous Request
+To perform an TRANGE asynchronous request you have 2 options:
+1. **The request with constants**:
+
+```
+
+async Task<IAvapiResponse_TRANGE> Query(string symbol,
+		TRANGE_interval interval);
+
+```  
+
+2. **The request without constants**:
+
+```
+
+async Task<IAvapiResponse_TRANGE> Query(string symbol,
 		string interval);
 
 ```  
@@ -107,7 +127,7 @@ The **IAvapiResponse_TRANGE** interface has two members: RawData and Data.
   
 
 ***
-## Complete Example: Display the result of a TRANGE request
+## Complete Example of a Console App: Display the result of a TRANGE request by using the method **Query** (synchronous request)
 ```
 
 using System;
@@ -160,6 +180,77 @@ namespace Avapi
                     Console.WriteLine("TRANGE: " + technical.TRANGE);
                     Console.WriteLine("DateTime: " + technical.DateTime);
                     Console.WriteLine("========================");
+                }
+            }
+        }
+    }
+}
+
+```
+## Complete Example of a Windows Form App: Display the result of a TRANGE request by using the method **QueryAsync** (asynchronous request)
+```
+
+using Avapi;
+using Avapi.AvapiTRANGE
+using System;
+using System.Windows.Forms;
+
+namespace WindowsFormsApp1
+{
+    public partial class Form1 : Form
+    {
+        private IAvapiConnection m_connection = AvapiConnection.Instance;
+        private Int_TRANGE m_trange;
+        private IAvapiResponse_TRANGE m_trangeResponse;
+
+        public Form1()
+        {
+            InitializeComponent();
+        }
+
+        protected override void OnLoad(EventArgs e)
+        {
+            // Set up the connection and pass the API_KEY provided by alphavantage.co
+            m_connection.Connect("Your Alpha Vantage Key");
+
+            // Get the TRANGE query object
+            m_trange = m_connection.GetQueryObject_TRANGE();
+
+            base.OnLoad(e);
+        }
+
+        private async void TRANGEAsyncButton_Click(object sender, EventArgs e)
+        {
+            // Perform the TRANGE request and get the result
+            m_trangeResponse = 
+                await m_trange.QueryAsync(
+                     "MSFT",
+                     Const_TRANGE.TRANGE_interval.n_1min);
+
+             // Show the results
+            resultTextBox.AppendText("******** RAW DATA TRANGE ********" + "\n");
+            resultTextBox.AppendText(m_trangeResponse.RawData + "\n");
+
+            resultTextBox.AppendText("******** STRUCTURED DATA TRANGE ********" + "\n");
+            var data = m_trangeResponse.Data;
+            if (data.Error)
+            {
+                resultTextBox.AppendText(data.ErrorMessage + "\n");
+            }
+            else
+            {
+                resultTextBox.AppendText("Symbol: " + data.MetaData.Symbol + "\n");
+                resultTextBox.AppendText("Indicator: " + data.MetaData.Indicator + "\n");
+                resultTextBox.AppendText("LastRefreshed: " + data.MetaData.LastRefreshed + "\n");
+                resultTextBox.AppendText("Interval: " + data.MetaData.Interval + "\n");
+                resultTextBox.AppendText("TimeZone: " + data.MetaData.TimeZone + "\n");
+                resultTextBox.AppendText("========================" + "\n");
+                resultTextBox.AppendText("========================" + "\n");
+                foreach (var technical in data.TechnicalIndicator)
+                {
+                    resultTextBox.AppendText("TRANGE: " + technical.TRANGE + "\n");
+                    resultTextBox.AppendText("DateTime: " + technical.DateTime + "\n");
+                    resultTextBox.AppendText("========================" + "\n");
                 }
             }
         }

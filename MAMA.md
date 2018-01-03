@@ -32,7 +32,7 @@ Int_MAMA mama =
 
 ```
 
-## Perform a MAMA Request
+## Perform a MAMA Synchronous Request
 To perform a MAMA request you have 2 options:
 1. **The request with constants**:
 
@@ -51,6 +51,32 @@ IAvapiResponse_MAMA Query(string symbol,
 ```
 
 IAvapiResponse_MAMA Query(string symbol,
+		string interval,
+		string series_type,
+		string fastlimit [OPTIONAL],
+		string slowlimit [OPTIONAL]);
+
+```  
+
+## Perform an MAMA Asynchronous Request
+To perform an MAMA asynchronous request you have 2 options:
+1. **The request with constants**:
+
+```
+
+async Task<IAvapiResponse_MAMA> Query(string symbol,
+		MAMA_interval interval,
+		MAMA_series_type series_type,
+		float fastlimit [OPTIONAL],
+		float slowlimit [OPTIONAL]);
+
+```  
+
+2. **The request without constants**:
+
+```
+
+async Task<IAvapiResponse_MAMA> Query(string symbol,
 		string interval,
 		string series_type,
 		string fastlimit [OPTIONAL],
@@ -130,7 +156,7 @@ The **IAvapiResponse_MAMA** interface has two members: RawData and Data.
   
 
 ***
-## Complete Example: Display the result of a MAMA request
+## Complete Example of a Console App: Display the result of a MAMA request by using the method **Query** (synchronous request)
 ```
 
 using System;
@@ -190,6 +216,84 @@ namespace Avapi
                     Console.WriteLine("FAMA: " + technical.FAMA);
                     Console.WriteLine("DateTime: " + technical.DateTime);
                     Console.WriteLine("========================");
+                }
+            }
+        }
+    }
+}
+
+```
+## Complete Example of a Windows Form App: Display the result of a MAMA request by using the method **QueryAsync** (asynchronous request)
+```
+
+using Avapi;
+using Avapi.AvapiMAMA
+using System;
+using System.Windows.Forms;
+
+namespace WindowsFormsApp1
+{
+    public partial class Form1 : Form
+    {
+        private IAvapiConnection m_connection = AvapiConnection.Instance;
+        private Int_MAMA m_mama;
+        private IAvapiResponse_MAMA m_mamaResponse;
+
+        public Form1()
+        {
+            InitializeComponent();
+        }
+
+        protected override void OnLoad(EventArgs e)
+        {
+            // Set up the connection and pass the API_KEY provided by alphavantage.co
+            m_connection.Connect("Your Alpha Vantage Key");
+
+            // Get the MAMA query object
+            m_mama = m_connection.GetQueryObject_MAMA();
+
+            base.OnLoad(e);
+        }
+
+        private async void MAMAAsyncButton_Click(object sender, EventArgs e)
+        {
+            // Perform the MAMA request and get the result
+            m_mamaResponse = 
+                await m_mama.QueryAsync(
+                     "MSFT",
+                     Const_MAMA.MAMA_interval.n_1min,
+                     Const_MAMA.MAMA_series_type.close,
+                     0.2f,
+                     0.2f);
+
+             // Show the results
+            resultTextBox.AppendText("******** RAW DATA MAMA ********" + "\n");
+            resultTextBox.AppendText(m_mamaResponse.RawData + "\n");
+
+            resultTextBox.AppendText("******** STRUCTURED DATA MAMA ********" + "\n");
+            var data = m_mamaResponse.Data;
+            if (data.Error)
+            {
+                resultTextBox.AppendText(data.ErrorMessage + "\n");
+            }
+            else
+            {
+                resultTextBox.AppendText("Symbol: " + data.MetaData.Symbol + "\n");
+                resultTextBox.AppendText("Indicator: " + data.MetaData.Indicator + "\n");
+                resultTextBox.AppendText("LastRefreshed: " + data.MetaData.LastRefreshed + "\n");
+                resultTextBox.AppendText("Interval: " + data.MetaData.Interval + "\n");
+                resultTextBox.AppendText("FastLimit: " + data.MetaData.FastLimit + "\n");
+                resultTextBox.AppendText("SlowLimit: " + data.MetaData.SlowLimit + "\n");
+                resultTextBox.AppendText("SeriesType: " + data.MetaData.SeriesType + "\n");
+                resultTextBox.AppendText("TimeZone: " + data.MetaData.TimeZone + "\n");
+                resultTextBox.AppendText("========================" + "\n");
+                resultTextBox.AppendText("========================" + "\n");
+                foreach (var technical in data.TechnicalIndicator)
+                {
+                    resultTextBox.AppendText("MAMA: " + technical.MAMA + "\n");
+                    resultTextBox.AppendText("FAMA: " + technical.FAMA + "\n");
+                    resultTextBox.AppendText("DateTime: " + technical.DateTime + "\n");
+                    resultTextBox.AppendText("========================" + "\n");
                 }
             }
         }

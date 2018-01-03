@@ -32,7 +32,7 @@ Int_TIME_SERIES_WEEKLY timeseriesweekly =
 
 ```
 
-## Perform a TIME_SERIES_WEEKLY Request
+## Perform a TIME_SERIES_WEEKLY Synchronous Request
 To perform a TIME_SERIES_WEEKLY request you have 2 options:
 1. **The request with constants**:
 
@@ -48,6 +48,26 @@ IAvapiResponse_TIME_SERIES_WEEKLY Query(string symbol,
 ```
 
 IAvapiResponse_TIME_SERIES_WEEKLY Query(string symbol,
+		string datatype [OPTIONAL]);
+
+```  
+
+## Perform an TIME_SERIES_WEEKLY Asynchronous Request
+To perform an TIME_SERIES_WEEKLY asynchronous request you have 2 options:
+1. **The request with constants**:
+
+```
+
+async Task<IAvapiResponse_TIME_SERIES_WEEKLY> Query(string symbol,
+		TIME_SERIES_WEEKLY_datatype datatype [OPTIONAL]);
+
+```  
+
+2. **The request without constants**:
+
+```
+
+async Task<IAvapiResponse_TIME_SERIES_WEEKLY> Query(string symbol,
 		string datatype [OPTIONAL]);
 
 ```  
@@ -101,7 +121,7 @@ The **IAvapiResponse_TIME_SERIES_WEEKLY** interface has two members: RawData and
   
 
 ***
-## Complete Example: Display the result of a TIME_SERIES_WEEKLY request
+## Complete Example of a Console App: Display the result of a TIME_SERIES_WEEKLY request by using the method **Query** (synchronous request)
 ```
 
 using System;
@@ -157,6 +177,80 @@ namespace Avapi
                     Console.WriteLine("volume: " + timeseries.volume);
                     Console.WriteLine("DateTime: " + timeseries.DateTime);
                     Console.WriteLine("========================");
+                }
+            }
+        }
+    }
+}
+
+```
+## Complete Example of a Windows Form App: Display the result of a TIME_SERIES_WEEKLY request by using the method **QueryAsync** (asynchronous request)
+```
+
+using Avapi;
+using Avapi.AvapiTIME_SERIES_WEEKLY
+using System;
+using System.Windows.Forms;
+
+namespace WindowsFormsApp1
+{
+    public partial class Form1 : Form
+    {
+        private IAvapiConnection m_connection = AvapiConnection.Instance;
+        private Int_TIME_SERIES_WEEKLY m_time_series_weekly;
+        private IAvapiResponse_TIME_SERIES_WEEKLY m_time_series_weeklyResponse;
+
+        public Form1()
+        {
+            InitializeComponent();
+        }
+
+        protected override void OnLoad(EventArgs e)
+        {
+            // Set up the connection and pass the API_KEY provided by alphavantage.co
+            m_connection.Connect("Your Alpha Vantage Key");
+
+            // Get the TIME_SERIES_WEEKLY query object
+            m_time_series_weekly = m_connection.GetQueryObject_TIME_SERIES_WEEKLY();
+
+            base.OnLoad(e);
+        }
+
+        private async void TIME_SERIES_WEEKLYAsyncButton_Click(object sender, EventArgs e)
+        {
+            // Perform the TIME_SERIES_WEEKLY request and get the result
+            m_time_series_weeklyResponse = 
+                await m_time_series_weekly.QueryAsync(
+                     "MSFT",
+                     Const_TIME_SERIES_WEEKLY.TIME_SERIES_WEEKLY_datatype.json);
+
+             // Show the results
+            resultTextBox.AppendText("******** RAW DATA TIME_SERIES_WEEKLY ********" + "\n");
+            resultTextBox.AppendText(m_time_series_weeklyResponse.RawData + "\n");
+
+            resultTextBox.AppendText("******** STRUCTURED DATA TIME_SERIES_WEEKLY ********" + "\n");
+            var data = m_time_series_weeklyResponse.Data;
+            if (data.Error)
+            {
+                resultTextBox.AppendText(data.ErrorMessage + "\n");
+            }
+            else
+            {
+                resultTextBox.AppendText("Information: " + data.MetaData.Information + "\n");
+                resultTextBox.AppendText("Symbol: " + data.MetaData.Symbol + "\n");
+                resultTextBox.AppendText("LastRefreshed: " + data.MetaData.LastRefreshed + "\n");
+                resultTextBox.AppendText("TimeZone: " + data.MetaData.TimeZone + "\n");
+                resultTextBox.AppendText("========================" + "\n");
+                resultTextBox.AppendText("========================" + "\n");
+                foreach (var timeseries in data.TimeSeries)
+                {
+                    resultTextBox.AppendText("open: " + timeseries.open + "\n");
+                    resultTextBox.AppendText("high: " + timeseries.high + "\n");
+                    resultTextBox.AppendText("low: " + timeseries.low + "\n");
+                    resultTextBox.AppendText("close: " + timeseries.close + "\n");
+                    resultTextBox.AppendText("volume: " + timeseries.volume + "\n");
+                    resultTextBox.AppendText("DateTime: " + timeseries.DateTime + "\n");
+                    resultTextBox.AppendText("========================" + "\n");
                 }
             }
         }

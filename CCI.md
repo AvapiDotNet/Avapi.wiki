@@ -32,7 +32,7 @@ Int_CCI cci =
 
 ```
 
-## Perform a CCI Request
+## Perform a CCI Synchronous Request
 To perform a CCI request you have 2 options:
 1. **The request with constants**:
 
@@ -49,6 +49,28 @@ IAvapiResponse_CCI Query(string symbol,
 ```
 
 IAvapiResponse_CCI Query(string symbol,
+		string interval,
+		string time_period);
+
+```  
+
+## Perform an CCI Asynchronous Request
+To perform an CCI asynchronous request you have 2 options:
+1. **The request with constants**:
+
+```
+
+async Task<IAvapiResponse_CCI> Query(string symbol,
+		CCI_interval interval,
+		int time_period);
+
+```  
+
+2. **The request without constants**:
+
+```
+
+async Task<IAvapiResponse_CCI> Query(string symbol,
 		string interval,
 		string time_period);
 
@@ -110,7 +132,7 @@ The **IAvapiResponse_CCI** interface has two members: RawData and Data.
   
 
 ***
-## Complete Example: Display the result of a CCI request
+## Complete Example of a Console App: Display the result of a CCI request by using the method **Query** (synchronous request)
 ```
 
 using System;
@@ -165,6 +187,79 @@ namespace Avapi
                     Console.WriteLine("CCI: " + technical.CCI);
                     Console.WriteLine("DateTime: " + technical.DateTime);
                     Console.WriteLine("========================");
+                }
+            }
+        }
+    }
+}
+
+```
+## Complete Example of a Windows Form App: Display the result of a CCI request by using the method **QueryAsync** (asynchronous request)
+```
+
+using Avapi;
+using Avapi.AvapiCCI
+using System;
+using System.Windows.Forms;
+
+namespace WindowsFormsApp1
+{
+    public partial class Form1 : Form
+    {
+        private IAvapiConnection m_connection = AvapiConnection.Instance;
+        private Int_CCI m_cci;
+        private IAvapiResponse_CCI m_cciResponse;
+
+        public Form1()
+        {
+            InitializeComponent();
+        }
+
+        protected override void OnLoad(EventArgs e)
+        {
+            // Set up the connection and pass the API_KEY provided by alphavantage.co
+            m_connection.Connect("Your Alpha Vantage Key");
+
+            // Get the CCI query object
+            m_cci = m_connection.GetQueryObject_CCI();
+
+            base.OnLoad(e);
+        }
+
+        private async void CCIAsyncButton_Click(object sender, EventArgs e)
+        {
+            // Perform the CCI request and get the result
+            m_cciResponse = 
+                await m_cci.QueryAsync(
+                     "MSFT",
+                     Const_CCI.CCI_interval.n_1min,
+                     10);
+
+             // Show the results
+            resultTextBox.AppendText("******** RAW DATA CCI ********" + "\n");
+            resultTextBox.AppendText(m_cciResponse.RawData + "\n");
+
+            resultTextBox.AppendText("******** STRUCTURED DATA CCI ********" + "\n");
+            var data = m_cciResponse.Data;
+            if (data.Error)
+            {
+                resultTextBox.AppendText(data.ErrorMessage + "\n");
+            }
+            else
+            {
+                resultTextBox.AppendText("Symbol: " + data.MetaData.Symbol + "\n");
+                resultTextBox.AppendText("Indicator: " + data.MetaData.Indicator + "\n");
+                resultTextBox.AppendText("LastRefreshed: " + data.MetaData.LastRefreshed + "\n");
+                resultTextBox.AppendText("Interval: " + data.MetaData.Interval + "\n");
+                resultTextBox.AppendText("TimePeriod: " + data.MetaData.TimePeriod + "\n");
+                resultTextBox.AppendText("TimeZone: " + data.MetaData.TimeZone + "\n");
+                resultTextBox.AppendText("========================" + "\n");
+                resultTextBox.AppendText("========================" + "\n");
+                foreach (var technical in data.TechnicalIndicator)
+                {
+                    resultTextBox.AppendText("CCI: " + technical.CCI + "\n");
+                    resultTextBox.AppendText("DateTime: " + technical.DateTime + "\n");
+                    resultTextBox.AppendText("========================" + "\n");
                 }
             }
         }

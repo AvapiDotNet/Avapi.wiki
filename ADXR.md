@@ -32,7 +32,7 @@ Int_ADXR adxr =
 
 ```
 
-## Perform a ADXR Request
+## Perform a ADXR Synchronous Request
 To perform a ADXR request you have 2 options:
 1. **The request with constants**:
 
@@ -49,6 +49,28 @@ IAvapiResponse_ADXR Query(string symbol,
 ```
 
 IAvapiResponse_ADXR Query(string symbol,
+		string interval,
+		string time_period);
+
+```  
+
+## Perform an ADXR Asynchronous Request
+To perform an ADXR asynchronous request you have 2 options:
+1. **The request with constants**:
+
+```
+
+async Task<IAvapiResponse_ADXR> Query(string symbol,
+		ADXR_interval interval,
+		int time_period);
+
+```  
+
+2. **The request without constants**:
+
+```
+
+async Task<IAvapiResponse_ADXR> Query(string symbol,
 		string interval,
 		string time_period);
 
@@ -110,7 +132,7 @@ The **IAvapiResponse_ADXR** interface has two members: RawData and Data.
   
 
 ***
-## Complete Example: Display the result of a ADXR request
+## Complete Example of a Console App: Display the result of a ADXR request by using the method **Query** (synchronous request)
 ```
 
 using System;
@@ -165,6 +187,79 @@ namespace Avapi
                     Console.WriteLine("ADXR: " + technical.ADXR);
                     Console.WriteLine("DateTime: " + technical.DateTime);
                     Console.WriteLine("========================");
+                }
+            }
+        }
+    }
+}
+
+```
+## Complete Example of a Windows Form App: Display the result of a ADXR request by using the method **QueryAsync** (asynchronous request)
+```
+
+using Avapi;
+using Avapi.AvapiADXR
+using System;
+using System.Windows.Forms;
+
+namespace WindowsFormsApp1
+{
+    public partial class Form1 : Form
+    {
+        private IAvapiConnection m_connection = AvapiConnection.Instance;
+        private Int_ADXR m_adxr;
+        private IAvapiResponse_ADXR m_adxrResponse;
+
+        public Form1()
+        {
+            InitializeComponent();
+        }
+
+        protected override void OnLoad(EventArgs e)
+        {
+            // Set up the connection and pass the API_KEY provided by alphavantage.co
+            m_connection.Connect("Your Alpha Vantage Key");
+
+            // Get the ADXR query object
+            m_adxr = m_connection.GetQueryObject_ADXR();
+
+            base.OnLoad(e);
+        }
+
+        private async void ADXRAsyncButton_Click(object sender, EventArgs e)
+        {
+            // Perform the ADXR request and get the result
+            m_adxrResponse = 
+                await m_adxr.QueryAsync(
+                     "MSFT",
+                     Const_ADXR.ADXR_interval.n_1min,
+                     10);
+
+             // Show the results
+            resultTextBox.AppendText("******** RAW DATA ADXR ********" + "\n");
+            resultTextBox.AppendText(m_adxrResponse.RawData + "\n");
+
+            resultTextBox.AppendText("******** STRUCTURED DATA ADXR ********" + "\n");
+            var data = m_adxrResponse.Data;
+            if (data.Error)
+            {
+                resultTextBox.AppendText(data.ErrorMessage + "\n");
+            }
+            else
+            {
+                resultTextBox.AppendText("Symbol: " + data.MetaData.Symbol + "\n");
+                resultTextBox.AppendText("Indicator: " + data.MetaData.Indicator + "\n");
+                resultTextBox.AppendText("LastRefreshed: " + data.MetaData.LastRefreshed + "\n");
+                resultTextBox.AppendText("Interval: " + data.MetaData.Interval + "\n");
+                resultTextBox.AppendText("TimePeriod: " + data.MetaData.TimePeriod + "\n");
+                resultTextBox.AppendText("TimeZone: " + data.MetaData.TimeZone + "\n");
+                resultTextBox.AppendText("========================" + "\n");
+                resultTextBox.AppendText("========================" + "\n");
+                foreach (var technical in data.TechnicalIndicator)
+                {
+                    resultTextBox.AppendText("ADXR: " + technical.ADXR + "\n");
+                    resultTextBox.AppendText("DateTime: " + technical.DateTime + "\n");
+                    resultTextBox.AppendText("========================" + "\n");
                 }
             }
         }

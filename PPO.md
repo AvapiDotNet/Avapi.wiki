@@ -32,7 +32,7 @@ Int_PPO ppo =
 
 ```
 
-## Perform a PPO Request
+## Perform a PPO Synchronous Request
 To perform a PPO request you have 2 options:
 1. **The request with constants**:
 
@@ -52,6 +52,34 @@ IAvapiResponse_PPO Query(string symbol,
 ```
 
 IAvapiResponse_PPO Query(string symbol,
+		string interval,
+		string series_type,
+		string fastperiod [OPTIONAL],
+		string slowperiod [OPTIONAL],
+		string matype [OPTIONAL]);
+
+```  
+
+## Perform an PPO Asynchronous Request
+To perform an PPO asynchronous request you have 2 options:
+1. **The request with constants**:
+
+```
+
+async Task<IAvapiResponse_PPO> Query(string symbol,
+		PPO_interval interval,
+		PPO_series_type series_type,
+		int fastperiod [OPTIONAL],
+		int slowperiod [OPTIONAL],
+		PPO_matype matype [OPTIONAL]);
+
+```  
+
+2. **The request without constants**:
+
+```
+
+async Task<IAvapiResponse_PPO> Query(string symbol,
 		string interval,
 		string series_type,
 		string fastperiod [OPTIONAL],
@@ -152,7 +180,7 @@ The **IAvapiResponse_PPO** interface has two members: RawData and Data.
   
 
 ***
-## Complete Example: Display the result of a PPO request
+## Complete Example of a Console App: Display the result of a PPO request by using the method **Query** (synchronous request)
 ```
 
 using System;
@@ -213,6 +241,85 @@ namespace Avapi
                     Console.WriteLine("PPO: " + technical.PPO);
                     Console.WriteLine("DateTime: " + technical.DateTime);
                     Console.WriteLine("========================");
+                }
+            }
+        }
+    }
+}
+
+```
+## Complete Example of a Windows Form App: Display the result of a PPO request by using the method **QueryAsync** (asynchronous request)
+```
+
+using Avapi;
+using Avapi.AvapiPPO
+using System;
+using System.Windows.Forms;
+
+namespace WindowsFormsApp1
+{
+    public partial class Form1 : Form
+    {
+        private IAvapiConnection m_connection = AvapiConnection.Instance;
+        private Int_PPO m_ppo;
+        private IAvapiResponse_PPO m_ppoResponse;
+
+        public Form1()
+        {
+            InitializeComponent();
+        }
+
+        protected override void OnLoad(EventArgs e)
+        {
+            // Set up the connection and pass the API_KEY provided by alphavantage.co
+            m_connection.Connect("Your Alpha Vantage Key");
+
+            // Get the PPO query object
+            m_ppo = m_connection.GetQueryObject_PPO();
+
+            base.OnLoad(e);
+        }
+
+        private async void PPOAsyncButton_Click(object sender, EventArgs e)
+        {
+            // Perform the PPO request and get the result
+            m_ppoResponse = 
+                await m_ppo.QueryAsync(
+                     "MSFT",
+                     Const_PPO.PPO_interval.n_1min,
+                     Const_PPO.PPO_series_type.close,
+                     10,
+                     10,
+                     Const_PPO.PPO_matype.n_0);
+
+             // Show the results
+            resultTextBox.AppendText("******** RAW DATA PPO ********" + "\n");
+            resultTextBox.AppendText(m_ppoResponse.RawData + "\n");
+
+            resultTextBox.AppendText("******** STRUCTURED DATA PPO ********" + "\n");
+            var data = m_ppoResponse.Data;
+            if (data.Error)
+            {
+                resultTextBox.AppendText(data.ErrorMessage + "\n");
+            }
+            else
+            {
+                resultTextBox.AppendText("Symbol: " + data.MetaData.Symbol + "\n");
+                resultTextBox.AppendText("Indicator: " + data.MetaData.Indicator + "\n");
+                resultTextBox.AppendText("LastRefreshed: " + data.MetaData.LastRefreshed + "\n");
+                resultTextBox.AppendText("Interval: " + data.MetaData.Interval + "\n");
+                resultTextBox.AppendText("FastPeriod: " + data.MetaData.FastPeriod + "\n");
+                resultTextBox.AppendText("SlowPeriod: " + data.MetaData.SlowPeriod + "\n");
+                resultTextBox.AppendText("MAType: " + data.MetaData.MAType + "\n");
+                resultTextBox.AppendText("SeriesType: " + data.MetaData.SeriesType + "\n");
+                resultTextBox.AppendText("TimeZone: " + data.MetaData.TimeZone + "\n");
+                resultTextBox.AppendText("========================" + "\n");
+                resultTextBox.AppendText("========================" + "\n");
+                foreach (var technical in data.TechnicalIndicator)
+                {
+                    resultTextBox.AppendText("PPO: " + technical.PPO + "\n");
+                    resultTextBox.AppendText("DateTime: " + technical.DateTime + "\n");
+                    resultTextBox.AppendText("========================" + "\n");
                 }
             }
         }

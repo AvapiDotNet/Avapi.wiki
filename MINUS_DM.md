@@ -32,7 +32,7 @@ Int_MINUS_DM minusdm =
 
 ```
 
-## Perform a MINUS_DM Request
+## Perform a MINUS_DM Synchronous Request
 To perform a MINUS_DM request you have 2 options:
 1. **The request with constants**:
 
@@ -49,6 +49,28 @@ IAvapiResponse_MINUS_DM Query(string symbol,
 ```
 
 IAvapiResponse_MINUS_DM Query(string symbol,
+		string interval,
+		string time_period);
+
+```  
+
+## Perform an MINUS_DM Asynchronous Request
+To perform an MINUS_DM asynchronous request you have 2 options:
+1. **The request with constants**:
+
+```
+
+async Task<IAvapiResponse_MINUS_DM> Query(string symbol,
+		MINUS_DM_interval interval,
+		int time_period);
+
+```  
+
+2. **The request without constants**:
+
+```
+
+async Task<IAvapiResponse_MINUS_DM> Query(string symbol,
 		string interval,
 		string time_period);
 
@@ -110,7 +132,7 @@ The **IAvapiResponse_MINUS_DM** interface has two members: RawData and Data.
   
 
 ***
-## Complete Example: Display the result of a MINUS_DM request
+## Complete Example of a Console App: Display the result of a MINUS_DM request by using the method **Query** (synchronous request)
 ```
 
 using System;
@@ -165,6 +187,79 @@ namespace Avapi
                     Console.WriteLine("MINUS_DM: " + technical.MINUS_DM);
                     Console.WriteLine("DateTime: " + technical.DateTime);
                     Console.WriteLine("========================");
+                }
+            }
+        }
+    }
+}
+
+```
+## Complete Example of a Windows Form App: Display the result of a MINUS_DM request by using the method **QueryAsync** (asynchronous request)
+```
+
+using Avapi;
+using Avapi.AvapiMINUS_DM
+using System;
+using System.Windows.Forms;
+
+namespace WindowsFormsApp1
+{
+    public partial class Form1 : Form
+    {
+        private IAvapiConnection m_connection = AvapiConnection.Instance;
+        private Int_MINUS_DM m_minus_dm;
+        private IAvapiResponse_MINUS_DM m_minus_dmResponse;
+
+        public Form1()
+        {
+            InitializeComponent();
+        }
+
+        protected override void OnLoad(EventArgs e)
+        {
+            // Set up the connection and pass the API_KEY provided by alphavantage.co
+            m_connection.Connect("Your Alpha Vantage Key");
+
+            // Get the MINUS_DM query object
+            m_minus_dm = m_connection.GetQueryObject_MINUS_DM();
+
+            base.OnLoad(e);
+        }
+
+        private async void MINUS_DMAsyncButton_Click(object sender, EventArgs e)
+        {
+            // Perform the MINUS_DM request and get the result
+            m_minus_dmResponse = 
+                await m_minus_dm.QueryAsync(
+                     "MSFT",
+                     Const_MINUS_DM.MINUS_DM_interval.n_1min,
+                     10);
+
+             // Show the results
+            resultTextBox.AppendText("******** RAW DATA MINUS_DM ********" + "\n");
+            resultTextBox.AppendText(m_minus_dmResponse.RawData + "\n");
+
+            resultTextBox.AppendText("******** STRUCTURED DATA MINUS_DM ********" + "\n");
+            var data = m_minus_dmResponse.Data;
+            if (data.Error)
+            {
+                resultTextBox.AppendText(data.ErrorMessage + "\n");
+            }
+            else
+            {
+                resultTextBox.AppendText("Symbol: " + data.MetaData.Symbol + "\n");
+                resultTextBox.AppendText("Indicator: " + data.MetaData.Indicator + "\n");
+                resultTextBox.AppendText("LastRefreshed: " + data.MetaData.LastRefreshed + "\n");
+                resultTextBox.AppendText("Interval: " + data.MetaData.Interval + "\n");
+                resultTextBox.AppendText("TimePeriod: " + data.MetaData.TimePeriod + "\n");
+                resultTextBox.AppendText("TimeZone: " + data.MetaData.TimeZone + "\n");
+                resultTextBox.AppendText("========================" + "\n");
+                resultTextBox.AppendText("========================" + "\n");
+                foreach (var technical in data.TechnicalIndicator)
+                {
+                    resultTextBox.AppendText("MINUS_DM: " + technical.MINUS_DM + "\n");
+                    resultTextBox.AppendText("DateTime: " + technical.DateTime + "\n");
+                    resultTextBox.AppendText("========================" + "\n");
                 }
             }
         }

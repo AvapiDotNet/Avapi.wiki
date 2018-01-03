@@ -32,7 +32,7 @@ Int_KAMA kama =
 
 ```
 
-## Perform a KAMA Request
+## Perform a KAMA Synchronous Request
 To perform a KAMA request you have 2 options:
 1. **The request with constants**:
 
@@ -50,6 +50,30 @@ IAvapiResponse_KAMA Query(string symbol,
 ```
 
 IAvapiResponse_KAMA Query(string symbol,
+		string interval,
+		string time_period,
+		string series_type);
+
+```  
+
+## Perform an KAMA Asynchronous Request
+To perform an KAMA asynchronous request you have 2 options:
+1. **The request with constants**:
+
+```
+
+async Task<IAvapiResponse_KAMA> Query(string symbol,
+		KAMA_interval interval,
+		int time_period,
+		KAMA_series_type series_type);
+
+```  
+
+2. **The request without constants**:
+
+```
+
+async Task<IAvapiResponse_KAMA> Query(string symbol,
 		string interval,
 		string time_period,
 		string series_type);
@@ -127,7 +151,7 @@ The **IAvapiResponse_KAMA** interface has two members: RawData and Data.
   
 
 ***
-## Complete Example: Display the result of a KAMA request
+## Complete Example of a Console App: Display the result of a KAMA request by using the method **Query** (synchronous request)
 ```
 
 using System;
@@ -184,6 +208,81 @@ namespace Avapi
                     Console.WriteLine("KAMA: " + technical.KAMA);
                     Console.WriteLine("DateTime: " + technical.DateTime);
                     Console.WriteLine("========================");
+                }
+            }
+        }
+    }
+}
+
+```
+## Complete Example of a Windows Form App: Display the result of a KAMA request by using the method **QueryAsync** (asynchronous request)
+```
+
+using Avapi;
+using Avapi.AvapiKAMA
+using System;
+using System.Windows.Forms;
+
+namespace WindowsFormsApp1
+{
+    public partial class Form1 : Form
+    {
+        private IAvapiConnection m_connection = AvapiConnection.Instance;
+        private Int_KAMA m_kama;
+        private IAvapiResponse_KAMA m_kamaResponse;
+
+        public Form1()
+        {
+            InitializeComponent();
+        }
+
+        protected override void OnLoad(EventArgs e)
+        {
+            // Set up the connection and pass the API_KEY provided by alphavantage.co
+            m_connection.Connect("Your Alpha Vantage Key");
+
+            // Get the KAMA query object
+            m_kama = m_connection.GetQueryObject_KAMA();
+
+            base.OnLoad(e);
+        }
+
+        private async void KAMAAsyncButton_Click(object sender, EventArgs e)
+        {
+            // Perform the KAMA request and get the result
+            m_kamaResponse = 
+                await m_kama.QueryAsync(
+                     "MSFT",
+                     Const_KAMA.KAMA_interval.n_1min,
+                     10,
+                     Const_KAMA.KAMA_series_type.close);
+
+             // Show the results
+            resultTextBox.AppendText("******** RAW DATA KAMA ********" + "\n");
+            resultTextBox.AppendText(m_kamaResponse.RawData + "\n");
+
+            resultTextBox.AppendText("******** STRUCTURED DATA KAMA ********" + "\n");
+            var data = m_kamaResponse.Data;
+            if (data.Error)
+            {
+                resultTextBox.AppendText(data.ErrorMessage + "\n");
+            }
+            else
+            {
+                resultTextBox.AppendText("Symbol: " + data.MetaData.Symbol + "\n");
+                resultTextBox.AppendText("Indicator: " + data.MetaData.Indicator + "\n");
+                resultTextBox.AppendText("LastRefreshed: " + data.MetaData.LastRefreshed + "\n");
+                resultTextBox.AppendText("Interval: " + data.MetaData.Interval + "\n");
+                resultTextBox.AppendText("TimePeriod: " + data.MetaData.TimePeriod + "\n");
+                resultTextBox.AppendText("SeriesType: " + data.MetaData.SeriesType + "\n");
+                resultTextBox.AppendText("TimeZone: " + data.MetaData.TimeZone + "\n");
+                resultTextBox.AppendText("========================" + "\n");
+                resultTextBox.AppendText("========================" + "\n");
+                foreach (var technical in data.TechnicalIndicator)
+                {
+                    resultTextBox.AppendText("KAMA: " + technical.KAMA + "\n");
+                    resultTextBox.AppendText("DateTime: " + technical.DateTime + "\n");
+                    resultTextBox.AppendText("========================" + "\n");
                 }
             }
         }

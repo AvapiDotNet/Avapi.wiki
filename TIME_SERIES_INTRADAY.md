@@ -33,7 +33,7 @@ Int_TIME_SERIES_INTRADAY timeseriesintraday =
 
 ```
 
-## Perform a TIME_SERIES_INTRADAY Request
+## Perform a TIME_SERIES_INTRADAY Synchronous Request
 To perform a TIME_SERIES_INTRADAY request you have 2 options:
 1. **The request with constants**:
 
@@ -51,6 +51,30 @@ IAvapiResponse_TIME_SERIES_INTRADAY Query(string symbol,
 ```
 
 IAvapiResponse_TIME_SERIES_INTRADAY Query(string symbol,
+		string interval,
+		string outputsize [OPTIONAL],
+		string datatype [OPTIONAL]);
+
+```  
+
+## Perform an TIME_SERIES_INTRADAY Asynchronous Request
+To perform an TIME_SERIES_INTRADAY asynchronous request you have 2 options:
+1. **The request with constants**:
+
+```
+
+async Task<IAvapiResponse_TIME_SERIES_INTRADAY> Query(string symbol,
+		TIME_SERIES_INTRADAY_interval interval,
+		TIME_SERIES_INTRADAY_outputsize outputsize [OPTIONAL],
+		TIME_SERIES_INTRADAY_datatype datatype [OPTIONAL]);
+
+```  
+
+2. **The request without constants**:
+
+```
+
+async Task<IAvapiResponse_TIME_SERIES_INTRADAY> Query(string symbol,
 		string interval,
 		string outputsize [OPTIONAL],
 		string datatype [OPTIONAL]);
@@ -135,7 +159,7 @@ The **IAvapiResponse_TIME_SERIES_INTRADAY** interface has two members: RawData a
   
 
 ***
-## Complete Example: Display the result of a TIME_SERIES_INTRADAY request
+## Complete Example of a Console App: Display the result of a TIME_SERIES_INTRADAY request by using the method **Query** (synchronous request)
 ```
 
 using System;
@@ -195,6 +219,84 @@ namespace Avapi
                     Console.WriteLine("volume: " + timeseries.volume);
                     Console.WriteLine("DateTime: " + timeseries.DateTime);
                     Console.WriteLine("========================");
+                }
+            }
+        }
+    }
+}
+
+```
+## Complete Example of a Windows Form App: Display the result of a TIME_SERIES_INTRADAY request by using the method **QueryAsync** (asynchronous request)
+```
+
+using Avapi;
+using Avapi.AvapiTIME_SERIES_INTRADAY
+using System;
+using System.Windows.Forms;
+
+namespace WindowsFormsApp1
+{
+    public partial class Form1 : Form
+    {
+        private IAvapiConnection m_connection = AvapiConnection.Instance;
+        private Int_TIME_SERIES_INTRADAY m_time_series_intraday;
+        private IAvapiResponse_TIME_SERIES_INTRADAY m_time_series_intradayResponse;
+
+        public Form1()
+        {
+            InitializeComponent();
+        }
+
+        protected override void OnLoad(EventArgs e)
+        {
+            // Set up the connection and pass the API_KEY provided by alphavantage.co
+            m_connection.Connect("Your Alpha Vantage Key");
+
+            // Get the TIME_SERIES_INTRADAY query object
+            m_time_series_intraday = m_connection.GetQueryObject_TIME_SERIES_INTRADAY();
+
+            base.OnLoad(e);
+        }
+
+        private async void TIME_SERIES_INTRADAYAsyncButton_Click(object sender, EventArgs e)
+        {
+            // Perform the TIME_SERIES_INTRADAY request and get the result
+            m_time_series_intradayResponse = 
+                await m_time_series_intraday.QueryAsync(
+                     "MSFT",
+                     Const_TIME_SERIES_INTRADAY.TIME_SERIES_INTRADAY_interval.n_1min,
+                     Const_TIME_SERIES_INTRADAY.TIME_SERIES_INTRADAY_outputsize.compact,
+                     Const_TIME_SERIES_INTRADAY.TIME_SERIES_INTRADAY_datatype.json);
+
+             // Show the results
+            resultTextBox.AppendText("******** RAW DATA TIME_SERIES_INTRADAY ********" + "\n");
+            resultTextBox.AppendText(m_time_series_intradayResponse.RawData + "\n");
+
+            resultTextBox.AppendText("******** STRUCTURED DATA TIME_SERIES_INTRADAY ********" + "\n");
+            var data = m_time_series_intradayResponse.Data;
+            if (data.Error)
+            {
+                resultTextBox.AppendText(data.ErrorMessage + "\n");
+            }
+            else
+            {
+                resultTextBox.AppendText("Information: " + data.MetaData.Information + "\n");
+                resultTextBox.AppendText("Symbol: " + data.MetaData.Symbol + "\n");
+                resultTextBox.AppendText("LastRefreshed: " + data.MetaData.LastRefreshed + "\n");
+                resultTextBox.AppendText("Interval: " + data.MetaData.Interval + "\n");
+                resultTextBox.AppendText("OutputSize: " + data.MetaData.OutputSize + "\n");
+                resultTextBox.AppendText("TimeZone: " + data.MetaData.TimeZone + "\n");
+                resultTextBox.AppendText("========================" + "\n");
+                resultTextBox.AppendText("========================" + "\n");
+                foreach (var timeseries in data.TimeSeries)
+                {
+                    resultTextBox.AppendText("open: " + timeseries.open + "\n");
+                    resultTextBox.AppendText("high: " + timeseries.high + "\n");
+                    resultTextBox.AppendText("low: " + timeseries.low + "\n");
+                    resultTextBox.AppendText("close: " + timeseries.close + "\n");
+                    resultTextBox.AppendText("volume: " + timeseries.volume + "\n");
+                    resultTextBox.AppendText("DateTime: " + timeseries.DateTime + "\n");
+                    resultTextBox.AppendText("========================" + "\n");
                 }
             }
         }

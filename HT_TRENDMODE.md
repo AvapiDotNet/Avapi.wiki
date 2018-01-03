@@ -32,7 +32,7 @@ Int_HT_TRENDMODE httrendmode =
 
 ```
 
-## Perform a HT_TRENDMODE Request
+## Perform a HT_TRENDMODE Synchronous Request
 To perform a HT_TRENDMODE request you have 2 options:
 1. **The request with constants**:
 
@@ -49,6 +49,28 @@ IAvapiResponse_HT_TRENDMODE Query(string symbol,
 ```
 
 IAvapiResponse_HT_TRENDMODE Query(string symbol,
+		string interval,
+		string series_type);
+
+```  
+
+## Perform an HT_TRENDMODE Asynchronous Request
+To perform an HT_TRENDMODE asynchronous request you have 2 options:
+1. **The request with constants**:
+
+```
+
+async Task<IAvapiResponse_HT_TRENDMODE> Query(string symbol,
+		HT_TRENDMODE_interval interval,
+		HT_TRENDMODE_series_type series_type);
+
+```  
+
+2. **The request without constants**:
+
+```
+
+async Task<IAvapiResponse_HT_TRENDMODE> Query(string symbol,
 		string interval,
 		string series_type);
 
@@ -124,7 +146,7 @@ The **IAvapiResponse_HT_TRENDMODE** interface has two members: RawData and Data.
   
 
 ***
-## Complete Example: Display the result of a HT_TRENDMODE request
+## Complete Example of a Console App: Display the result of a HT_TRENDMODE request by using the method **Query** (synchronous request)
 ```
 
 using System;
@@ -179,6 +201,79 @@ namespace Avapi
                     Console.WriteLine("TRENDMODE: " + technical.TRENDMODE);
                     Console.WriteLine("DateTime: " + technical.DateTime);
                     Console.WriteLine("========================");
+                }
+            }
+        }
+    }
+}
+
+```
+## Complete Example of a Windows Form App: Display the result of a HT_TRENDMODE request by using the method **QueryAsync** (asynchronous request)
+```
+
+using Avapi;
+using Avapi.AvapiHT_TRENDMODE
+using System;
+using System.Windows.Forms;
+
+namespace WindowsFormsApp1
+{
+    public partial class Form1 : Form
+    {
+        private IAvapiConnection m_connection = AvapiConnection.Instance;
+        private Int_HT_TRENDMODE m_ht_trendmode;
+        private IAvapiResponse_HT_TRENDMODE m_ht_trendmodeResponse;
+
+        public Form1()
+        {
+            InitializeComponent();
+        }
+
+        protected override void OnLoad(EventArgs e)
+        {
+            // Set up the connection and pass the API_KEY provided by alphavantage.co
+            m_connection.Connect("Your Alpha Vantage Key");
+
+            // Get the HT_TRENDMODE query object
+            m_ht_trendmode = m_connection.GetQueryObject_HT_TRENDMODE();
+
+            base.OnLoad(e);
+        }
+
+        private async void HT_TRENDMODEAsyncButton_Click(object sender, EventArgs e)
+        {
+            // Perform the HT_TRENDMODE request and get the result
+            m_ht_trendmodeResponse = 
+                await m_ht_trendmode.QueryAsync(
+                     "MSFT",
+                     Const_HT_TRENDMODE.HT_TRENDMODE_interval.n_1min,
+                     Const_HT_TRENDMODE.HT_TRENDMODE_series_type.close);
+
+             // Show the results
+            resultTextBox.AppendText("******** RAW DATA HT_TRENDMODE ********" + "\n");
+            resultTextBox.AppendText(m_ht_trendmodeResponse.RawData + "\n");
+
+            resultTextBox.AppendText("******** STRUCTURED DATA HT_TRENDMODE ********" + "\n");
+            var data = m_ht_trendmodeResponse.Data;
+            if (data.Error)
+            {
+                resultTextBox.AppendText(data.ErrorMessage + "\n");
+            }
+            else
+            {
+                resultTextBox.AppendText("Symbol: " + data.MetaData.Symbol + "\n");
+                resultTextBox.AppendText("Indicator: " + data.MetaData.Indicator + "\n");
+                resultTextBox.AppendText("LastRefreshed: " + data.MetaData.LastRefreshed + "\n");
+                resultTextBox.AppendText("Interval: " + data.MetaData.Interval + "\n");
+                resultTextBox.AppendText("SeriesType: " + data.MetaData.SeriesType + "\n");
+                resultTextBox.AppendText("TimeZone: " + data.MetaData.TimeZone + "\n");
+                resultTextBox.AppendText("========================" + "\n");
+                resultTextBox.AppendText("========================" + "\n");
+                foreach (var technical in data.TechnicalIndicator)
+                {
+                    resultTextBox.AppendText("TRENDMODE: " + technical.TRENDMODE + "\n");
+                    resultTextBox.AppendText("DateTime: " + technical.DateTime + "\n");
+                    resultTextBox.AppendText("========================" + "\n");
                 }
             }
         }

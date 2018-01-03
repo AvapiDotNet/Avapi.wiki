@@ -32,7 +32,7 @@ Int_STOCHRSI stochrsi =
 
 ```
 
-## Perform a STOCHRSI Request
+## Perform a STOCHRSI Synchronous Request
 To perform a STOCHRSI request you have 2 options:
 1. **The request with constants**:
 
@@ -53,6 +53,36 @@ IAvapiResponse_STOCHRSI Query(string symbol,
 ```
 
 IAvapiResponse_STOCHRSI Query(string symbol,
+		string interval,
+		string time_period,
+		string series_type,
+		string fastkperiod [OPTIONAL],
+		string fastdperiod [OPTIONAL],
+		string fastdmatype [OPTIONAL]);
+
+```  
+
+## Perform an STOCHRSI Asynchronous Request
+To perform an STOCHRSI asynchronous request you have 2 options:
+1. **The request with constants**:
+
+```
+
+async Task<IAvapiResponse_STOCHRSI> Query(string symbol,
+		STOCHRSI_interval interval,
+		int time_period,
+		STOCHRSI_series_type series_type,
+		int fastkperiod [OPTIONAL],
+		int fastdperiod [OPTIONAL],
+		STOCHRSI_fastdmatype fastdmatype [OPTIONAL]);
+
+```  
+
+2. **The request without constants**:
+
+```
+
+async Task<IAvapiResponse_STOCHRSI> Query(string symbol,
 		string interval,
 		string time_period,
 		string series_type,
@@ -155,7 +185,7 @@ The **IAvapiResponse_STOCHRSI** interface has two members: RawData and Data.
   
 
 ***
-## Complete Example: Display the result of a STOCHRSI request
+## Complete Example of a Console App: Display the result of a STOCHRSI request by using the method **Query** (synchronous request)
 ```
 
 using System;
@@ -219,6 +249,88 @@ namespace Avapi
                     Console.WriteLine("FastD: " + technical.FastD);
                     Console.WriteLine("DateTime: " + technical.DateTime);
                     Console.WriteLine("========================");
+                }
+            }
+        }
+    }
+}
+
+```
+## Complete Example of a Windows Form App: Display the result of a STOCHRSI request by using the method **QueryAsync** (asynchronous request)
+```
+
+using Avapi;
+using Avapi.AvapiSTOCHRSI
+using System;
+using System.Windows.Forms;
+
+namespace WindowsFormsApp1
+{
+    public partial class Form1 : Form
+    {
+        private IAvapiConnection m_connection = AvapiConnection.Instance;
+        private Int_STOCHRSI m_stochrsi;
+        private IAvapiResponse_STOCHRSI m_stochrsiResponse;
+
+        public Form1()
+        {
+            InitializeComponent();
+        }
+
+        protected override void OnLoad(EventArgs e)
+        {
+            // Set up the connection and pass the API_KEY provided by alphavantage.co
+            m_connection.Connect("Your Alpha Vantage Key");
+
+            // Get the STOCHRSI query object
+            m_stochrsi = m_connection.GetQueryObject_STOCHRSI();
+
+            base.OnLoad(e);
+        }
+
+        private async void STOCHRSIAsyncButton_Click(object sender, EventArgs e)
+        {
+            // Perform the STOCHRSI request and get the result
+            m_stochrsiResponse = 
+                await m_stochrsi.QueryAsync(
+                     "MSFT",
+                     Const_STOCHRSI.STOCHRSI_interval.n_1min,
+                     10,
+                     Const_STOCHRSI.STOCHRSI_series_type.close,
+                     10,
+                     10,
+                     Const_STOCHRSI.STOCHRSI_fastdmatype.n_0);
+
+             // Show the results
+            resultTextBox.AppendText("******** RAW DATA STOCHRSI ********" + "\n");
+            resultTextBox.AppendText(m_stochrsiResponse.RawData + "\n");
+
+            resultTextBox.AppendText("******** STRUCTURED DATA STOCHRSI ********" + "\n");
+            var data = m_stochrsiResponse.Data;
+            if (data.Error)
+            {
+                resultTextBox.AppendText(data.ErrorMessage + "\n");
+            }
+            else
+            {
+                resultTextBox.AppendText("Symbol: " + data.MetaData.Symbol + "\n");
+                resultTextBox.AppendText("Indicator: " + data.MetaData.Indicator + "\n");
+                resultTextBox.AppendText("LastRefreshed: " + data.MetaData.LastRefreshed + "\n");
+                resultTextBox.AppendText("Interval: " + data.MetaData.Interval + "\n");
+                resultTextBox.AppendText("TimePeriod: " + data.MetaData.TimePeriod + "\n");
+                resultTextBox.AppendText("FastKPeriod: " + data.MetaData.FastKPeriod + "\n");
+                resultTextBox.AppendText("FastDPeriod: " + data.MetaData.FastDPeriod + "\n");
+                resultTextBox.AppendText("FastDMAType: " + data.MetaData.FastDMAType + "\n");
+                resultTextBox.AppendText("SeriesType: " + data.MetaData.SeriesType + "\n");
+                resultTextBox.AppendText("TimeZone: " + data.MetaData.TimeZone + "\n");
+                resultTextBox.AppendText("========================" + "\n");
+                resultTextBox.AppendText("========================" + "\n");
+                foreach (var technical in data.TechnicalIndicator)
+                {
+                    resultTextBox.AppendText("FastK: " + technical.FastK + "\n");
+                    resultTextBox.AppendText("FastD: " + technical.FastD + "\n");
+                    resultTextBox.AppendText("DateTime: " + technical.DateTime + "\n");
+                    resultTextBox.AppendText("========================" + "\n");
                 }
             }
         }

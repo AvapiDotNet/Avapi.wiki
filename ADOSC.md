@@ -32,7 +32,7 @@ Int_ADOSC adosc =
 
 ```
 
-## Perform a ADOSC Request
+## Perform a ADOSC Synchronous Request
 To perform a ADOSC request you have 2 options:
 1. **The request with constants**:
 
@@ -50,6 +50,30 @@ IAvapiResponse_ADOSC Query(string symbol,
 ```
 
 IAvapiResponse_ADOSC Query(string symbol,
+		string interval,
+		string fastperiod [OPTIONAL],
+		string slowperiod [OPTIONAL]);
+
+```  
+
+## Perform an ADOSC Asynchronous Request
+To perform an ADOSC asynchronous request you have 2 options:
+1. **The request with constants**:
+
+```
+
+async Task<IAvapiResponse_ADOSC> Query(string symbol,
+		ADOSC_interval interval,
+		int fastperiod [OPTIONAL],
+		int slowperiod [OPTIONAL]);
+
+```  
+
+2. **The request without constants**:
+
+```
+
+async Task<IAvapiResponse_ADOSC> Query(string symbol,
 		string interval,
 		string fastperiod [OPTIONAL],
 		string slowperiod [OPTIONAL]);
@@ -113,7 +137,7 @@ The **IAvapiResponse_ADOSC** interface has two members: RawData and Data.
   
 
 ***
-## Complete Example: Display the result of a ADOSC request
+## Complete Example of a Console App: Display the result of a ADOSC request by using the method **Query** (synchronous request)
 ```
 
 using System;
@@ -170,6 +194,81 @@ namespace Avapi
                     Console.WriteLine("ADOSC: " + technical.ADOSC);
                     Console.WriteLine("DateTime: " + technical.DateTime);
                     Console.WriteLine("========================");
+                }
+            }
+        }
+    }
+}
+
+```
+## Complete Example of a Windows Form App: Display the result of a ADOSC request by using the method **QueryAsync** (asynchronous request)
+```
+
+using Avapi;
+using Avapi.AvapiADOSC
+using System;
+using System.Windows.Forms;
+
+namespace WindowsFormsApp1
+{
+    public partial class Form1 : Form
+    {
+        private IAvapiConnection m_connection = AvapiConnection.Instance;
+        private Int_ADOSC m_adosc;
+        private IAvapiResponse_ADOSC m_adoscResponse;
+
+        public Form1()
+        {
+            InitializeComponent();
+        }
+
+        protected override void OnLoad(EventArgs e)
+        {
+            // Set up the connection and pass the API_KEY provided by alphavantage.co
+            m_connection.Connect("Your Alpha Vantage Key");
+
+            // Get the ADOSC query object
+            m_adosc = m_connection.GetQueryObject_ADOSC();
+
+            base.OnLoad(e);
+        }
+
+        private async void ADOSCAsyncButton_Click(object sender, EventArgs e)
+        {
+            // Perform the ADOSC request and get the result
+            m_adoscResponse = 
+                await m_adosc.QueryAsync(
+                     "MSFT",
+                     Const_ADOSC.ADOSC_interval.n_1min,
+                     10,
+                     10);
+
+             // Show the results
+            resultTextBox.AppendText("******** RAW DATA ADOSC ********" + "\n");
+            resultTextBox.AppendText(m_adoscResponse.RawData + "\n");
+
+            resultTextBox.AppendText("******** STRUCTURED DATA ADOSC ********" + "\n");
+            var data = m_adoscResponse.Data;
+            if (data.Error)
+            {
+                resultTextBox.AppendText(data.ErrorMessage + "\n");
+            }
+            else
+            {
+                resultTextBox.AppendText("Symbol: " + data.MetaData.Symbol + "\n");
+                resultTextBox.AppendText("Indicator: " + data.MetaData.Indicator + "\n");
+                resultTextBox.AppendText("LastRefreshed: " + data.MetaData.LastRefreshed + "\n");
+                resultTextBox.AppendText("Interval: " + data.MetaData.Interval + "\n");
+                resultTextBox.AppendText("FastKPeriod: " + data.MetaData.FastKPeriod + "\n");
+                resultTextBox.AppendText("SlowKPeriod: " + data.MetaData.SlowKPeriod + "\n");
+                resultTextBox.AppendText("TimeZone: " + data.MetaData.TimeZone + "\n");
+                resultTextBox.AppendText("========================" + "\n");
+                resultTextBox.AppendText("========================" + "\n");
+                foreach (var technical in data.TechnicalIndicator)
+                {
+                    resultTextBox.AppendText("ADOSC: " + technical.ADOSC + "\n");
+                    resultTextBox.AppendText("DateTime: " + technical.DateTime + "\n");
+                    resultTextBox.AppendText("========================" + "\n");
                 }
             }
         }

@@ -33,7 +33,7 @@ Int_DIGITAL_CURRENCY_INTRADAY digitalcurrencyintraday =
 
 ```
 
-## Perform a DIGITAL_CURRENCY_INTRADAY Request
+## Perform a DIGITAL_CURRENCY_INTRADAY Synchronous Request
 To perform a DIGITAL_CURRENCY_INTRADAY request you have 2 options:
 1. **The request with constants**:
 
@@ -50,6 +50,28 @@ IAvapiResponse_DIGITAL_CURRENCY_INTRADAY Query(string symbol,
 ```
 
 IAvapiResponse_DIGITAL_CURRENCY_INTRADAY Query(string symbol,
+		string market,
+		string datatype [OPTIONAL]);
+
+```  
+
+## Perform an DIGITAL_CURRENCY_INTRADAY Asynchronous Request
+To perform an DIGITAL_CURRENCY_INTRADAY asynchronous request you have 2 options:
+1. **The request with constants**:
+
+```
+
+async Task<IAvapiResponse_DIGITAL_CURRENCY_INTRADAY> Query(string symbol,
+		string market,
+		DIGITAL_CURRENCY_INTRADAY_datatype datatype [OPTIONAL]);
+
+```  
+
+2. **The request without constants**:
+
+```
+
+async Task<IAvapiResponse_DIGITAL_CURRENCY_INTRADAY> Query(string symbol,
 		string market,
 		string datatype [OPTIONAL]);
 
@@ -105,7 +127,7 @@ The **IAvapiResponse_DIGITAL_CURRENCY_INTRADAY** interface has two members: RawD
   
 
 ***
-## Complete Example: Display the result of a DIGITAL_CURRENCY_INTRADAY request
+## Complete Example of a Console App: Display the result of a DIGITAL_CURRENCY_INTRADAY request by using the method **Query** (synchronous request)
 ```
 
 using System;
@@ -165,6 +187,84 @@ namespace Avapi
                     Console.WriteLine("MarketCapUSD: " + timeseries.MarketCapUSD);
                     Console.WriteLine("DateTime: " + timeseries.DateTime);
                     Console.WriteLine("========================");
+                }
+            }
+        }
+    }
+}
+
+```
+## Complete Example of a Windows Form App: Display the result of a DIGITAL_CURRENCY_INTRADAY request by using the method **QueryAsync** (asynchronous request)
+```
+
+using Avapi;
+using Avapi.AvapiDIGITAL_CURRENCY_INTRADAY
+using System;
+using System.Windows.Forms;
+
+namespace WindowsFormsApp1
+{
+    public partial class Form1 : Form
+    {
+        private IAvapiConnection m_connection = AvapiConnection.Instance;
+        private Int_DIGITAL_CURRENCY_INTRADAY m_digital_currency_intraday;
+        private IAvapiResponse_DIGITAL_CURRENCY_INTRADAY m_digital_currency_intradayResponse;
+
+        public Form1()
+        {
+            InitializeComponent();
+        }
+
+        protected override void OnLoad(EventArgs e)
+        {
+            // Set up the connection and pass the API_KEY provided by alphavantage.co
+            m_connection.Connect("Your Alpha Vantage Key");
+
+            // Get the DIGITAL_CURRENCY_INTRADAY query object
+            m_digital_currency_intraday = m_connection.GetQueryObject_DIGITAL_CURRENCY_INTRADAY();
+
+            base.OnLoad(e);
+        }
+
+        private async void DIGITAL_CURRENCY_INTRADAYAsyncButton_Click(object sender, EventArgs e)
+        {
+            // Perform the DIGITAL_CURRENCY_INTRADAY request and get the result
+            m_digital_currency_intradayResponse = 
+                await m_digital_currency_intraday.QueryAsync(
+                     "MSFT",
+                     null,
+                     Const_DIGITAL_CURRENCY_INTRADAY.DIGITAL_CURRENCY_INTRADAY_datatype.json);
+
+             // Show the results
+            resultTextBox.AppendText("******** RAW DATA DIGITAL_CURRENCY_INTRADAY ********" + "\n");
+            resultTextBox.AppendText(m_digital_currency_intradayResponse.RawData + "\n");
+
+            resultTextBox.AppendText("******** STRUCTURED DATA DIGITAL_CURRENCY_INTRADAY ********" + "\n");
+            var data = m_digital_currency_intradayResponse.Data;
+            if (data.Error)
+            {
+                resultTextBox.AppendText(data.ErrorMessage + "\n");
+            }
+            else
+            {
+                resultTextBox.AppendText("Information: " + data.MetaData.Information + "\n");
+                resultTextBox.AppendText("DigitalCurrencyCode: " + data.MetaData.DigitalCurrencyCode + "\n");
+                resultTextBox.AppendText("DigitalCurrencyName: " + data.MetaData.DigitalCurrencyName + "\n");
+                resultTextBox.AppendText("MarketCode: " + data.MetaData.MarketCode + "\n");
+                resultTextBox.AppendText("MarketName: " + data.MetaData.MarketName + "\n");
+                resultTextBox.AppendText("Interval: " + data.MetaData.Interval + "\n");
+                resultTextBox.AppendText("LastRefreshed: " + data.MetaData.LastRefreshed + "\n");
+                resultTextBox.AppendText("TimeZone: " + data.MetaData.TimeZone + "\n");
+                resultTextBox.AppendText("========================" + "\n");
+                resultTextBox.AppendText("========================" + "\n");
+                foreach (var timeseries in data.TimeSeries)
+                {
+                    resultTextBox.AppendText("Price: " + timeseries.Price + "\n");
+                    resultTextBox.AppendText("PriceUSD: " + timeseries.PriceUSD + "\n");
+                    resultTextBox.AppendText("Volume: " + timeseries.Volume + "\n");
+                    resultTextBox.AppendText("MarketCapUSD: " + timeseries.MarketCapUSD + "\n");
+                    resultTextBox.AppendText("DateTime: " + timeseries.DateTime + "\n");
+                    resultTextBox.AppendText("========================" + "\n");
                 }
             }
         }

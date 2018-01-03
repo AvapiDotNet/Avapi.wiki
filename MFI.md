@@ -32,7 +32,7 @@ Int_MFI mfi =
 
 ```
 
-## Perform a MFI Request
+## Perform a MFI Synchronous Request
 To perform a MFI request you have 2 options:
 1. **The request with constants**:
 
@@ -49,6 +49,28 @@ IAvapiResponse_MFI Query(string symbol,
 ```
 
 IAvapiResponse_MFI Query(string symbol,
+		string interval,
+		string time_period);
+
+```  
+
+## Perform an MFI Asynchronous Request
+To perform an MFI asynchronous request you have 2 options:
+1. **The request with constants**:
+
+```
+
+async Task<IAvapiResponse_MFI> Query(string symbol,
+		MFI_interval interval,
+		int time_period);
+
+```  
+
+2. **The request without constants**:
+
+```
+
+async Task<IAvapiResponse_MFI> Query(string symbol,
 		string interval,
 		string time_period);
 
@@ -110,7 +132,7 @@ The **IAvapiResponse_MFI** interface has two members: RawData and Data.
   
 
 ***
-## Complete Example: Display the result of a MFI request
+## Complete Example of a Console App: Display the result of a MFI request by using the method **Query** (synchronous request)
 ```
 
 using System;
@@ -165,6 +187,79 @@ namespace Avapi
                     Console.WriteLine("MFI: " + technical.MFI);
                     Console.WriteLine("DateTime: " + technical.DateTime);
                     Console.WriteLine("========================");
+                }
+            }
+        }
+    }
+}
+
+```
+## Complete Example of a Windows Form App: Display the result of a MFI request by using the method **QueryAsync** (asynchronous request)
+```
+
+using Avapi;
+using Avapi.AvapiMFI
+using System;
+using System.Windows.Forms;
+
+namespace WindowsFormsApp1
+{
+    public partial class Form1 : Form
+    {
+        private IAvapiConnection m_connection = AvapiConnection.Instance;
+        private Int_MFI m_mfi;
+        private IAvapiResponse_MFI m_mfiResponse;
+
+        public Form1()
+        {
+            InitializeComponent();
+        }
+
+        protected override void OnLoad(EventArgs e)
+        {
+            // Set up the connection and pass the API_KEY provided by alphavantage.co
+            m_connection.Connect("Your Alpha Vantage Key");
+
+            // Get the MFI query object
+            m_mfi = m_connection.GetQueryObject_MFI();
+
+            base.OnLoad(e);
+        }
+
+        private async void MFIAsyncButton_Click(object sender, EventArgs e)
+        {
+            // Perform the MFI request and get the result
+            m_mfiResponse = 
+                await m_mfi.QueryAsync(
+                     "MSFT",
+                     Const_MFI.MFI_interval.n_1min,
+                     10);
+
+             // Show the results
+            resultTextBox.AppendText("******** RAW DATA MFI ********" + "\n");
+            resultTextBox.AppendText(m_mfiResponse.RawData + "\n");
+
+            resultTextBox.AppendText("******** STRUCTURED DATA MFI ********" + "\n");
+            var data = m_mfiResponse.Data;
+            if (data.Error)
+            {
+                resultTextBox.AppendText(data.ErrorMessage + "\n");
+            }
+            else
+            {
+                resultTextBox.AppendText("Symbol: " + data.MetaData.Symbol + "\n");
+                resultTextBox.AppendText("Indicator: " + data.MetaData.Indicator + "\n");
+                resultTextBox.AppendText("LastRefreshed: " + data.MetaData.LastRefreshed + "\n");
+                resultTextBox.AppendText("Interval: " + data.MetaData.Interval + "\n");
+                resultTextBox.AppendText("TimePeriod: " + data.MetaData.TimePeriod + "\n");
+                resultTextBox.AppendText("TimeZone: " + data.MetaData.TimeZone + "\n");
+                resultTextBox.AppendText("========================" + "\n");
+                resultTextBox.AppendText("========================" + "\n");
+                foreach (var technical in data.TechnicalIndicator)
+                {
+                    resultTextBox.AppendText("MFI: " + technical.MFI + "\n");
+                    resultTextBox.AppendText("DateTime: " + technical.DateTime + "\n");
+                    resultTextBox.AppendText("========================" + "\n");
                 }
             }
         }

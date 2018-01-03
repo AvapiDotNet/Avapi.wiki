@@ -32,7 +32,7 @@ Int_HT_PHASOR htphasor =
 
 ```
 
-## Perform a HT_PHASOR Request
+## Perform a HT_PHASOR Synchronous Request
 To perform a HT_PHASOR request you have 2 options:
 1. **The request with constants**:
 
@@ -49,6 +49,28 @@ IAvapiResponse_HT_PHASOR Query(string symbol,
 ```
 
 IAvapiResponse_HT_PHASOR Query(string symbol,
+		string interval,
+		string series_type);
+
+```  
+
+## Perform an HT_PHASOR Asynchronous Request
+To perform an HT_PHASOR asynchronous request you have 2 options:
+1. **The request with constants**:
+
+```
+
+async Task<IAvapiResponse_HT_PHASOR> Query(string symbol,
+		HT_PHASOR_interval interval,
+		HT_PHASOR_series_type series_type);
+
+```  
+
+2. **The request without constants**:
+
+```
+
+async Task<IAvapiResponse_HT_PHASOR> Query(string symbol,
 		string interval,
 		string series_type);
 
@@ -124,7 +146,7 @@ The **IAvapiResponse_HT_PHASOR** interface has two members: RawData and Data.
   
 
 ***
-## Complete Example: Display the result of a HT_PHASOR request
+## Complete Example of a Console App: Display the result of a HT_PHASOR request by using the method **Query** (synchronous request)
 ```
 
 using System;
@@ -180,6 +202,80 @@ namespace Avapi
                     Console.WriteLine("QUADRATURE: " + technical.QUADRATURE);
                     Console.WriteLine("DateTime: " + technical.DateTime);
                     Console.WriteLine("========================");
+                }
+            }
+        }
+    }
+}
+
+```
+## Complete Example of a Windows Form App: Display the result of a HT_PHASOR request by using the method **QueryAsync** (asynchronous request)
+```
+
+using Avapi;
+using Avapi.AvapiHT_PHASOR
+using System;
+using System.Windows.Forms;
+
+namespace WindowsFormsApp1
+{
+    public partial class Form1 : Form
+    {
+        private IAvapiConnection m_connection = AvapiConnection.Instance;
+        private Int_HT_PHASOR m_ht_phasor;
+        private IAvapiResponse_HT_PHASOR m_ht_phasorResponse;
+
+        public Form1()
+        {
+            InitializeComponent();
+        }
+
+        protected override void OnLoad(EventArgs e)
+        {
+            // Set up the connection and pass the API_KEY provided by alphavantage.co
+            m_connection.Connect("Your Alpha Vantage Key");
+
+            // Get the HT_PHASOR query object
+            m_ht_phasor = m_connection.GetQueryObject_HT_PHASOR();
+
+            base.OnLoad(e);
+        }
+
+        private async void HT_PHASORAsyncButton_Click(object sender, EventArgs e)
+        {
+            // Perform the HT_PHASOR request and get the result
+            m_ht_phasorResponse = 
+                await m_ht_phasor.QueryAsync(
+                     "MSFT",
+                     Const_HT_PHASOR.HT_PHASOR_interval.n_1min,
+                     Const_HT_PHASOR.HT_PHASOR_series_type.close);
+
+             // Show the results
+            resultTextBox.AppendText("******** RAW DATA HT_PHASOR ********" + "\n");
+            resultTextBox.AppendText(m_ht_phasorResponse.RawData + "\n");
+
+            resultTextBox.AppendText("******** STRUCTURED DATA HT_PHASOR ********" + "\n");
+            var data = m_ht_phasorResponse.Data;
+            if (data.Error)
+            {
+                resultTextBox.AppendText(data.ErrorMessage + "\n");
+            }
+            else
+            {
+                resultTextBox.AppendText("Symbol: " + data.MetaData.Symbol + "\n");
+                resultTextBox.AppendText("Indicator: " + data.MetaData.Indicator + "\n");
+                resultTextBox.AppendText("LastRefreshed: " + data.MetaData.LastRefreshed + "\n");
+                resultTextBox.AppendText("Interval: " + data.MetaData.Interval + "\n");
+                resultTextBox.AppendText("SeriesType: " + data.MetaData.SeriesType + "\n");
+                resultTextBox.AppendText("TimeZone: " + data.MetaData.TimeZone + "\n");
+                resultTextBox.AppendText("========================" + "\n");
+                resultTextBox.AppendText("========================" + "\n");
+                foreach (var technical in data.TechnicalIndicator)
+                {
+                    resultTextBox.AppendText("PHASE: " + technical.PHASE + "\n");
+                    resultTextBox.AppendText("QUADRATURE: " + technical.QUADRATURE + "\n");
+                    resultTextBox.AppendText("DateTime: " + technical.DateTime + "\n");
+                    resultTextBox.AppendText("========================" + "\n");
                 }
             }
         }

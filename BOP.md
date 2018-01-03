@@ -32,7 +32,7 @@ Int_BOP bop =
 
 ```
 
-## Perform a BOP Request
+## Perform a BOP Synchronous Request
 To perform a BOP request you have 2 options:
 1. **The request with constants**:
 
@@ -48,6 +48,26 @@ IAvapiResponse_BOP Query(string symbol,
 ```
 
 IAvapiResponse_BOP Query(string symbol,
+		string interval);
+
+```  
+
+## Perform an BOP Asynchronous Request
+To perform an BOP asynchronous request you have 2 options:
+1. **The request with constants**:
+
+```
+
+async Task<IAvapiResponse_BOP> Query(string symbol,
+		BOP_interval interval);
+
+```  
+
+2. **The request without constants**:
+
+```
+
+async Task<IAvapiResponse_BOP> Query(string symbol,
 		string interval);
 
 ```  
@@ -107,7 +127,7 @@ The **IAvapiResponse_BOP** interface has two members: RawData and Data.
   
 
 ***
-## Complete Example: Display the result of a BOP request
+## Complete Example of a Console App: Display the result of a BOP request by using the method **Query** (synchronous request)
 ```
 
 using System;
@@ -160,6 +180,77 @@ namespace Avapi
                     Console.WriteLine("BOP: " + technical.BOP);
                     Console.WriteLine("DateTime: " + technical.DateTime);
                     Console.WriteLine("========================");
+                }
+            }
+        }
+    }
+}
+
+```
+## Complete Example of a Windows Form App: Display the result of a BOP request by using the method **QueryAsync** (asynchronous request)
+```
+
+using Avapi;
+using Avapi.AvapiBOP
+using System;
+using System.Windows.Forms;
+
+namespace WindowsFormsApp1
+{
+    public partial class Form1 : Form
+    {
+        private IAvapiConnection m_connection = AvapiConnection.Instance;
+        private Int_BOP m_bop;
+        private IAvapiResponse_BOP m_bopResponse;
+
+        public Form1()
+        {
+            InitializeComponent();
+        }
+
+        protected override void OnLoad(EventArgs e)
+        {
+            // Set up the connection and pass the API_KEY provided by alphavantage.co
+            m_connection.Connect("Your Alpha Vantage Key");
+
+            // Get the BOP query object
+            m_bop = m_connection.GetQueryObject_BOP();
+
+            base.OnLoad(e);
+        }
+
+        private async void BOPAsyncButton_Click(object sender, EventArgs e)
+        {
+            // Perform the BOP request and get the result
+            m_bopResponse = 
+                await m_bop.QueryAsync(
+                     "MSFT",
+                     Const_BOP.BOP_interval.n_1min);
+
+             // Show the results
+            resultTextBox.AppendText("******** RAW DATA BOP ********" + "\n");
+            resultTextBox.AppendText(m_bopResponse.RawData + "\n");
+
+            resultTextBox.AppendText("******** STRUCTURED DATA BOP ********" + "\n");
+            var data = m_bopResponse.Data;
+            if (data.Error)
+            {
+                resultTextBox.AppendText(data.ErrorMessage + "\n");
+            }
+            else
+            {
+                resultTextBox.AppendText("Symbol: " + data.MetaData.Symbol + "\n");
+                resultTextBox.AppendText("Indicator: " + data.MetaData.Indicator + "\n");
+                resultTextBox.AppendText("LastRefreshed: " + data.MetaData.LastRefreshed + "\n");
+                resultTextBox.AppendText("Interval: " + data.MetaData.Interval + "\n");
+                resultTextBox.AppendText("TimeZone: " + data.MetaData.TimeZone + "\n");
+                resultTextBox.AppendText("========================" + "\n");
+                resultTextBox.AppendText("========================" + "\n");
+                foreach (var technical in data.TechnicalIndicator)
+                {
+                    resultTextBox.AppendText("BOP: " + technical.BOP + "\n");
+                    resultTextBox.AppendText("DateTime: " + technical.DateTime + "\n");
+                    resultTextBox.AppendText("========================" + "\n");
                 }
             }
         }

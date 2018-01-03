@@ -32,7 +32,7 @@ Int_EMA ema =
 
 ```
 
-## Perform a EMA Request
+## Perform a EMA Synchronous Request
 To perform a EMA request you have 2 options:
 1. **The request with constants**:
 
@@ -50,6 +50,30 @@ IAvapiResponse_EMA Query(string symbol,
 ```
 
 IAvapiResponse_EMA Query(string symbol,
+		string interval,
+		string time_period,
+		string series_type);
+
+```  
+
+## Perform an EMA Asynchronous Request
+To perform an EMA asynchronous request you have 2 options:
+1. **The request with constants**:
+
+```
+
+async Task<IAvapiResponse_EMA> Query(string symbol,
+		EMA_interval interval,
+		int time_period,
+		EMA_series_type series_type);
+
+```  
+
+2. **The request without constants**:
+
+```
+
+async Task<IAvapiResponse_EMA> Query(string symbol,
 		string interval,
 		string time_period,
 		string series_type);
@@ -127,7 +151,7 @@ The **IAvapiResponse_EMA** interface has two members: RawData and Data.
   
 
 ***
-## Complete Example: Display the result of a EMA request
+## Complete Example of a Console App: Display the result of a EMA request by using the method **Query** (synchronous request)
 ```
 
 using System;
@@ -184,6 +208,81 @@ namespace Avapi
                     Console.WriteLine("EMA: " + technical.EMA);
                     Console.WriteLine("DateTime: " + technical.DateTime);
                     Console.WriteLine("========================");
+                }
+            }
+        }
+    }
+}
+
+```
+## Complete Example of a Windows Form App: Display the result of a EMA request by using the method **QueryAsync** (asynchronous request)
+```
+
+using Avapi;
+using Avapi.AvapiEMA
+using System;
+using System.Windows.Forms;
+
+namespace WindowsFormsApp1
+{
+    public partial class Form1 : Form
+    {
+        private IAvapiConnection m_connection = AvapiConnection.Instance;
+        private Int_EMA m_ema;
+        private IAvapiResponse_EMA m_emaResponse;
+
+        public Form1()
+        {
+            InitializeComponent();
+        }
+
+        protected override void OnLoad(EventArgs e)
+        {
+            // Set up the connection and pass the API_KEY provided by alphavantage.co
+            m_connection.Connect("Your Alpha Vantage Key");
+
+            // Get the EMA query object
+            m_ema = m_connection.GetQueryObject_EMA();
+
+            base.OnLoad(e);
+        }
+
+        private async void EMAAsyncButton_Click(object sender, EventArgs e)
+        {
+            // Perform the EMA request and get the result
+            m_emaResponse = 
+                await m_ema.QueryAsync(
+                     "MSFT",
+                     Const_EMA.EMA_interval.n_1min,
+                     10,
+                     Const_EMA.EMA_series_type.close);
+
+             // Show the results
+            resultTextBox.AppendText("******** RAW DATA EMA ********" + "\n");
+            resultTextBox.AppendText(m_emaResponse.RawData + "\n");
+
+            resultTextBox.AppendText("******** STRUCTURED DATA EMA ********" + "\n");
+            var data = m_emaResponse.Data;
+            if (data.Error)
+            {
+                resultTextBox.AppendText(data.ErrorMessage + "\n");
+            }
+            else
+            {
+                resultTextBox.AppendText("Symbol: " + data.MetaData.Symbol + "\n");
+                resultTextBox.AppendText("Indicator: " + data.MetaData.Indicator + "\n");
+                resultTextBox.AppendText("LastRefreshed: " + data.MetaData.LastRefreshed + "\n");
+                resultTextBox.AppendText("Interval: " + data.MetaData.Interval + "\n");
+                resultTextBox.AppendText("TimePeriod: " + data.MetaData.TimePeriod + "\n");
+                resultTextBox.AppendText("SeriesType: " + data.MetaData.SeriesType + "\n");
+                resultTextBox.AppendText("TimeZone: " + data.MetaData.TimeZone + "\n");
+                resultTextBox.AppendText("========================" + "\n");
+                resultTextBox.AppendText("========================" + "\n");
+                foreach (var technical in data.TechnicalIndicator)
+                {
+                    resultTextBox.AppendText("EMA: " + technical.EMA + "\n");
+                    resultTextBox.AppendText("DateTime: " + technical.DateTime + "\n");
+                    resultTextBox.AppendText("========================" + "\n");
                 }
             }
         }

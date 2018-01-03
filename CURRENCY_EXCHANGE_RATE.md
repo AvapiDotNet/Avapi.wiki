@@ -32,7 +32,7 @@ Int_CURRENCY_EXCHANGE_RATE currencyexchangerate =
 
 ```
 
-## Perform a CURRENCY_EXCHANGE_RATE Request
+## Perform a CURRENCY_EXCHANGE_RATE Synchronous Request
 To perform a CURRENCY_EXCHANGE_RATE request you have 2 options:
 1. **The request with constants**:
 
@@ -48,6 +48,26 @@ IAvapiResponse_CURRENCY_EXCHANGE_RATE Query(string from_currency,
 ```
 
 IAvapiResponse_CURRENCY_EXCHANGE_RATE Query(string from_currency,
+		string to_currency);
+
+```  
+
+## Perform an CURRENCY_EXCHANGE_RATE Asynchronous Request
+To perform an CURRENCY_EXCHANGE_RATE asynchronous request you have 2 options:
+1. **The request with constants**:
+
+```
+
+async Task<IAvapiResponse_CURRENCY_EXCHANGE_RATE> Query(string from_currency,
+		string to_currency);
+
+```  
+
+2. **The request without constants**:
+
+```
+
+async Task<IAvapiResponse_CURRENCY_EXCHANGE_RATE> Query(string from_currency,
 		string to_currency);
 
 ```  
@@ -89,7 +109,7 @@ The **IAvapiResponse_CURRENCY_EXCHANGE_RATE** interface has two members: RawData
   
 
 ***
-## Complete Example: Display the result of a CURRENCY_EXCHANGE_RATE request
+## Complete Example of a Console App: Display the result of a CURRENCY_EXCHANGE_RATE request by using the method **Query** (synchronous request)
 ```
 
 using System;
@@ -138,6 +158,72 @@ namespace Avapi
                 Console.WriteLine("LastRefreshed: " + data.LastRefreshed);
                 Console.WriteLine("TimeZone: " + data.TimeZone);
                 Console.WriteLine("========================");
+            }
+        }
+    }
+}
+
+```
+## Complete Example of a Windows Form App: Display the result of a CURRENCY_EXCHANGE_RATE request by using the method **QueryAsync** (asynchronous request)
+```
+
+using Avapi;
+using Avapi.AvapiCURRENCY_EXCHANGE_RATE
+using System;
+using System.Windows.Forms;
+
+namespace WindowsFormsApp1
+{
+    public partial class Form1 : Form
+    {
+        private IAvapiConnection m_connection = AvapiConnection.Instance;
+        private Int_CURRENCY_EXCHANGE_RATE m_currency_exchange_rate;
+        private IAvapiResponse_CURRENCY_EXCHANGE_RATE m_currency_exchange_rateResponse;
+
+        public Form1()
+        {
+            InitializeComponent();
+        }
+
+        protected override void OnLoad(EventArgs e)
+        {
+            // Set up the connection and pass the API_KEY provided by alphavantage.co
+            m_connection.Connect("Your Alpha Vantage Key");
+
+            // Get the CURRENCY_EXCHANGE_RATE query object
+            m_currency_exchange_rate = m_connection.GetQueryObject_CURRENCY_EXCHANGE_RATE();
+
+            base.OnLoad(e);
+        }
+
+        private async void CURRENCY_EXCHANGE_RATEAsyncButton_Click(object sender, EventArgs e)
+        {
+            // Perform the CURRENCY_EXCHANGE_RATE request and get the result
+            m_currency_exchange_rateResponse = 
+                await m_currency_exchange_rate.QueryAsync(
+                     null,
+                     null);
+
+             // Show the results
+            resultTextBox.AppendText("******** RAW DATA CURRENCY_EXCHANGE_RATE ********" + "\n");
+            resultTextBox.AppendText(m_currency_exchange_rateResponse.RawData + "\n");
+
+            resultTextBox.AppendText("******** STRUCTURED DATA CURRENCY_EXCHANGE_RATE ********" + "\n");
+            var data = m_currency_exchange_rateResponse.Data;
+            if (data.Error)
+            {
+                resultTextBox.AppendText(data.ErrorMessage + "\n");
+            }
+            else
+            {
+                resultTextBox.AppendText("FromCurrencyCode: " + data.FromCurrencyCode + "\n");
+                resultTextBox.AppendText("FromCurrencyName: " + data.FromCurrencyName + "\n");
+                resultTextBox.AppendText("ToCurrencyCode: " + data.ToCurrencyCode + "\n");
+                resultTextBox.AppendText("ToCurrencyName: " + data.ToCurrencyName + "\n");
+                resultTextBox.AppendText("ExchangeRate: " + data.ExchangeRate + "\n");
+                resultTextBox.AppendText("LastRefreshed: " + data.LastRefreshed + "\n");
+                resultTextBox.AppendText("TimeZone: " + data.TimeZone + "\n");
+                resultTextBox.AppendText("========================" + "\n");
             }
         }
     }

@@ -32,7 +32,7 @@ Int_OBV obv =
 
 ```
 
-## Perform a OBV Request
+## Perform a OBV Synchronous Request
 To perform a OBV request you have 2 options:
 1. **The request with constants**:
 
@@ -48,6 +48,26 @@ IAvapiResponse_OBV Query(string symbol,
 ```
 
 IAvapiResponse_OBV Query(string symbol,
+		string interval);
+
+```  
+
+## Perform an OBV Asynchronous Request
+To perform an OBV asynchronous request you have 2 options:
+1. **The request with constants**:
+
+```
+
+async Task<IAvapiResponse_OBV> Query(string symbol,
+		OBV_interval interval);
+
+```  
+
+2. **The request without constants**:
+
+```
+
+async Task<IAvapiResponse_OBV> Query(string symbol,
 		string interval);
 
 ```  
@@ -107,7 +127,7 @@ The **IAvapiResponse_OBV** interface has two members: RawData and Data.
   
 
 ***
-## Complete Example: Display the result of a OBV request
+## Complete Example of a Console App: Display the result of a OBV request by using the method **Query** (synchronous request)
 ```
 
 using System;
@@ -160,6 +180,77 @@ namespace Avapi
                     Console.WriteLine("OBV: " + technical.OBV);
                     Console.WriteLine("DateTime: " + technical.DateTime);
                     Console.WriteLine("========================");
+                }
+            }
+        }
+    }
+}
+
+```
+## Complete Example of a Windows Form App: Display the result of a OBV request by using the method **QueryAsync** (asynchronous request)
+```
+
+using Avapi;
+using Avapi.AvapiOBV
+using System;
+using System.Windows.Forms;
+
+namespace WindowsFormsApp1
+{
+    public partial class Form1 : Form
+    {
+        private IAvapiConnection m_connection = AvapiConnection.Instance;
+        private Int_OBV m_obv;
+        private IAvapiResponse_OBV m_obvResponse;
+
+        public Form1()
+        {
+            InitializeComponent();
+        }
+
+        protected override void OnLoad(EventArgs e)
+        {
+            // Set up the connection and pass the API_KEY provided by alphavantage.co
+            m_connection.Connect("Your Alpha Vantage Key");
+
+            // Get the OBV query object
+            m_obv = m_connection.GetQueryObject_OBV();
+
+            base.OnLoad(e);
+        }
+
+        private async void OBVAsyncButton_Click(object sender, EventArgs e)
+        {
+            // Perform the OBV request and get the result
+            m_obvResponse = 
+                await m_obv.QueryAsync(
+                     "MSFT",
+                     Const_OBV.OBV_interval.n_1min);
+
+             // Show the results
+            resultTextBox.AppendText("******** RAW DATA OBV ********" + "\n");
+            resultTextBox.AppendText(m_obvResponse.RawData + "\n");
+
+            resultTextBox.AppendText("******** STRUCTURED DATA OBV ********" + "\n");
+            var data = m_obvResponse.Data;
+            if (data.Error)
+            {
+                resultTextBox.AppendText(data.ErrorMessage + "\n");
+            }
+            else
+            {
+                resultTextBox.AppendText("Symbol: " + data.MetaData.Symbol + "\n");
+                resultTextBox.AppendText("Indicator: " + data.MetaData.Indicator + "\n");
+                resultTextBox.AppendText("LastRefreshed: " + data.MetaData.LastRefreshed + "\n");
+                resultTextBox.AppendText("Interval: " + data.MetaData.Interval + "\n");
+                resultTextBox.AppendText("TimeZone: " + data.MetaData.TimeZone + "\n");
+                resultTextBox.AppendText("========================" + "\n");
+                resultTextBox.AppendText("========================" + "\n");
+                foreach (var technical in data.TechnicalIndicator)
+                {
+                    resultTextBox.AppendText("OBV: " + technical.OBV + "\n");
+                    resultTextBox.AppendText("DateTime: " + technical.DateTime + "\n");
+                    resultTextBox.AppendText("========================" + "\n");
                 }
             }
         }

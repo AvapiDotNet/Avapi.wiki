@@ -32,7 +32,7 @@ Int_HT_TRENDLINE httrendline =
 
 ```
 
-## Perform a HT_TRENDLINE Request
+## Perform a HT_TRENDLINE Synchronous Request
 To perform a HT_TRENDLINE request you have 2 options:
 1. **The request with constants**:
 
@@ -49,6 +49,28 @@ IAvapiResponse_HT_TRENDLINE Query(string symbol,
 ```
 
 IAvapiResponse_HT_TRENDLINE Query(string symbol,
+		string interval,
+		string series_type);
+
+```  
+
+## Perform an HT_TRENDLINE Asynchronous Request
+To perform an HT_TRENDLINE asynchronous request you have 2 options:
+1. **The request with constants**:
+
+```
+
+async Task<IAvapiResponse_HT_TRENDLINE> Query(string symbol,
+		HT_TRENDLINE_interval interval,
+		HT_TRENDLINE_series_type series_type);
+
+```  
+
+2. **The request without constants**:
+
+```
+
+async Task<IAvapiResponse_HT_TRENDLINE> Query(string symbol,
 		string interval,
 		string series_type);
 
@@ -124,7 +146,7 @@ The **IAvapiResponse_HT_TRENDLINE** interface has two members: RawData and Data.
   
 
 ***
-## Complete Example: Display the result of a HT_TRENDLINE request
+## Complete Example of a Console App: Display the result of a HT_TRENDLINE request by using the method **Query** (synchronous request)
 ```
 
 using System;
@@ -179,6 +201,79 @@ namespace Avapi
                     Console.WriteLine("HT_TRENDLINE: " + technical.HT_TRENDLINE);
                     Console.WriteLine("DateTime: " + technical.DateTime);
                     Console.WriteLine("========================");
+                }
+            }
+        }
+    }
+}
+
+```
+## Complete Example of a Windows Form App: Display the result of a HT_TRENDLINE request by using the method **QueryAsync** (asynchronous request)
+```
+
+using Avapi;
+using Avapi.AvapiHT_TRENDLINE
+using System;
+using System.Windows.Forms;
+
+namespace WindowsFormsApp1
+{
+    public partial class Form1 : Form
+    {
+        private IAvapiConnection m_connection = AvapiConnection.Instance;
+        private Int_HT_TRENDLINE m_ht_trendline;
+        private IAvapiResponse_HT_TRENDLINE m_ht_trendlineResponse;
+
+        public Form1()
+        {
+            InitializeComponent();
+        }
+
+        protected override void OnLoad(EventArgs e)
+        {
+            // Set up the connection and pass the API_KEY provided by alphavantage.co
+            m_connection.Connect("Your Alpha Vantage Key");
+
+            // Get the HT_TRENDLINE query object
+            m_ht_trendline = m_connection.GetQueryObject_HT_TRENDLINE();
+
+            base.OnLoad(e);
+        }
+
+        private async void HT_TRENDLINEAsyncButton_Click(object sender, EventArgs e)
+        {
+            // Perform the HT_TRENDLINE request and get the result
+            m_ht_trendlineResponse = 
+                await m_ht_trendline.QueryAsync(
+                     "MSFT",
+                     Const_HT_TRENDLINE.HT_TRENDLINE_interval.n_1min,
+                     Const_HT_TRENDLINE.HT_TRENDLINE_series_type.close);
+
+             // Show the results
+            resultTextBox.AppendText("******** RAW DATA HT_TRENDLINE ********" + "\n");
+            resultTextBox.AppendText(m_ht_trendlineResponse.RawData + "\n");
+
+            resultTextBox.AppendText("******** STRUCTURED DATA HT_TRENDLINE ********" + "\n");
+            var data = m_ht_trendlineResponse.Data;
+            if (data.Error)
+            {
+                resultTextBox.AppendText(data.ErrorMessage + "\n");
+            }
+            else
+            {
+                resultTextBox.AppendText("Symbol: " + data.MetaData.Symbol + "\n");
+                resultTextBox.AppendText("Indicator: " + data.MetaData.Indicator + "\n");
+                resultTextBox.AppendText("LastRefreshed: " + data.MetaData.LastRefreshed + "\n");
+                resultTextBox.AppendText("Interval: " + data.MetaData.Interval + "\n");
+                resultTextBox.AppendText("SeriesType: " + data.MetaData.SeriesType + "\n");
+                resultTextBox.AppendText("TimeZone: " + data.MetaData.TimeZone + "\n");
+                resultTextBox.AppendText("========================" + "\n");
+                resultTextBox.AppendText("========================" + "\n");
+                foreach (var technical in data.TechnicalIndicator)
+                {
+                    resultTextBox.AppendText("HT_TRENDLINE: " + technical.HT_TRENDLINE + "\n");
+                    resultTextBox.AppendText("DateTime: " + technical.DateTime + "\n");
+                    resultTextBox.AppendText("========================" + "\n");
                 }
             }
         }

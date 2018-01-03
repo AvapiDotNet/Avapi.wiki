@@ -32,7 +32,7 @@ Int_NATR natr =
 
 ```
 
-## Perform a NATR Request
+## Perform a NATR Synchronous Request
 To perform a NATR request you have 2 options:
 1. **The request with constants**:
 
@@ -49,6 +49,28 @@ IAvapiResponse_NATR Query(string symbol,
 ```
 
 IAvapiResponse_NATR Query(string symbol,
+		string interval,
+		string time_period);
+
+```  
+
+## Perform an NATR Asynchronous Request
+To perform an NATR asynchronous request you have 2 options:
+1. **The request with constants**:
+
+```
+
+async Task<IAvapiResponse_NATR> Query(string symbol,
+		NATR_interval interval,
+		int time_period);
+
+```  
+
+2. **The request without constants**:
+
+```
+
+async Task<IAvapiResponse_NATR> Query(string symbol,
 		string interval,
 		string time_period);
 
@@ -110,7 +132,7 @@ The **IAvapiResponse_NATR** interface has two members: RawData and Data.
   
 
 ***
-## Complete Example: Display the result of a NATR request
+## Complete Example of a Console App: Display the result of a NATR request by using the method **Query** (synchronous request)
 ```
 
 using System;
@@ -165,6 +187,79 @@ namespace Avapi
                     Console.WriteLine("NATR: " + technical.NATR);
                     Console.WriteLine("DateTime: " + technical.DateTime);
                     Console.WriteLine("========================");
+                }
+            }
+        }
+    }
+}
+
+```
+## Complete Example of a Windows Form App: Display the result of a NATR request by using the method **QueryAsync** (asynchronous request)
+```
+
+using Avapi;
+using Avapi.AvapiNATR
+using System;
+using System.Windows.Forms;
+
+namespace WindowsFormsApp1
+{
+    public partial class Form1 : Form
+    {
+        private IAvapiConnection m_connection = AvapiConnection.Instance;
+        private Int_NATR m_natr;
+        private IAvapiResponse_NATR m_natrResponse;
+
+        public Form1()
+        {
+            InitializeComponent();
+        }
+
+        protected override void OnLoad(EventArgs e)
+        {
+            // Set up the connection and pass the API_KEY provided by alphavantage.co
+            m_connection.Connect("Your Alpha Vantage Key");
+
+            // Get the NATR query object
+            m_natr = m_connection.GetQueryObject_NATR();
+
+            base.OnLoad(e);
+        }
+
+        private async void NATRAsyncButton_Click(object sender, EventArgs e)
+        {
+            // Perform the NATR request and get the result
+            m_natrResponse = 
+                await m_natr.QueryAsync(
+                     "MSFT",
+                     Const_NATR.NATR_interval.n_1min,
+                     10);
+
+             // Show the results
+            resultTextBox.AppendText("******** RAW DATA NATR ********" + "\n");
+            resultTextBox.AppendText(m_natrResponse.RawData + "\n");
+
+            resultTextBox.AppendText("******** STRUCTURED DATA NATR ********" + "\n");
+            var data = m_natrResponse.Data;
+            if (data.Error)
+            {
+                resultTextBox.AppendText(data.ErrorMessage + "\n");
+            }
+            else
+            {
+                resultTextBox.AppendText("Symbol: " + data.MetaData.Symbol + "\n");
+                resultTextBox.AppendText("Indicator: " + data.MetaData.Indicator + "\n");
+                resultTextBox.AppendText("LastRefreshed: " + data.MetaData.LastRefreshed + "\n");
+                resultTextBox.AppendText("Interval: " + data.MetaData.Interval + "\n");
+                resultTextBox.AppendText("TimePeriod: " + data.MetaData.TimePeriod + "\n");
+                resultTextBox.AppendText("TimeZone: " + data.MetaData.TimeZone + "\n");
+                resultTextBox.AppendText("========================" + "\n");
+                resultTextBox.AppendText("========================" + "\n");
+                foreach (var technical in data.TechnicalIndicator)
+                {
+                    resultTextBox.AppendText("NATR: " + technical.NATR + "\n");
+                    resultTextBox.AppendText("DateTime: " + technical.DateTime + "\n");
+                    resultTextBox.AppendText("========================" + "\n");
                 }
             }
         }

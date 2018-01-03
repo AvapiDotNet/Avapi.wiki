@@ -32,7 +32,7 @@ Int_PLUS_DI plusdi =
 
 ```
 
-## Perform a PLUS_DI Request
+## Perform a PLUS_DI Synchronous Request
 To perform a PLUS_DI request you have 2 options:
 1. **The request with constants**:
 
@@ -49,6 +49,28 @@ IAvapiResponse_PLUS_DI Query(string symbol,
 ```
 
 IAvapiResponse_PLUS_DI Query(string symbol,
+		string interval,
+		string time_period);
+
+```  
+
+## Perform an PLUS_DI Asynchronous Request
+To perform an PLUS_DI asynchronous request you have 2 options:
+1. **The request with constants**:
+
+```
+
+async Task<IAvapiResponse_PLUS_DI> Query(string symbol,
+		PLUS_DI_interval interval,
+		int time_period);
+
+```  
+
+2. **The request without constants**:
+
+```
+
+async Task<IAvapiResponse_PLUS_DI> Query(string symbol,
 		string interval,
 		string time_period);
 
@@ -110,7 +132,7 @@ The **IAvapiResponse_PLUS_DI** interface has two members: RawData and Data.
   
 
 ***
-## Complete Example: Display the result of a PLUS_DI request
+## Complete Example of a Console App: Display the result of a PLUS_DI request by using the method **Query** (synchronous request)
 ```
 
 using System;
@@ -165,6 +187,79 @@ namespace Avapi
                     Console.WriteLine("PLUS_DI: " + technical.PLUS_DI);
                     Console.WriteLine("DateTime: " + technical.DateTime);
                     Console.WriteLine("========================");
+                }
+            }
+        }
+    }
+}
+
+```
+## Complete Example of a Windows Form App: Display the result of a PLUS_DI request by using the method **QueryAsync** (asynchronous request)
+```
+
+using Avapi;
+using Avapi.AvapiPLUS_DI
+using System;
+using System.Windows.Forms;
+
+namespace WindowsFormsApp1
+{
+    public partial class Form1 : Form
+    {
+        private IAvapiConnection m_connection = AvapiConnection.Instance;
+        private Int_PLUS_DI m_plus_di;
+        private IAvapiResponse_PLUS_DI m_plus_diResponse;
+
+        public Form1()
+        {
+            InitializeComponent();
+        }
+
+        protected override void OnLoad(EventArgs e)
+        {
+            // Set up the connection and pass the API_KEY provided by alphavantage.co
+            m_connection.Connect("Your Alpha Vantage Key");
+
+            // Get the PLUS_DI query object
+            m_plus_di = m_connection.GetQueryObject_PLUS_DI();
+
+            base.OnLoad(e);
+        }
+
+        private async void PLUS_DIAsyncButton_Click(object sender, EventArgs e)
+        {
+            // Perform the PLUS_DI request and get the result
+            m_plus_diResponse = 
+                await m_plus_di.QueryAsync(
+                     "MSFT",
+                     Const_PLUS_DI.PLUS_DI_interval.n_1min,
+                     10);
+
+             // Show the results
+            resultTextBox.AppendText("******** RAW DATA PLUS_DI ********" + "\n");
+            resultTextBox.AppendText(m_plus_diResponse.RawData + "\n");
+
+            resultTextBox.AppendText("******** STRUCTURED DATA PLUS_DI ********" + "\n");
+            var data = m_plus_diResponse.Data;
+            if (data.Error)
+            {
+                resultTextBox.AppendText(data.ErrorMessage + "\n");
+            }
+            else
+            {
+                resultTextBox.AppendText("Symbol: " + data.MetaData.Symbol + "\n");
+                resultTextBox.AppendText("Indicator: " + data.MetaData.Indicator + "\n");
+                resultTextBox.AppendText("LastRefreshed: " + data.MetaData.LastRefreshed + "\n");
+                resultTextBox.AppendText("Interval: " + data.MetaData.Interval + "\n");
+                resultTextBox.AppendText("TimePeriod: " + data.MetaData.TimePeriod + "\n");
+                resultTextBox.AppendText("TimeZone: " + data.MetaData.TimeZone + "\n");
+                resultTextBox.AppendText("========================" + "\n");
+                resultTextBox.AppendText("========================" + "\n");
+                foreach (var technical in data.TechnicalIndicator)
+                {
+                    resultTextBox.AppendText("PLUS_DI: " + technical.PLUS_DI + "\n");
+                    resultTextBox.AppendText("DateTime: " + technical.DateTime + "\n");
+                    resultTextBox.AppendText("========================" + "\n");
                 }
             }
         }

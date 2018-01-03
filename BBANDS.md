@@ -32,7 +32,7 @@ Int_BBANDS bbands =
 
 ```
 
-## Perform a BBANDS Request
+## Perform a BBANDS Synchronous Request
 To perform a BBANDS request you have 2 options:
 1. **The request with constants**:
 
@@ -53,6 +53,36 @@ IAvapiResponse_BBANDS Query(string symbol,
 ```
 
 IAvapiResponse_BBANDS Query(string symbol,
+		string interval,
+		string time_period,
+		string series_type,
+		string nbdevup [OPTIONAL],
+		string nbdevdn [OPTIONAL],
+		string matype [OPTIONAL]);
+
+```  
+
+## Perform an BBANDS Asynchronous Request
+To perform an BBANDS asynchronous request you have 2 options:
+1. **The request with constants**:
+
+```
+
+async Task<IAvapiResponse_BBANDS> Query(string symbol,
+		BBANDS_interval interval,
+		int time_period,
+		BBANDS_series_type series_type,
+		int nbdevup [OPTIONAL],
+		int nbdevdn [OPTIONAL],
+		BBANDS_matype matype [OPTIONAL]);
+
+```  
+
+2. **The request without constants**:
+
+```
+
+async Task<IAvapiResponse_BBANDS> Query(string symbol,
 		string interval,
 		string time_period,
 		string series_type,
@@ -155,7 +185,7 @@ The **IAvapiResponse_BBANDS** interface has two members: RawData and Data.
   
 
 ***
-## Complete Example: Display the result of a BBANDS request
+## Complete Example of a Console App: Display the result of a BBANDS request by using the method **Query** (synchronous request)
 ```
 
 using System;
@@ -220,6 +250,89 @@ namespace Avapi
                     Console.WriteLine("RealMiddleBand: " + technical.RealMiddleBand);
                     Console.WriteLine("DateTime: " + technical.DateTime);
                     Console.WriteLine("========================");
+                }
+            }
+        }
+    }
+}
+
+```
+## Complete Example of a Windows Form App: Display the result of a BBANDS request by using the method **QueryAsync** (asynchronous request)
+```
+
+using Avapi;
+using Avapi.AvapiBBANDS
+using System;
+using System.Windows.Forms;
+
+namespace WindowsFormsApp1
+{
+    public partial class Form1 : Form
+    {
+        private IAvapiConnection m_connection = AvapiConnection.Instance;
+        private Int_BBANDS m_bbands;
+        private IAvapiResponse_BBANDS m_bbandsResponse;
+
+        public Form1()
+        {
+            InitializeComponent();
+        }
+
+        protected override void OnLoad(EventArgs e)
+        {
+            // Set up the connection and pass the API_KEY provided by alphavantage.co
+            m_connection.Connect("Your Alpha Vantage Key");
+
+            // Get the BBANDS query object
+            m_bbands = m_connection.GetQueryObject_BBANDS();
+
+            base.OnLoad(e);
+        }
+
+        private async void BBANDSAsyncButton_Click(object sender, EventArgs e)
+        {
+            // Perform the BBANDS request and get the result
+            m_bbandsResponse = 
+                await m_bbands.QueryAsync(
+                     "MSFT",
+                     Const_BBANDS.BBANDS_interval.n_1min,
+                     10,
+                     Const_BBANDS.BBANDS_series_type.close,
+                     10,
+                     10,
+                     Const_BBANDS.BBANDS_matype.n_0);
+
+             // Show the results
+            resultTextBox.AppendText("******** RAW DATA BBANDS ********" + "\n");
+            resultTextBox.AppendText(m_bbandsResponse.RawData + "\n");
+
+            resultTextBox.AppendText("******** STRUCTURED DATA BBANDS ********" + "\n");
+            var data = m_bbandsResponse.Data;
+            if (data.Error)
+            {
+                resultTextBox.AppendText(data.ErrorMessage + "\n");
+            }
+            else
+            {
+                resultTextBox.AppendText("Symbol: " + data.MetaData.Symbol + "\n");
+                resultTextBox.AppendText("Indicator: " + data.MetaData.Indicator + "\n");
+                resultTextBox.AppendText("LastRefreshed: " + data.MetaData.LastRefreshed + "\n");
+                resultTextBox.AppendText("Interval: " + data.MetaData.Interval + "\n");
+                resultTextBox.AppendText("TimePeriod: " + data.MetaData.TimePeriod + "\n");
+                resultTextBox.AppendText("DeviationUpper: " + data.MetaData.DeviationUpper + "\n");
+                resultTextBox.AppendText("DeviationLower: " + data.MetaData.DeviationLower + "\n");
+                resultTextBox.AppendText("MAType: " + data.MetaData.MAType + "\n");
+                resultTextBox.AppendText("SeriesType: " + data.MetaData.SeriesType + "\n");
+                resultTextBox.AppendText("TimeZone: " + data.MetaData.TimeZone + "\n");
+                resultTextBox.AppendText("========================" + "\n");
+                resultTextBox.AppendText("========================" + "\n");
+                foreach (var technical in data.TechnicalIndicator)
+                {
+                    resultTextBox.AppendText("RealLowerBand: " + technical.RealLowerBand + "\n");
+                    resultTextBox.AppendText("RealUpperBand: " + technical.RealUpperBand + "\n");
+                    resultTextBox.AppendText("RealMiddleBand: " + technical.RealMiddleBand + "\n");
+                    resultTextBox.AppendText("DateTime: " + technical.DateTime + "\n");
+                    resultTextBox.AppendText("========================" + "\n");
                 }
             }
         }

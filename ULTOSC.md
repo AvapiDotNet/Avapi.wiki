@@ -32,7 +32,7 @@ Int_ULTOSC ultosc =
 
 ```
 
-## Perform a ULTOSC Request
+## Perform a ULTOSC Synchronous Request
 To perform a ULTOSC request you have 2 options:
 1. **The request with constants**:
 
@@ -51,6 +51,32 @@ IAvapiResponse_ULTOSC Query(string symbol,
 ```
 
 IAvapiResponse_ULTOSC Query(string symbol,
+		string interval,
+		string timeperiod1 [OPTIONAL],
+		string timeperiod2 [OPTIONAL],
+		string timeperiod3 [OPTIONAL]);
+
+```  
+
+## Perform an ULTOSC Asynchronous Request
+To perform an ULTOSC asynchronous request you have 2 options:
+1. **The request with constants**:
+
+```
+
+async Task<IAvapiResponse_ULTOSC> Query(string symbol,
+		ULTOSC_interval interval,
+		int timeperiod1 [OPTIONAL],
+		int timeperiod2 [OPTIONAL],
+		int timeperiod3 [OPTIONAL]);
+
+```  
+
+2. **The request without constants**:
+
+```
+
+async Task<IAvapiResponse_ULTOSC> Query(string symbol,
 		string interval,
 		string timeperiod1 [OPTIONAL],
 		string timeperiod2 [OPTIONAL],
@@ -116,7 +142,7 @@ The **IAvapiResponse_ULTOSC** interface has two members: RawData and Data.
   
 
 ***
-## Complete Example: Display the result of a ULTOSC request
+## Complete Example of a Console App: Display the result of a ULTOSC request by using the method **Query** (synchronous request)
 ```
 
 using System;
@@ -175,6 +201,83 @@ namespace Avapi
                     Console.WriteLine("ULTOSC: " + technical.ULTOSC);
                     Console.WriteLine("DateTime: " + technical.DateTime);
                     Console.WriteLine("========================");
+                }
+            }
+        }
+    }
+}
+
+```
+## Complete Example of a Windows Form App: Display the result of a ULTOSC request by using the method **QueryAsync** (asynchronous request)
+```
+
+using Avapi;
+using Avapi.AvapiULTOSC
+using System;
+using System.Windows.Forms;
+
+namespace WindowsFormsApp1
+{
+    public partial class Form1 : Form
+    {
+        private IAvapiConnection m_connection = AvapiConnection.Instance;
+        private Int_ULTOSC m_ultosc;
+        private IAvapiResponse_ULTOSC m_ultoscResponse;
+
+        public Form1()
+        {
+            InitializeComponent();
+        }
+
+        protected override void OnLoad(EventArgs e)
+        {
+            // Set up the connection and pass the API_KEY provided by alphavantage.co
+            m_connection.Connect("Your Alpha Vantage Key");
+
+            // Get the ULTOSC query object
+            m_ultosc = m_connection.GetQueryObject_ULTOSC();
+
+            base.OnLoad(e);
+        }
+
+        private async void ULTOSCAsyncButton_Click(object sender, EventArgs e)
+        {
+            // Perform the ULTOSC request and get the result
+            m_ultoscResponse = 
+                await m_ultosc.QueryAsync(
+                     "MSFT",
+                     Const_ULTOSC.ULTOSC_interval.n_1min,
+                     10,
+                     10,
+                     10);
+
+             // Show the results
+            resultTextBox.AppendText("******** RAW DATA ULTOSC ********" + "\n");
+            resultTextBox.AppendText(m_ultoscResponse.RawData + "\n");
+
+            resultTextBox.AppendText("******** STRUCTURED DATA ULTOSC ********" + "\n");
+            var data = m_ultoscResponse.Data;
+            if (data.Error)
+            {
+                resultTextBox.AppendText(data.ErrorMessage + "\n");
+            }
+            else
+            {
+                resultTextBox.AppendText("Symbol: " + data.MetaData.Symbol + "\n");
+                resultTextBox.AppendText("Indicator: " + data.MetaData.Indicator + "\n");
+                resultTextBox.AppendText("LastRefreshed: " + data.MetaData.LastRefreshed + "\n");
+                resultTextBox.AppendText("Interval: " + data.MetaData.Interval + "\n");
+                resultTextBox.AppendText("TimePeriod1: " + data.MetaData.TimePeriod1 + "\n");
+                resultTextBox.AppendText("TimePeriod2: " + data.MetaData.TimePeriod2 + "\n");
+                resultTextBox.AppendText("TimePeriod3: " + data.MetaData.TimePeriod3 + "\n");
+                resultTextBox.AppendText("TimeZone: " + data.MetaData.TimeZone + "\n");
+                resultTextBox.AppendText("========================" + "\n");
+                resultTextBox.AppendText("========================" + "\n");
+                foreach (var technical in data.TechnicalIndicator)
+                {
+                    resultTextBox.AppendText("ULTOSC: " + technical.ULTOSC + "\n");
+                    resultTextBox.AppendText("DateTime: " + technical.DateTime + "\n");
+                    resultTextBox.AppendText("========================" + "\n");
                 }
             }
         }
