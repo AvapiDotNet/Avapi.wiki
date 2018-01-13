@@ -47,7 +47,7 @@ IAvapiResponse_TIME_SERIES_WEEKLY Query(string symbol,
 
 ```
 
-IAvapiResponse_TIME_SERIES_WEEKLY Query(string symbol,
+IAvapiResponse_TIME_SERIES_WEEKLY QueryPrimitive(string symbol,
 		string datatype [OPTIONAL]);
 
 ```  
@@ -58,7 +58,7 @@ To perform an TIME_SERIES_WEEKLY asynchronous request you have 2 options:
 
 ```
 
-async Task<IAvapiResponse_TIME_SERIES_WEEKLY> Query(string symbol,
+async Task<IAvapiResponse_TIME_SERIES_WEEKLY> QueryAsync(string symbol,
 		TIME_SERIES_WEEKLY_datatype datatype [OPTIONAL]);
 
 ```  
@@ -67,7 +67,7 @@ async Task<IAvapiResponse_TIME_SERIES_WEEKLY> Query(string symbol,
 
 ```
 
-async Task<IAvapiResponse_TIME_SERIES_WEEKLY> Query(string symbol,
+async Task<IAvapiResponse_TIME_SERIES_WEEKLY> QueryAsync(string symbol,
 		string datatype [OPTIONAL]);
 
 ```  

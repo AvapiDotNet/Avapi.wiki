@@ -48,7 +48,7 @@ IAvapiResponse_MINUS_DI Query(string symbol,
 
 ```
 
-IAvapiResponse_MINUS_DI Query(string symbol,
+IAvapiResponse_MINUS_DI QueryPrimitive(string symbol,
 		string interval,
 		string time_period);
 
@@ -60,7 +60,7 @@ To perform an MINUS_DI asynchronous request you have 2 options:
 
 ```
 
-async Task<IAvapiResponse_MINUS_DI> Query(string symbol,
+async Task<IAvapiResponse_MINUS_DI> QueryAsync(string symbol,
 		MINUS_DI_interval interval,
 		int time_period);
 
@@ -70,7 +70,7 @@ async Task<IAvapiResponse_MINUS_DI> Query(string symbol,
 
 ```
 
-async Task<IAvapiResponse_MINUS_DI> Query(string symbol,
+async Task<IAvapiResponse_MINUS_DI> QueryAsync(string symbol,
 		string interval,
 		string time_period);
 

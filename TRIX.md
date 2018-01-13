@@ -49,7 +49,7 @@ IAvapiResponse_TRIX Query(string symbol,
 
 ```
 
-IAvapiResponse_TRIX Query(string symbol,
+IAvapiResponse_TRIX QueryPrimitive(string symbol,
 		string interval,
 		string time_period,
 		string series_type);
@@ -62,7 +62,7 @@ To perform an TRIX asynchronous request you have 2 options:
 
 ```
 
-async Task<IAvapiResponse_TRIX> Query(string symbol,
+async Task<IAvapiResponse_TRIX> QueryAsync(string symbol,
 		TRIX_interval interval,
 		int time_period,
 		TRIX_series_type series_type);
@@ -73,7 +73,7 @@ async Task<IAvapiResponse_TRIX> Query(string symbol,
 
 ```
 
-async Task<IAvapiResponse_TRIX> Query(string symbol,
+async Task<IAvapiResponse_TRIX> QueryAsync(string symbol,
 		string interval,
 		string time_period,
 		string series_type);

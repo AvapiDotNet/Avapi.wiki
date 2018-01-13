@@ -48,7 +48,7 @@ IAvapiResponse_NATR Query(string symbol,
 
 ```
 
-IAvapiResponse_NATR Query(string symbol,
+IAvapiResponse_NATR QueryPrimitive(string symbol,
 		string interval,
 		string time_period);
 
@@ -60,7 +60,7 @@ To perform an NATR asynchronous request you have 2 options:
 
 ```
 
-async Task<IAvapiResponse_NATR> Query(string symbol,
+async Task<IAvapiResponse_NATR> QueryAsync(string symbol,
 		NATR_interval interval,
 		int time_period);
 
@@ -70,7 +70,7 @@ async Task<IAvapiResponse_NATR> Query(string symbol,
 
 ```
 
-async Task<IAvapiResponse_NATR> Query(string symbol,
+async Task<IAvapiResponse_NATR> QueryAsync(string symbol,
 		string interval,
 		string time_period);
 

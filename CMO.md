@@ -49,7 +49,7 @@ IAvapiResponse_CMO Query(string symbol,
 
 ```
 
-IAvapiResponse_CMO Query(string symbol,
+IAvapiResponse_CMO QueryPrimitive(string symbol,
 		string interval,
 		string time_period,
 		string series_type);
@@ -62,7 +62,7 @@ To perform an CMO asynchronous request you have 2 options:
 
 ```
 
-async Task<IAvapiResponse_CMO> Query(string symbol,
+async Task<IAvapiResponse_CMO> QueryAsync(string symbol,
 		CMO_interval interval,
 		int time_period,
 		CMO_series_type series_type);
@@ -73,7 +73,7 @@ async Task<IAvapiResponse_CMO> Query(string symbol,
 
 ```
 
-async Task<IAvapiResponse_CMO> Query(string symbol,
+async Task<IAvapiResponse_CMO> QueryAsync(string symbol,
 		string interval,
 		string time_period,
 		string series_type);

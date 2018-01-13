@@ -52,7 +52,7 @@ IAvapiResponse_BBANDS Query(string symbol,
 
 ```
 
-IAvapiResponse_BBANDS Query(string symbol,
+IAvapiResponse_BBANDS QueryPrimitive(string symbol,
 		string interval,
 		string time_period,
 		string series_type,
@@ -68,7 +68,7 @@ To perform an BBANDS asynchronous request you have 2 options:
 
 ```
 
-async Task<IAvapiResponse_BBANDS> Query(string symbol,
+async Task<IAvapiResponse_BBANDS> QueryAsync(string symbol,
 		BBANDS_interval interval,
 		int time_period,
 		BBANDS_series_type series_type,
@@ -82,7 +82,7 @@ async Task<IAvapiResponse_BBANDS> Query(string symbol,
 
 ```
 
-async Task<IAvapiResponse_BBANDS> Query(string symbol,
+async Task<IAvapiResponse_BBANDS> QueryAsync(string symbol,
 		string interval,
 		string time_period,
 		string series_type,

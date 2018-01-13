@@ -48,7 +48,7 @@ IAvapiResponse_TIME_SERIES_DAILY Query(string symbol,
 
 ```
 
-IAvapiResponse_TIME_SERIES_DAILY Query(string symbol,
+IAvapiResponse_TIME_SERIES_DAILY QueryPrimitive(string symbol,
 		string outputsize [OPTIONAL],
 		string datatype [OPTIONAL]);
 
@@ -60,7 +60,7 @@ To perform an TIME_SERIES_DAILY asynchronous request you have 2 options:
 
 ```
 
-async Task<IAvapiResponse_TIME_SERIES_DAILY> Query(string symbol,
+async Task<IAvapiResponse_TIME_SERIES_DAILY> QueryAsync(string symbol,
 		TIME_SERIES_DAILY_outputsize outputsize [OPTIONAL],
 		TIME_SERIES_DAILY_datatype datatype [OPTIONAL]);
 
@@ -70,7 +70,7 @@ async Task<IAvapiResponse_TIME_SERIES_DAILY> Query(string symbol,
 
 ```
 
-async Task<IAvapiResponse_TIME_SERIES_DAILY> Query(string symbol,
+async Task<IAvapiResponse_TIME_SERIES_DAILY> QueryAsync(string symbol,
 		string outputsize [OPTIONAL],
 		string datatype [OPTIONAL]);
 

@@ -47,7 +47,7 @@ IAvapiResponse_OBV Query(string symbol,
 
 ```
 
-IAvapiResponse_OBV Query(string symbol,
+IAvapiResponse_OBV QueryPrimitive(string symbol,
 		string interval);
 
 ```  
@@ -58,7 +58,7 @@ To perform an OBV asynchronous request you have 2 options:
 
 ```
 
-async Task<IAvapiResponse_OBV> Query(string symbol,
+async Task<IAvapiResponse_OBV> QueryAsync(string symbol,
 		OBV_interval interval);
 
 ```  
@@ -67,7 +67,7 @@ async Task<IAvapiResponse_OBV> Query(string symbol,
 
 ```
 
-async Task<IAvapiResponse_OBV> Query(string symbol,
+async Task<IAvapiResponse_OBV> QueryAsync(string symbol,
 		string interval);
 
 ```  

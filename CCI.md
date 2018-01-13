@@ -48,7 +48,7 @@ IAvapiResponse_CCI Query(string symbol,
 
 ```
 
-IAvapiResponse_CCI Query(string symbol,
+IAvapiResponse_CCI QueryPrimitive(string symbol,
 		string interval,
 		string time_period);
 
@@ -60,7 +60,7 @@ To perform an CCI asynchronous request you have 2 options:
 
 ```
 
-async Task<IAvapiResponse_CCI> Query(string symbol,
+async Task<IAvapiResponse_CCI> QueryAsync(string symbol,
 		CCI_interval interval,
 		int time_period);
 
@@ -70,7 +70,7 @@ async Task<IAvapiResponse_CCI> Query(string symbol,
 
 ```
 
-async Task<IAvapiResponse_CCI> Query(string symbol,
+async Task<IAvapiResponse_CCI> QueryAsync(string symbol,
 		string interval,
 		string time_period);
 

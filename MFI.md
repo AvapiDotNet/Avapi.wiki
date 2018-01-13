@@ -48,7 +48,7 @@ IAvapiResponse_MFI Query(string symbol,
 
 ```
 
-IAvapiResponse_MFI Query(string symbol,
+IAvapiResponse_MFI QueryPrimitive(string symbol,
 		string interval,
 		string time_period);
 
@@ -60,7 +60,7 @@ To perform an MFI asynchronous request you have 2 options:
 
 ```
 
-async Task<IAvapiResponse_MFI> Query(string symbol,
+async Task<IAvapiResponse_MFI> QueryAsync(string symbol,
 		MFI_interval interval,
 		int time_period);
 
@@ -70,7 +70,7 @@ async Task<IAvapiResponse_MFI> Query(string symbol,
 
 ```
 
-async Task<IAvapiResponse_MFI> Query(string symbol,
+async Task<IAvapiResponse_MFI> QueryAsync(string symbol,
 		string interval,
 		string time_period);
 

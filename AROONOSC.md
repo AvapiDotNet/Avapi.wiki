@@ -48,7 +48,7 @@ IAvapiResponse_AROONOSC Query(string symbol,
 
 ```
 
-IAvapiResponse_AROONOSC Query(string symbol,
+IAvapiResponse_AROONOSC QueryPrimitive(string symbol,
 		string interval,
 		string time_period);
 
@@ -60,7 +60,7 @@ To perform an AROONOSC asynchronous request you have 2 options:
 
 ```
 
-async Task<IAvapiResponse_AROONOSC> Query(string symbol,
+async Task<IAvapiResponse_AROONOSC> QueryAsync(string symbol,
 		AROONOSC_interval interval,
 		int time_period);
 
@@ -70,7 +70,7 @@ async Task<IAvapiResponse_AROONOSC> Query(string symbol,
 
 ```
 
-async Task<IAvapiResponse_AROONOSC> Query(string symbol,
+async Task<IAvapiResponse_AROONOSC> QueryAsync(string symbol,
 		string interval,
 		string time_period);
 

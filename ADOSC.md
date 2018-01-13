@@ -49,7 +49,7 @@ IAvapiResponse_ADOSC Query(string symbol,
 
 ```
 
-IAvapiResponse_ADOSC Query(string symbol,
+IAvapiResponse_ADOSC QueryPrimitive(string symbol,
 		string interval,
 		string fastperiod [OPTIONAL],
 		string slowperiod [OPTIONAL]);
@@ -62,7 +62,7 @@ To perform an ADOSC asynchronous request you have 2 options:
 
 ```
 
-async Task<IAvapiResponse_ADOSC> Query(string symbol,
+async Task<IAvapiResponse_ADOSC> QueryAsync(string symbol,
 		ADOSC_interval interval,
 		int fastperiod [OPTIONAL],
 		int slowperiod [OPTIONAL]);
@@ -73,7 +73,7 @@ async Task<IAvapiResponse_ADOSC> Query(string symbol,
 
 ```
 
-async Task<IAvapiResponse_ADOSC> Query(string symbol,
+async Task<IAvapiResponse_ADOSC> QueryAsync(string symbol,
 		string interval,
 		string fastperiod [OPTIONAL],
 		string slowperiod [OPTIONAL]);

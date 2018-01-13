@@ -48,7 +48,7 @@ IAvapiResponse_HT_SINE Query(string symbol,
 
 ```
 
-IAvapiResponse_HT_SINE Query(string symbol,
+IAvapiResponse_HT_SINE QueryPrimitive(string symbol,
 		string interval,
 		string series_type);
 
@@ -60,7 +60,7 @@ To perform an HT_SINE asynchronous request you have 2 options:
 
 ```
 
-async Task<IAvapiResponse_HT_SINE> Query(string symbol,
+async Task<IAvapiResponse_HT_SINE> QueryAsync(string symbol,
 		HT_SINE_interval interval,
 		HT_SINE_series_type series_type);
 
@@ -70,7 +70,7 @@ async Task<IAvapiResponse_HT_SINE> Query(string symbol,
 
 ```
 
-async Task<IAvapiResponse_HT_SINE> Query(string symbol,
+async Task<IAvapiResponse_HT_SINE> QueryAsync(string symbol,
 		string interval,
 		string series_type);
 

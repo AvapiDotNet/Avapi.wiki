@@ -49,7 +49,7 @@ IAvapiResponse_KAMA Query(string symbol,
 
 ```
 
-IAvapiResponse_KAMA Query(string symbol,
+IAvapiResponse_KAMA QueryPrimitive(string symbol,
 		string interval,
 		string time_period,
 		string series_type);
@@ -62,7 +62,7 @@ To perform an KAMA asynchronous request you have 2 options:
 
 ```
 
-async Task<IAvapiResponse_KAMA> Query(string symbol,
+async Task<IAvapiResponse_KAMA> QueryAsync(string symbol,
 		KAMA_interval interval,
 		int time_period,
 		KAMA_series_type series_type);
@@ -73,7 +73,7 @@ async Task<IAvapiResponse_KAMA> Query(string symbol,
 
 ```
 
-async Task<IAvapiResponse_KAMA> Query(string symbol,
+async Task<IAvapiResponse_KAMA> QueryAsync(string symbol,
 		string interval,
 		string time_period,
 		string series_type);

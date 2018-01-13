@@ -49,7 +49,7 @@ IAvapiResponse_TRIMA Query(string symbol,
 
 ```
 
-IAvapiResponse_TRIMA Query(string symbol,
+IAvapiResponse_TRIMA QueryPrimitive(string symbol,
 		string interval,
 		string time_period,
 		string series_type);
@@ -62,7 +62,7 @@ To perform an TRIMA asynchronous request you have 2 options:
 
 ```
 
-async Task<IAvapiResponse_TRIMA> Query(string symbol,
+async Task<IAvapiResponse_TRIMA> QueryAsync(string symbol,
 		TRIMA_interval interval,
 		int time_period,
 		TRIMA_series_type series_type);
@@ -73,7 +73,7 @@ async Task<IAvapiResponse_TRIMA> Query(string symbol,
 
 ```
 
-async Task<IAvapiResponse_TRIMA> Query(string symbol,
+async Task<IAvapiResponse_TRIMA> QueryAsync(string symbol,
 		string interval,
 		string time_period,
 		string series_type);

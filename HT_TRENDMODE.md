@@ -48,7 +48,7 @@ IAvapiResponse_HT_TRENDMODE Query(string symbol,
 
 ```
 
-IAvapiResponse_HT_TRENDMODE Query(string symbol,
+IAvapiResponse_HT_TRENDMODE QueryPrimitive(string symbol,
 		string interval,
 		string series_type);
 
@@ -60,7 +60,7 @@ To perform an HT_TRENDMODE asynchronous request you have 2 options:
 
 ```
 
-async Task<IAvapiResponse_HT_TRENDMODE> Query(string symbol,
+async Task<IAvapiResponse_HT_TRENDMODE> QueryAsync(string symbol,
 		HT_TRENDMODE_interval interval,
 		HT_TRENDMODE_series_type series_type);
 
@@ -70,7 +70,7 @@ async Task<IAvapiResponse_HT_TRENDMODE> Query(string symbol,
 
 ```
 
-async Task<IAvapiResponse_HT_TRENDMODE> Query(string symbol,
+async Task<IAvapiResponse_HT_TRENDMODE> QueryAsync(string symbol,
 		string interval,
 		string series_type);
 

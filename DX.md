@@ -48,7 +48,7 @@ IAvapiResponse_DX Query(string symbol,
 
 ```
 
-IAvapiResponse_DX Query(string symbol,
+IAvapiResponse_DX QueryPrimitive(string symbol,
 		string interval,
 		string time_period);
 
@@ -60,7 +60,7 @@ To perform an DX asynchronous request you have 2 options:
 
 ```
 
-async Task<IAvapiResponse_DX> Query(string symbol,
+async Task<IAvapiResponse_DX> QueryAsync(string symbol,
 		DX_interval interval,
 		int time_period);
 
@@ -70,7 +70,7 @@ async Task<IAvapiResponse_DX> Query(string symbol,
 
 ```
 
-async Task<IAvapiResponse_DX> Query(string symbol,
+async Task<IAvapiResponse_DX> QueryAsync(string symbol,
 		string interval,
 		string time_period);
 

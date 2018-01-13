@@ -49,7 +49,7 @@ IAvapiResponse_RSI Query(string symbol,
 
 ```
 
-IAvapiResponse_RSI Query(string symbol,
+IAvapiResponse_RSI QueryPrimitive(string symbol,
 		string interval,
 		string time_period,
 		string series_type);
@@ -62,7 +62,7 @@ To perform an RSI asynchronous request you have 2 options:
 
 ```
 
-async Task<IAvapiResponse_RSI> Query(string symbol,
+async Task<IAvapiResponse_RSI> QueryAsync(string symbol,
 		RSI_interval interval,
 		int time_period,
 		RSI_series_type series_type);
@@ -73,7 +73,7 @@ async Task<IAvapiResponse_RSI> Query(string symbol,
 
 ```
 
-async Task<IAvapiResponse_RSI> Query(string symbol,
+async Task<IAvapiResponse_RSI> QueryAsync(string symbol,
 		string interval,
 		string time_period,
 		string series_type);

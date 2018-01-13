@@ -48,7 +48,7 @@ IAvapiResponse_HT_PHASOR Query(string symbol,
 
 ```
 
-IAvapiResponse_HT_PHASOR Query(string symbol,
+IAvapiResponse_HT_PHASOR QueryPrimitive(string symbol,
 		string interval,
 		string series_type);
 
@@ -60,7 +60,7 @@ To perform an HT_PHASOR asynchronous request you have 2 options:
 
 ```
 
-async Task<IAvapiResponse_HT_PHASOR> Query(string symbol,
+async Task<IAvapiResponse_HT_PHASOR> QueryAsync(string symbol,
 		HT_PHASOR_interval interval,
 		HT_PHASOR_series_type series_type);
 
@@ -70,7 +70,7 @@ async Task<IAvapiResponse_HT_PHASOR> Query(string symbol,
 
 ```
 
-async Task<IAvapiResponse_HT_PHASOR> Query(string symbol,
+async Task<IAvapiResponse_HT_PHASOR> QueryAsync(string symbol,
 		string interval,
 		string series_type);
 

@@ -49,7 +49,7 @@ IAvapiResponse_DIGITAL_CURRENCY_INTRADAY Query(string symbol,
 
 ```
 
-IAvapiResponse_DIGITAL_CURRENCY_INTRADAY Query(string symbol,
+IAvapiResponse_DIGITAL_CURRENCY_INTRADAY QueryPrimitive(string symbol,
 		string market,
 		string datatype [OPTIONAL]);
 
@@ -61,7 +61,7 @@ To perform an DIGITAL_CURRENCY_INTRADAY asynchronous request you have 2 options:
 
 ```
 
-async Task<IAvapiResponse_DIGITAL_CURRENCY_INTRADAY> Query(string symbol,
+async Task<IAvapiResponse_DIGITAL_CURRENCY_INTRADAY> QueryAsync(string symbol,
 		string market,
 		DIGITAL_CURRENCY_INTRADAY_datatype datatype [OPTIONAL]);
 
@@ -71,7 +71,7 @@ async Task<IAvapiResponse_DIGITAL_CURRENCY_INTRADAY> Query(string symbol,
 
 ```
 
-async Task<IAvapiResponse_DIGITAL_CURRENCY_INTRADAY> Query(string symbol,
+async Task<IAvapiResponse_DIGITAL_CURRENCY_INTRADAY> QueryAsync(string symbol,
 		string market,
 		string datatype [OPTIONAL]);
 

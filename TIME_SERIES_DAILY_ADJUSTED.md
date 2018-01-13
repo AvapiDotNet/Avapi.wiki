@@ -48,7 +48,7 @@ IAvapiResponse_TIME_SERIES_DAILY_ADJUSTED Query(string symbol,
 
 ```
 
-IAvapiResponse_TIME_SERIES_DAILY_ADJUSTED Query(string symbol,
+IAvapiResponse_TIME_SERIES_DAILY_ADJUSTED QueryPrimitive(string symbol,
 		string outputsize [OPTIONAL],
 		string datatype [OPTIONAL]);
 
@@ -60,7 +60,7 @@ To perform an TIME_SERIES_DAILY_ADJUSTED asynchronous request you have 2 options
 
 ```
 
-async Task<IAvapiResponse_TIME_SERIES_DAILY_ADJUSTED> Query(string symbol,
+async Task<IAvapiResponse_TIME_SERIES_DAILY_ADJUSTED> QueryAsync(string symbol,
 		TIME_SERIES_DAILY_ADJUSTED_outputsize outputsize [OPTIONAL],
 		TIME_SERIES_DAILY_ADJUSTED_datatype datatype [OPTIONAL]);
 
@@ -70,7 +70,7 @@ async Task<IAvapiResponse_TIME_SERIES_DAILY_ADJUSTED> Query(string symbol,
 
 ```
 
-async Task<IAvapiResponse_TIME_SERIES_DAILY_ADJUSTED> Query(string symbol,
+async Task<IAvapiResponse_TIME_SERIES_DAILY_ADJUSTED> QueryAsync(string symbol,
 		string outputsize [OPTIONAL],
 		string datatype [OPTIONAL]);
 

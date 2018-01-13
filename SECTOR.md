@@ -37,7 +37,7 @@ To perform a SECTOR request:
 
 ```
 
-IAvapiResponse_SECTOR Query();
+IAvapiResponse_SECTOR QueryPrimitive();
 
 ```  
 
@@ -46,7 +46,7 @@ To perform a SECTOR request:
 
 ```
 
-async Task<IAvapiResponse_SECTOR> Query();
+async Task<IAvapiResponse_SECTOR> QueryAsync();
 
 ```  
 

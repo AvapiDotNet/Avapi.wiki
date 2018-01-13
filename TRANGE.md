@@ -47,7 +47,7 @@ IAvapiResponse_TRANGE Query(string symbol,
 
 ```
 
-IAvapiResponse_TRANGE Query(string symbol,
+IAvapiResponse_TRANGE QueryPrimitive(string symbol,
 		string interval);
 
 ```  
@@ -58,7 +58,7 @@ To perform an TRANGE asynchronous request you have 2 options:
 
 ```
 
-async Task<IAvapiResponse_TRANGE> Query(string symbol,
+async Task<IAvapiResponse_TRANGE> QueryAsync(string symbol,
 		TRANGE_interval interval);
 
 ```  
@@ -67,7 +67,7 @@ async Task<IAvapiResponse_TRANGE> Query(string symbol,
 
 ```
 
-async Task<IAvapiResponse_TRANGE> Query(string symbol,
+async Task<IAvapiResponse_TRANGE> QueryAsync(string symbol,
 		string interval);
 
 ```  

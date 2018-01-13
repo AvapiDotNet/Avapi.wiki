@@ -51,7 +51,7 @@ IAvapiResponse_MACD Query(string symbol,
 
 ```
 
-IAvapiResponse_MACD Query(string symbol,
+IAvapiResponse_MACD QueryPrimitive(string symbol,
 		string interval,
 		string series_type,
 		string fastperiod [OPTIONAL],
@@ -66,7 +66,7 @@ To perform an MACD asynchronous request you have 2 options:
 
 ```
 
-async Task<IAvapiResponse_MACD> Query(string symbol,
+async Task<IAvapiResponse_MACD> QueryAsync(string symbol,
 		MACD_interval interval,
 		MACD_series_type series_type,
 		int fastperiod [OPTIONAL],
@@ -79,7 +79,7 @@ async Task<IAvapiResponse_MACD> Query(string symbol,
 
 ```
 
-async Task<IAvapiResponse_MACD> Query(string symbol,
+async Task<IAvapiResponse_MACD> QueryAsync(string symbol,
 		string interval,
 		string series_type,
 		string fastperiod [OPTIONAL],

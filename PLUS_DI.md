@@ -48,7 +48,7 @@ IAvapiResponse_PLUS_DI Query(string symbol,
 
 ```
 
-IAvapiResponse_PLUS_DI Query(string symbol,
+IAvapiResponse_PLUS_DI QueryPrimitive(string symbol,
 		string interval,
 		string time_period);
 
@@ -60,7 +60,7 @@ To perform an PLUS_DI asynchronous request you have 2 options:
 
 ```
 
-async Task<IAvapiResponse_PLUS_DI> Query(string symbol,
+async Task<IAvapiResponse_PLUS_DI> QueryAsync(string symbol,
 		PLUS_DI_interval interval,
 		int time_period);
 
@@ -70,7 +70,7 @@ async Task<IAvapiResponse_PLUS_DI> Query(string symbol,
 
 ```
 
-async Task<IAvapiResponse_PLUS_DI> Query(string symbol,
+async Task<IAvapiResponse_PLUS_DI> QueryAsync(string symbol,
 		string interval,
 		string time_period);
 

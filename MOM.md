@@ -49,7 +49,7 @@ IAvapiResponse_MOM Query(string symbol,
 
 ```
 
-IAvapiResponse_MOM Query(string symbol,
+IAvapiResponse_MOM QueryPrimitive(string symbol,
 		string interval,
 		string time_period,
 		string series_type);
@@ -62,7 +62,7 @@ To perform an MOM asynchronous request you have 2 options:
 
 ```
 
-async Task<IAvapiResponse_MOM> Query(string symbol,
+async Task<IAvapiResponse_MOM> QueryAsync(string symbol,
 		MOM_interval interval,
 		int time_period,
 		MOM_series_type series_type);
@@ -73,7 +73,7 @@ async Task<IAvapiResponse_MOM> Query(string symbol,
 
 ```
 
-async Task<IAvapiResponse_MOM> Query(string symbol,
+async Task<IAvapiResponse_MOM> QueryAsync(string symbol,
 		string interval,
 		string time_period,
 		string series_type);

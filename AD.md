@@ -47,7 +47,7 @@ IAvapiResponse_AD Query(string symbol,
 
 ```
 
-IAvapiResponse_AD Query(string symbol,
+IAvapiResponse_AD QueryPrimitive(string symbol,
 		string interval);
 
 ```  
@@ -58,7 +58,7 @@ To perform an AD asynchronous request you have 2 options:
 
 ```
 
-async Task<IAvapiResponse_AD> Query(string symbol,
+async Task<IAvapiResponse_AD> QueryAsync(string symbol,
 		AD_interval interval);
 
 ```  
@@ -67,7 +67,7 @@ async Task<IAvapiResponse_AD> Query(string symbol,
 
 ```
 
-async Task<IAvapiResponse_AD> Query(string symbol,
+async Task<IAvapiResponse_AD> QueryAsync(string symbol,
 		string interval);
 
 ```  

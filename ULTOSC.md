@@ -50,7 +50,7 @@ IAvapiResponse_ULTOSC Query(string symbol,
 
 ```
 
-IAvapiResponse_ULTOSC Query(string symbol,
+IAvapiResponse_ULTOSC QueryPrimitive(string symbol,
 		string interval,
 		string timeperiod1 [OPTIONAL],
 		string timeperiod2 [OPTIONAL],
@@ -64,7 +64,7 @@ To perform an ULTOSC asynchronous request you have 2 options:
 
 ```
 
-async Task<IAvapiResponse_ULTOSC> Query(string symbol,
+async Task<IAvapiResponse_ULTOSC> QueryAsync(string symbol,
 		ULTOSC_interval interval,
 		int timeperiod1 [OPTIONAL],
 		int timeperiod2 [OPTIONAL],
@@ -76,7 +76,7 @@ async Task<IAvapiResponse_ULTOSC> Query(string symbol,
 
 ```
 
-async Task<IAvapiResponse_ULTOSC> Query(string symbol,
+async Task<IAvapiResponse_ULTOSC> QueryAsync(string symbol,
 		string interval,
 		string timeperiod1 [OPTIONAL],
 		string timeperiod2 [OPTIONAL],

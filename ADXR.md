@@ -48,7 +48,7 @@ IAvapiResponse_ADXR Query(string symbol,
 
 ```
 
-IAvapiResponse_ADXR Query(string symbol,
+IAvapiResponse_ADXR QueryPrimitive(string symbol,
 		string interval,
 		string time_period);
 
@@ -60,7 +60,7 @@ To perform an ADXR asynchronous request you have 2 options:
 
 ```
 
-async Task<IAvapiResponse_ADXR> Query(string symbol,
+async Task<IAvapiResponse_ADXR> QueryAsync(string symbol,
 		ADXR_interval interval,
 		int time_period);
 
@@ -70,7 +70,7 @@ async Task<IAvapiResponse_ADXR> Query(string symbol,
 
 ```
 
-async Task<IAvapiResponse_ADXR> Query(string symbol,
+async Task<IAvapiResponse_ADXR> QueryAsync(string symbol,
 		string interval,
 		string time_period);
 

@@ -49,7 +49,7 @@ IAvapiResponse_SAR Query(string symbol,
 
 ```
 
-IAvapiResponse_SAR Query(string symbol,
+IAvapiResponse_SAR QueryPrimitive(string symbol,
 		string interval,
 		string acceleration [OPTIONAL],
 		string maximum [OPTIONAL]);
@@ -62,7 +62,7 @@ To perform an SAR asynchronous request you have 2 options:
 
 ```
 
-async Task<IAvapiResponse_SAR> Query(string symbol,
+async Task<IAvapiResponse_SAR> QueryAsync(string symbol,
 		SAR_interval interval,
 		float acceleration [OPTIONAL],
 		float maximum [OPTIONAL]);
@@ -73,7 +73,7 @@ async Task<IAvapiResponse_SAR> Query(string symbol,
 
 ```
 
-async Task<IAvapiResponse_SAR> Query(string symbol,
+async Task<IAvapiResponse_SAR> QueryAsync(string symbol,
 		string interval,
 		string acceleration [OPTIONAL],
 		string maximum [OPTIONAL]);

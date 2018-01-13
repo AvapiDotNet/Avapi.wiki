@@ -48,7 +48,7 @@ IAvapiResponse_ATR Query(string symbol,
 
 ```
 
-IAvapiResponse_ATR Query(string symbol,
+IAvapiResponse_ATR QueryPrimitive(string symbol,
 		string interval,
 		string time_period);
 
@@ -60,7 +60,7 @@ To perform an ATR asynchronous request you have 2 options:
 
 ```
 
-async Task<IAvapiResponse_ATR> Query(string symbol,
+async Task<IAvapiResponse_ATR> QueryAsync(string symbol,
 		ATR_interval interval,
 		int time_period);
 
@@ -70,7 +70,7 @@ async Task<IAvapiResponse_ATR> Query(string symbol,
 
 ```
 
-async Task<IAvapiResponse_ATR> Query(string symbol,
+async Task<IAvapiResponse_ATR> QueryAsync(string symbol,
 		string interval,
 		string time_period);
 

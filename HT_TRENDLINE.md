@@ -48,7 +48,7 @@ IAvapiResponse_HT_TRENDLINE Query(string symbol,
 
 ```
 
-IAvapiResponse_HT_TRENDLINE Query(string symbol,
+IAvapiResponse_HT_TRENDLINE QueryPrimitive(string symbol,
 		string interval,
 		string series_type);
 
@@ -60,7 +60,7 @@ To perform an HT_TRENDLINE asynchronous request you have 2 options:
 
 ```
 
-async Task<IAvapiResponse_HT_TRENDLINE> Query(string symbol,
+async Task<IAvapiResponse_HT_TRENDLINE> QueryAsync(string symbol,
 		HT_TRENDLINE_interval interval,
 		HT_TRENDLINE_series_type series_type);
 
@@ -70,7 +70,7 @@ async Task<IAvapiResponse_HT_TRENDLINE> Query(string symbol,
 
 ```
 
-async Task<IAvapiResponse_HT_TRENDLINE> Query(string symbol,
+async Task<IAvapiResponse_HT_TRENDLINE> QueryAsync(string symbol,
 		string interval,
 		string series_type);
 

@@ -47,7 +47,7 @@ IAvapiResponse_TIME_SERIES_MONTHLY_ADJUSTED Query(string symbol,
 
 ```
 
-IAvapiResponse_TIME_SERIES_MONTHLY_ADJUSTED Query(string symbol,
+IAvapiResponse_TIME_SERIES_MONTHLY_ADJUSTED QueryPrimitive(string symbol,
 		string datatype [OPTIONAL]);
 
 ```  
@@ -58,7 +58,7 @@ To perform an TIME_SERIES_MONTHLY_ADJUSTED asynchronous request you have 2 optio
 
 ```
 
-async Task<IAvapiResponse_TIME_SERIES_MONTHLY_ADJUSTED> Query(string symbol,
+async Task<IAvapiResponse_TIME_SERIES_MONTHLY_ADJUSTED> QueryAsync(string symbol,
 		TIME_SERIES_MONTHLY_ADJUSTED_datatype datatype [OPTIONAL]);
 
 ```  
@@ -67,7 +67,7 @@ async Task<IAvapiResponse_TIME_SERIES_MONTHLY_ADJUSTED> Query(string symbol,
 
 ```
 
-async Task<IAvapiResponse_TIME_SERIES_MONTHLY_ADJUSTED> Query(string symbol,
+async Task<IAvapiResponse_TIME_SERIES_MONTHLY_ADJUSTED> QueryAsync(string symbol,
 		string datatype [OPTIONAL]);
 
 ```  

@@ -48,7 +48,7 @@ IAvapiResponse_HT_DCPHASE Query(string symbol,
 
 ```
 
-IAvapiResponse_HT_DCPHASE Query(string symbol,
+IAvapiResponse_HT_DCPHASE QueryPrimitive(string symbol,
 		string interval,
 		string series_type);
 
@@ -60,7 +60,7 @@ To perform an HT_DCPHASE asynchronous request you have 2 options:
 
 ```
 
-async Task<IAvapiResponse_HT_DCPHASE> Query(string symbol,
+async Task<IAvapiResponse_HT_DCPHASE> QueryAsync(string symbol,
 		HT_DCPHASE_interval interval,
 		HT_DCPHASE_series_type series_type);
 
@@ -70,7 +70,7 @@ async Task<IAvapiResponse_HT_DCPHASE> Query(string symbol,
 
 ```
 
-async Task<IAvapiResponse_HT_DCPHASE> Query(string symbol,
+async Task<IAvapiResponse_HT_DCPHASE> QueryAsync(string symbol,
 		string interval,
 		string series_type);
 

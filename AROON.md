@@ -48,7 +48,7 @@ IAvapiResponse_AROON Query(string symbol,
 
 ```
 
-IAvapiResponse_AROON Query(string symbol,
+IAvapiResponse_AROON QueryPrimitive(string symbol,
 		string interval,
 		string time_period);
 
@@ -60,7 +60,7 @@ To perform an AROON asynchronous request you have 2 options:
 
 ```
 
-async Task<IAvapiResponse_AROON> Query(string symbol,
+async Task<IAvapiResponse_AROON> QueryAsync(string symbol,
 		AROON_interval interval,
 		int time_period);
 
@@ -70,7 +70,7 @@ async Task<IAvapiResponse_AROON> Query(string symbol,
 
 ```
 
-async Task<IAvapiResponse_AROON> Query(string symbol,
+async Task<IAvapiResponse_AROON> QueryAsync(string symbol,
 		string interval,
 		string time_period);
 

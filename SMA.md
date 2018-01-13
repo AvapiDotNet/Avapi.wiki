@@ -49,7 +49,7 @@ IAvapiResponse_SMA Query(string symbol,
 
 ```
 
-IAvapiResponse_SMA Query(string symbol,
+IAvapiResponse_SMA QueryPrimitive(string symbol,
 		string interval,
 		string time_period,
 		string series_type);
@@ -62,7 +62,7 @@ To perform an SMA asynchronous request you have 2 options:
 
 ```
 
-async Task<IAvapiResponse_SMA> Query(string symbol,
+async Task<IAvapiResponse_SMA> QueryAsync(string symbol,
 		SMA_interval interval,
 		int time_period,
 		SMA_series_type series_type);
@@ -73,7 +73,7 @@ async Task<IAvapiResponse_SMA> Query(string symbol,
 
 ```
 
-async Task<IAvapiResponse_SMA> Query(string symbol,
+async Task<IAvapiResponse_SMA> QueryAsync(string symbol,
 		string interval,
 		string time_period,
 		string series_type);

@@ -49,7 +49,7 @@ IAvapiResponse_EMA Query(string symbol,
 
 ```
 
-IAvapiResponse_EMA Query(string symbol,
+IAvapiResponse_EMA QueryPrimitive(string symbol,
 		string interval,
 		string time_period,
 		string series_type);
@@ -62,7 +62,7 @@ To perform an EMA asynchronous request you have 2 options:
 
 ```
 
-async Task<IAvapiResponse_EMA> Query(string symbol,
+async Task<IAvapiResponse_EMA> QueryAsync(string symbol,
 		EMA_interval interval,
 		int time_period,
 		EMA_series_type series_type);
@@ -73,7 +73,7 @@ async Task<IAvapiResponse_EMA> Query(string symbol,
 
 ```
 
-async Task<IAvapiResponse_EMA> Query(string symbol,
+async Task<IAvapiResponse_EMA> QueryAsync(string symbol,
 		string interval,
 		string time_period,
 		string series_type);

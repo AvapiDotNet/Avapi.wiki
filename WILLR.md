@@ -48,7 +48,7 @@ IAvapiResponse_WILLR Query(string symbol,
 
 ```
 
-IAvapiResponse_WILLR Query(string symbol,
+IAvapiResponse_WILLR QueryPrimitive(string symbol,
 		string interval,
 		string time_period);
 
@@ -60,7 +60,7 @@ To perform an WILLR asynchronous request you have 2 options:
 
 ```
 
-async Task<IAvapiResponse_WILLR> Query(string symbol,
+async Task<IAvapiResponse_WILLR> QueryAsync(string symbol,
 		WILLR_interval interval,
 		int time_period);
 
@@ -70,7 +70,7 @@ async Task<IAvapiResponse_WILLR> Query(string symbol,
 
 ```
 
-async Task<IAvapiResponse_WILLR> Query(string symbol,
+async Task<IAvapiResponse_WILLR> QueryAsync(string symbol,
 		string interval,
 		string time_period);
 

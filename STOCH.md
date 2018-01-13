@@ -52,7 +52,7 @@ IAvapiResponse_STOCH Query(string symbol,
 
 ```
 
-IAvapiResponse_STOCH Query(string symbol,
+IAvapiResponse_STOCH QueryPrimitive(string symbol,
 		string interval,
 		string fastkperiod [OPTIONAL],
 		string slowkperiod [OPTIONAL],
@@ -68,7 +68,7 @@ To perform an STOCH asynchronous request you have 2 options:
 
 ```
 
-async Task<IAvapiResponse_STOCH> Query(string symbol,
+async Task<IAvapiResponse_STOCH> QueryAsync(string symbol,
 		STOCH_interval interval,
 		int fastkperiod [OPTIONAL],
 		int slowkperiod [OPTIONAL],
@@ -82,7 +82,7 @@ async Task<IAvapiResponse_STOCH> Query(string symbol,
 
 ```
 
-async Task<IAvapiResponse_STOCH> Query(string symbol,
+async Task<IAvapiResponse_STOCH> QueryAsync(string symbol,
 		string interval,
 		string fastkperiod [OPTIONAL],
 		string slowkperiod [OPTIONAL],

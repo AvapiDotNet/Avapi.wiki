@@ -47,7 +47,7 @@ IAvapiResponse_CURRENCY_EXCHANGE_RATE Query(string from_currency,
 
 ```
 
-IAvapiResponse_CURRENCY_EXCHANGE_RATE Query(string from_currency,
+IAvapiResponse_CURRENCY_EXCHANGE_RATE QueryPrimitive(string from_currency,
 		string to_currency);
 
 ```  
@@ -58,7 +58,7 @@ To perform an CURRENCY_EXCHANGE_RATE asynchronous request you have 2 options:
 
 ```
 
-async Task<IAvapiResponse_CURRENCY_EXCHANGE_RATE> Query(string from_currency,
+async Task<IAvapiResponse_CURRENCY_EXCHANGE_RATE> QueryAsync(string from_currency,
 		string to_currency);
 
 ```  
@@ -67,7 +67,7 @@ async Task<IAvapiResponse_CURRENCY_EXCHANGE_RATE> Query(string from_currency,
 
 ```
 
-async Task<IAvapiResponse_CURRENCY_EXCHANGE_RATE> Query(string from_currency,
+async Task<IAvapiResponse_CURRENCY_EXCHANGE_RATE> QueryAsync(string from_currency,
 		string to_currency);
 
 ```  

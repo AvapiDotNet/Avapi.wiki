@@ -51,7 +51,7 @@ IAvapiResponse_APO Query(string symbol,
 
 ```
 
-IAvapiResponse_APO Query(string symbol,
+IAvapiResponse_APO QueryPrimitive(string symbol,
 		string interval,
 		string series_type,
 		string fastperiod [OPTIONAL],
@@ -66,7 +66,7 @@ To perform an APO asynchronous request you have 2 options:
 
 ```
 
-async Task<IAvapiResponse_APO> Query(string symbol,
+async Task<IAvapiResponse_APO> QueryAsync(string symbol,
 		APO_interval interval,
 		APO_series_type series_type,
 		int fastperiod [OPTIONAL],
@@ -79,7 +79,7 @@ async Task<IAvapiResponse_APO> Query(string symbol,
 
 ```
 
-async Task<IAvapiResponse_APO> Query(string symbol,
+async Task<IAvapiResponse_APO> QueryAsync(string symbol,
 		string interval,
 		string series_type,
 		string fastperiod [OPTIONAL],

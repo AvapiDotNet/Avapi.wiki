@@ -50,7 +50,7 @@ IAvapiResponse_STOCHF Query(string symbol,
 
 ```
 
-IAvapiResponse_STOCHF Query(string symbol,
+IAvapiResponse_STOCHF QueryPrimitive(string symbol,
 		string interval,
 		string fastkperiod [OPTIONAL],
 		string fastdperiod [OPTIONAL],
@@ -64,7 +64,7 @@ To perform an STOCHF asynchronous request you have 2 options:
 
 ```
 
-async Task<IAvapiResponse_STOCHF> Query(string symbol,
+async Task<IAvapiResponse_STOCHF> QueryAsync(string symbol,
 		STOCHF_interval interval,
 		int fastkperiod [OPTIONAL],
 		int fastdperiod [OPTIONAL],
@@ -76,7 +76,7 @@ async Task<IAvapiResponse_STOCHF> Query(string symbol,
 
 ```
 
-async Task<IAvapiResponse_STOCHF> Query(string symbol,
+async Task<IAvapiResponse_STOCHF> QueryAsync(string symbol,
 		string interval,
 		string fastkperiod [OPTIONAL],
 		string fastdperiod [OPTIONAL],

@@ -54,7 +54,7 @@ IAvapiResponse_MACDEXT Query(string symbol,
 
 ```
 
-IAvapiResponse_MACDEXT Query(string symbol,
+IAvapiResponse_MACDEXT QueryPrimitive(string symbol,
 		string interval,
 		string series_type,
 		string fastperiod [OPTIONAL],
@@ -72,7 +72,7 @@ To perform an MACDEXT asynchronous request you have 2 options:
 
 ```
 
-async Task<IAvapiResponse_MACDEXT> Query(string symbol,
+async Task<IAvapiResponse_MACDEXT> QueryAsync(string symbol,
 		MACDEXT_interval interval,
 		MACDEXT_series_type series_type,
 		int fastperiod [OPTIONAL],
@@ -88,7 +88,7 @@ async Task<IAvapiResponse_MACDEXT> Query(string symbol,
 
 ```
 
-async Task<IAvapiResponse_MACDEXT> Query(string symbol,
+async Task<IAvapiResponse_MACDEXT> QueryAsync(string symbol,
 		string interval,
 		string series_type,
 		string fastperiod [OPTIONAL],

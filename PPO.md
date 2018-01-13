@@ -51,7 +51,7 @@ IAvapiResponse_PPO Query(string symbol,
 
 ```
 
-IAvapiResponse_PPO Query(string symbol,
+IAvapiResponse_PPO QueryPrimitive(string symbol,
 		string interval,
 		string series_type,
 		string fastperiod [OPTIONAL],
@@ -66,7 +66,7 @@ To perform an PPO asynchronous request you have 2 options:
 
 ```
 
-async Task<IAvapiResponse_PPO> Query(string symbol,
+async Task<IAvapiResponse_PPO> QueryAsync(string symbol,
 		PPO_interval interval,
 		PPO_series_type series_type,
 		int fastperiod [OPTIONAL],
@@ -79,7 +79,7 @@ async Task<IAvapiResponse_PPO> Query(string symbol,
 
 ```
 
-async Task<IAvapiResponse_PPO> Query(string symbol,
+async Task<IAvapiResponse_PPO> QueryAsync(string symbol,
 		string interval,
 		string series_type,
 		string fastperiod [OPTIONAL],

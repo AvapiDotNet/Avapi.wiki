@@ -49,7 +49,7 @@ IAvapiResponse_DEMA Query(string symbol,
 
 ```
 
-IAvapiResponse_DEMA Query(string symbol,
+IAvapiResponse_DEMA QueryPrimitive(string symbol,
 		string interval,
 		string time_period,
 		string series_type);
@@ -62,7 +62,7 @@ To perform an DEMA asynchronous request you have 2 options:
 
 ```
 
-async Task<IAvapiResponse_DEMA> Query(string symbol,
+async Task<IAvapiResponse_DEMA> QueryAsync(string symbol,
 		DEMA_interval interval,
 		int time_period,
 		DEMA_series_type series_type);
@@ -73,7 +73,7 @@ async Task<IAvapiResponse_DEMA> Query(string symbol,
 
 ```
 
-async Task<IAvapiResponse_DEMA> Query(string symbol,
+async Task<IAvapiResponse_DEMA> QueryAsync(string symbol,
 		string interval,
 		string time_period,
 		string series_type);

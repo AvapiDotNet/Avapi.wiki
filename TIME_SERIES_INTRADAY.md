@@ -50,7 +50,7 @@ IAvapiResponse_TIME_SERIES_INTRADAY Query(string symbol,
 
 ```
 
-IAvapiResponse_TIME_SERIES_INTRADAY Query(string symbol,
+IAvapiResponse_TIME_SERIES_INTRADAY QueryPrimitive(string symbol,
 		string interval,
 		string outputsize [OPTIONAL],
 		string datatype [OPTIONAL]);
@@ -63,7 +63,7 @@ To perform an TIME_SERIES_INTRADAY asynchronous request you have 2 options:
 
 ```
 
-async Task<IAvapiResponse_TIME_SERIES_INTRADAY> Query(string symbol,
+async Task<IAvapiResponse_TIME_SERIES_INTRADAY> QueryAsync(string symbol,
 		TIME_SERIES_INTRADAY_interval interval,
 		TIME_SERIES_INTRADAY_outputsize outputsize [OPTIONAL],
 		TIME_SERIES_INTRADAY_datatype datatype [OPTIONAL]);
@@ -74,7 +74,7 @@ async Task<IAvapiResponse_TIME_SERIES_INTRADAY> Query(string symbol,
 
 ```
 
-async Task<IAvapiResponse_TIME_SERIES_INTRADAY> Query(string symbol,
+async Task<IAvapiResponse_TIME_SERIES_INTRADAY> QueryAsync(string symbol,
 		string interval,
 		string outputsize [OPTIONAL],
 		string datatype [OPTIONAL]);

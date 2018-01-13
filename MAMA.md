@@ -50,7 +50,7 @@ IAvapiResponse_MAMA Query(string symbol,
 
 ```
 
-IAvapiResponse_MAMA Query(string symbol,
+IAvapiResponse_MAMA QueryPrimitive(string symbol,
 		string interval,
 		string series_type,
 		string fastlimit [OPTIONAL],
@@ -64,7 +64,7 @@ To perform an MAMA asynchronous request you have 2 options:
 
 ```
 
-async Task<IAvapiResponse_MAMA> Query(string symbol,
+async Task<IAvapiResponse_MAMA> QueryAsync(string symbol,
 		MAMA_interval interval,
 		MAMA_series_type series_type,
 		float fastlimit [OPTIONAL],
@@ -76,7 +76,7 @@ async Task<IAvapiResponse_MAMA> Query(string symbol,
 
 ```
 
-async Task<IAvapiResponse_MAMA> Query(string symbol,
+async Task<IAvapiResponse_MAMA> QueryAsync(string symbol,
 		string interval,
 		string series_type,
 		string fastlimit [OPTIONAL],

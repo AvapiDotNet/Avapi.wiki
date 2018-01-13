@@ -48,7 +48,7 @@ IAvapiResponse_MIDPRICE Query(string symbol,
 
 ```
 
-IAvapiResponse_MIDPRICE Query(string symbol,
+IAvapiResponse_MIDPRICE QueryPrimitive(string symbol,
 		string interval,
 		string time_period);
 
@@ -60,7 +60,7 @@ To perform an MIDPRICE asynchronous request you have 2 options:
 
 ```
 
-async Task<IAvapiResponse_MIDPRICE> Query(string symbol,
+async Task<IAvapiResponse_MIDPRICE> QueryAsync(string symbol,
 		MIDPRICE_interval interval,
 		int time_period);
 
@@ -70,7 +70,7 @@ async Task<IAvapiResponse_MIDPRICE> Query(string symbol,
 
 ```
 
-async Task<IAvapiResponse_MIDPRICE> Query(string symbol,
+async Task<IAvapiResponse_MIDPRICE> QueryAsync(string symbol,
 		string interval,
 		string time_period);
 

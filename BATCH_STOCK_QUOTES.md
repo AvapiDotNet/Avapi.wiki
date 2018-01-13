@@ -47,7 +47,7 @@ IAvapiResponse_BATCH_STOCK_QUOTES Query(string symbols,
 
 ```
 
-IAvapiResponse_BATCH_STOCK_QUOTES Query(string symbols,
+IAvapiResponse_BATCH_STOCK_QUOTES QueryPrimitive(string symbols,
 		string datatype [OPTIONAL]);
 
 ```  
@@ -58,7 +58,7 @@ To perform an BATCH_STOCK_QUOTES asynchronous request you have 2 options:
 
 ```
 
-async Task<IAvapiResponse_BATCH_STOCK_QUOTES> Query(string symbols,
+async Task<IAvapiResponse_BATCH_STOCK_QUOTES> QueryAsync(string symbols,
 		BATCH_STOCK_QUOTES_datatype datatype [OPTIONAL]);
 
 ```  
@@ -67,7 +67,7 @@ async Task<IAvapiResponse_BATCH_STOCK_QUOTES> Query(string symbols,
 
 ```
 
-async Task<IAvapiResponse_BATCH_STOCK_QUOTES> Query(string symbols,
+async Task<IAvapiResponse_BATCH_STOCK_QUOTES> QueryAsync(string symbols,
 		string datatype [OPTIONAL]);
 
 ```  

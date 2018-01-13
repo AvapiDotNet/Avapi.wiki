@@ -49,7 +49,7 @@ IAvapiResponse_MIDPOINT Query(string symbol,
 
 ```
 
-IAvapiResponse_MIDPOINT Query(string symbol,
+IAvapiResponse_MIDPOINT QueryPrimitive(string symbol,
 		string interval,
 		string time_period,
 		string series_type);
@@ -62,7 +62,7 @@ To perform an MIDPOINT asynchronous request you have 2 options:
 
 ```
 
-async Task<IAvapiResponse_MIDPOINT> Query(string symbol,
+async Task<IAvapiResponse_MIDPOINT> QueryAsync(string symbol,
 		MIDPOINT_interval interval,
 		int time_period,
 		MIDPOINT_series_type series_type);
@@ -73,7 +73,7 @@ async Task<IAvapiResponse_MIDPOINT> Query(string symbol,
 
 ```
 
-async Task<IAvapiResponse_MIDPOINT> Query(string symbol,
+async Task<IAvapiResponse_MIDPOINT> QueryAsync(string symbol,
 		string interval,
 		string time_period,
 		string series_type);

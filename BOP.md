@@ -47,7 +47,7 @@ IAvapiResponse_BOP Query(string symbol,
 
 ```
 
-IAvapiResponse_BOP Query(string symbol,
+IAvapiResponse_BOP QueryPrimitive(string symbol,
 		string interval);
 
 ```  
@@ -58,7 +58,7 @@ To perform an BOP asynchronous request you have 2 options:
 
 ```
 
-async Task<IAvapiResponse_BOP> Query(string symbol,
+async Task<IAvapiResponse_BOP> QueryAsync(string symbol,
 		BOP_interval interval);
 
 ```  
@@ -67,7 +67,7 @@ async Task<IAvapiResponse_BOP> Query(string symbol,
 
 ```
 
-async Task<IAvapiResponse_BOP> Query(string symbol,
+async Task<IAvapiResponse_BOP> QueryAsync(string symbol,
 		string interval);
 
 ```  
