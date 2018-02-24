@@ -38,8 +38,7 @@ To perform a TIME_SERIES_WEEKLY request you have 2 options:
 
 ```
 
-IAvapiResponse_TIME_SERIES_WEEKLY Query(string symbol,
-		TIME_SERIES_WEEKLY_datatype datatype [OPTIONAL]);
+IAvapiResponse_TIME_SERIES_WEEKLY Query(string symbol);
 
 ```  
 
@@ -47,8 +46,7 @@ IAvapiResponse_TIME_SERIES_WEEKLY Query(string symbol,
 
 ```
 
-IAvapiResponse_TIME_SERIES_WEEKLY QueryPrimitive(string symbol,
-		string datatype [OPTIONAL]);
+IAvapiResponse_TIME_SERIES_WEEKLY QueryPrimitive(string symbol);
 
 ```  
 
@@ -58,8 +56,7 @@ To perform an TIME_SERIES_WEEKLY asynchronous request you have 2 options:
 
 ```
 
-async Task<IAvapiResponse_TIME_SERIES_WEEKLY> QueryAsync(string symbol,
-		TIME_SERIES_WEEKLY_datatype datatype [OPTIONAL]);
+async Task<IAvapiResponse_TIME_SERIES_WEEKLY> QueryAsync(string symbol);
 
 ```  
 
@@ -67,34 +64,20 @@ async Task<IAvapiResponse_TIME_SERIES_WEEKLY> QueryAsync(string symbol,
 
 ```
 
-async Task<IAvapiResponse_TIME_SERIES_WEEKLY> QueryAsync(string symbol,
-		string datatype [OPTIONAL]);
+async Task<IAvapiResponse_TIME_SERIES_WEEKLY> QueryAsync(string symbol);
 
 ```  
 
 ### Parameters
 The parameters below are needed to perform the TIME_SERIES_WEEKLY request.  
 * **symbol**: The name of the equity
-* **datatype [OPTIONAL]**: It is a optional value; json and csv are accepted with the following specifications: json returns the weekly time series in JSON format; csv returns the time series as a CSV (comma separated value) file.
 
 Please notice that the info above are copied from the official alphavantage documentation, that you can find [here](https://www.alphavantage.co/documentation/).  
 
 ***
 ## The request with constants
 The request with constants implies the use of different enums:
-* **TIME_SERIES_WEEKLY_datatype**
 
-**TIME_SERIES_WEEKLY_datatype**: It is a optional value; json and csv are accepted with the following specifications: json returns the weekly time series in JSON format; csv returns the time series as a CSV (comma separated value) file.
-```  
-
-public enum TIME_SERIES_WEEKLY_datatype
-{
-	none,
-	json,
-	csv
-}
-
-```  
   
 
 ***
@@ -147,8 +130,7 @@ namespace Avapi
             // Perform the TIME_SERIES_WEEKLY request and get the result
             IAvapiResponse_TIME_SERIES_WEEKLY time_series_weeklyResponse = 
             time_series_weekly.Query(
-                 "MSFT",
-                 Const_TIME_SERIES_WEEKLY.TIME_SERIES_WEEKLY_datatype.json);
+                 "MSFT");
 
             // Printout the results
             Console.WriteLine("******** RAW DATA TIME_SERIES_WEEKLY ********");
@@ -221,8 +203,7 @@ namespace WindowsFormsApp1
             // Perform the TIME_SERIES_WEEKLY request and get the result
             m_time_series_weeklyResponse = 
                 await m_time_series_weekly.QueryAsync(
-                     "MSFT",
-                     Const_TIME_SERIES_WEEKLY.TIME_SERIES_WEEKLY_datatype.json);
+                     "MSFT");
 
              // Show the results
             resultTextBox.AppendText("******** RAW DATA TIME_SERIES_WEEKLY ********" + "\n");

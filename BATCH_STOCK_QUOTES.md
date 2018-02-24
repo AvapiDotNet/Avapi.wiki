@@ -38,8 +38,7 @@ To perform a BATCH_STOCK_QUOTES request you have 2 options:
 
 ```
 
-IAvapiResponse_BATCH_STOCK_QUOTES Query(string symbols,
-		BATCH_STOCK_QUOTES_datatype datatype [OPTIONAL]);
+IAvapiResponse_BATCH_STOCK_QUOTES Query(string symbols);
 
 ```  
 
@@ -47,8 +46,7 @@ IAvapiResponse_BATCH_STOCK_QUOTES Query(string symbols,
 
 ```
 
-IAvapiResponse_BATCH_STOCK_QUOTES QueryPrimitive(string symbols,
-		string datatype [OPTIONAL]);
+IAvapiResponse_BATCH_STOCK_QUOTES QueryPrimitive(string symbols);
 
 ```  
 
@@ -58,8 +56,7 @@ To perform an BATCH_STOCK_QUOTES asynchronous request you have 2 options:
 
 ```
 
-async Task<IAvapiResponse_BATCH_STOCK_QUOTES> QueryAsync(string symbols,
-		BATCH_STOCK_QUOTES_datatype datatype [OPTIONAL]);
+async Task<IAvapiResponse_BATCH_STOCK_QUOTES> QueryAsync(string symbols);
 
 ```  
 
@@ -67,34 +64,20 @@ async Task<IAvapiResponse_BATCH_STOCK_QUOTES> QueryAsync(string symbols,
 
 ```
 
-async Task<IAvapiResponse_BATCH_STOCK_QUOTES> QueryAsync(string symbols,
-		string datatype [OPTIONAL]);
+async Task<IAvapiResponse_BATCH_STOCK_QUOTES> QueryAsync(string symbols);
 
 ```  
 
 ### Parameters
 The parameters below are needed to perform the BATCH_STOCK_QUOTES request.  
 * **symbols**: The name of the equities
-* **datatype [OPTIONAL]**: It is a optional value; json and csv are accepted with the following specifications: json returns the monthly time series in JSON format; csv returns the time series as a CSV (comma separated value) file.
 
 Please notice that the info above are copied from the official alphavantage documentation, that you can find [here](https://www.alphavantage.co/documentation/).  
 
 ***
 ## The request with constants
 The request with constants implies the use of different enums:
-* **BATCH_STOCK_QUOTES_datatype**
 
-**BATCH_STOCK_QUOTES_datatype**: It is a optional value; json and csv are accepted with the following specifications: json returns the monthly time series in JSON format; csv returns the time series as a CSV (comma separated value) file.
-```  
-
-public enum BATCH_STOCK_QUOTES_datatype
-{
-	none,
-	json,
-	csv
-}
-
-```  
   
 
 ***

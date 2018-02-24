@@ -41,8 +41,7 @@ To perform a TIME_SERIES_INTRADAY request you have 2 options:
 
 IAvapiResponse_TIME_SERIES_INTRADAY Query(string symbol,
 		TIME_SERIES_INTRADAY_interval interval,
-		TIME_SERIES_INTRADAY_outputsize outputsize [OPTIONAL],
-		TIME_SERIES_INTRADAY_datatype datatype [OPTIONAL]);
+		TIME_SERIES_INTRADAY_outputsize outputsize [OPTIONAL]);
 
 ```  
 
@@ -52,8 +51,7 @@ IAvapiResponse_TIME_SERIES_INTRADAY Query(string symbol,
 
 IAvapiResponse_TIME_SERIES_INTRADAY QueryPrimitive(string symbol,
 		string interval,
-		string outputsize [OPTIONAL],
-		string datatype [OPTIONAL]);
+		string outputsize [OPTIONAL]);
 
 ```  
 
@@ -65,8 +63,7 @@ To perform an TIME_SERIES_INTRADAY asynchronous request you have 2 options:
 
 async Task<IAvapiResponse_TIME_SERIES_INTRADAY> QueryAsync(string symbol,
 		TIME_SERIES_INTRADAY_interval interval,
-		TIME_SERIES_INTRADAY_outputsize outputsize [OPTIONAL],
-		TIME_SERIES_INTRADAY_datatype datatype [OPTIONAL]);
+		TIME_SERIES_INTRADAY_outputsize outputsize [OPTIONAL]);
 
 ```  
 
@@ -76,8 +73,7 @@ async Task<IAvapiResponse_TIME_SERIES_INTRADAY> QueryAsync(string symbol,
 
 async Task<IAvapiResponse_TIME_SERIES_INTRADAY> QueryAsync(string symbol,
 		string interval,
-		string outputsize [OPTIONAL],
-		string datatype [OPTIONAL]);
+		string outputsize [OPTIONAL]);
 
 ```  
 
@@ -86,7 +82,6 @@ The parameters below are needed to perform the TIME_SERIES_INTRADAY request.
 * **symbol**: The name of the equity
 * **interval**: The time interval between two consecutive data points in the time series.
 * **outputsize [OPTIONAL]**: It is a optional value; compact and full are accepted with the following specifications: compact returns only the latest 100 data points in the intraday time series; full returns the full-length intraday time series. The "compact" option is recommended if you would like to reduce the data size of each API call.
-* **datatype [OPTIONAL]**: It is a optional value; json and csv are accepted with the following specifications: json returns the intraday time series in JSON format; csv returns the time series as a CSV (comma separated value) file.
 
 Please notice that the info above are copied from the official alphavantage documentation, that you can find [here](https://www.alphavantage.co/documentation/).  
 
@@ -95,7 +90,6 @@ Please notice that the info above are copied from the official alphavantage docu
 The request with constants implies the use of different enums:
 * **TIME_SERIES_INTRADAY_interval**
 * **TIME_SERIES_INTRADAY_outputsize**
-* **TIME_SERIES_INTRADAY_datatype**
 
 **TIME_SERIES_INTRADAY_interval**: The time interval between two consecutive data points in the time series.
 ```  
@@ -119,17 +113,6 @@ public enum TIME_SERIES_INTRADAY_outputsize
 	none,
 	compact,
 	full
-}
-
-```  
-**TIME_SERIES_INTRADAY_datatype**: It is a optional value; json and csv are accepted with the following specifications: json returns the intraday time series in JSON format; csv returns the time series as a CSV (comma separated value) file.
-```  
-
-public enum TIME_SERIES_INTRADAY_datatype
-{
-	none,
-	json,
-	csv
 }
 
 ```  
@@ -187,8 +170,7 @@ namespace Avapi
             time_series_intraday.Query(
                  "MSFT",
                  Const_TIME_SERIES_INTRADAY.TIME_SERIES_INTRADAY_interval.n_1min,
-                 Const_TIME_SERIES_INTRADAY.TIME_SERIES_INTRADAY_outputsize.compact,
-                 Const_TIME_SERIES_INTRADAY.TIME_SERIES_INTRADAY_datatype.json);
+                 Const_TIME_SERIES_INTRADAY.TIME_SERIES_INTRADAY_outputsize.compact);
 
             // Printout the results
             Console.WriteLine("******** RAW DATA TIME_SERIES_INTRADAY ********");
@@ -265,8 +247,7 @@ namespace WindowsFormsApp1
                 await m_time_series_intraday.QueryAsync(
                      "MSFT",
                      Const_TIME_SERIES_INTRADAY.TIME_SERIES_INTRADAY_interval.n_1min,
-                     Const_TIME_SERIES_INTRADAY.TIME_SERIES_INTRADAY_outputsize.compact,
-                     Const_TIME_SERIES_INTRADAY.TIME_SERIES_INTRADAY_datatype.json);
+                     Const_TIME_SERIES_INTRADAY.TIME_SERIES_INTRADAY_outputsize.compact);
 
              // Show the results
             resultTextBox.AppendText("******** RAW DATA TIME_SERIES_INTRADAY ********" + "\n");

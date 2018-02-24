@@ -40,8 +40,7 @@ To perform a DIGITAL_CURRENCY_WEEKLY request you have 2 options:
 ```
 
 IAvapiResponse_DIGITAL_CURRENCY_WEEKLY Query(string symbol,
-		string market,
-		DIGITAL_CURRENCY_WEEKLY_datatype datatype [OPTIONAL]);
+		string market);
 
 ```  
 
@@ -50,8 +49,7 @@ IAvapiResponse_DIGITAL_CURRENCY_WEEKLY Query(string symbol,
 ```
 
 IAvapiResponse_DIGITAL_CURRENCY_WEEKLY QueryPrimitive(string symbol,
-		string market,
-		string datatype [OPTIONAL]);
+		string market);
 
 ```  
 
@@ -62,8 +60,7 @@ To perform an DIGITAL_CURRENCY_WEEKLY asynchronous request you have 2 options:
 ```
 
 async Task<IAvapiResponse_DIGITAL_CURRENCY_WEEKLY> QueryAsync(string symbol,
-		string market,
-		DIGITAL_CURRENCY_WEEKLY_datatype datatype [OPTIONAL]);
+		string market);
 
 ```  
 
@@ -72,8 +69,7 @@ async Task<IAvapiResponse_DIGITAL_CURRENCY_WEEKLY> QueryAsync(string symbol,
 ```
 
 async Task<IAvapiResponse_DIGITAL_CURRENCY_WEEKLY> QueryAsync(string symbol,
-		string market,
-		string datatype [OPTIONAL]);
+		string market);
 
 ```  
 
@@ -81,26 +77,13 @@ async Task<IAvapiResponse_DIGITAL_CURRENCY_WEEKLY> QueryAsync(string symbol,
 The parameters below are needed to perform the DIGITAL_CURRENCY_WEEKLY request.  
 * **symbol**: The digital/crypto currency of your choice
 * **market**: The exchange market of your choice
-* **datatype [OPTIONAL]**: It is a optional value; json and csv are accepted with the following specifications: json returns the weekly time series in JSON format; csv returns the time series as a CSV (comma separated value) file.
 
 Please notice that the info above are copied from the official alphavantage documentation, that you can find [here](https://www.alphavantage.co/documentation/).  
 
 ***
 ## The request with constants
 The request with constants implies the use of different enums:
-* **DIGITAL_CURRENCY_WEEKLY_datatype**
 
-**DIGITAL_CURRENCY_WEEKLY_datatype**: It is a optional value; json and csv are accepted with the following specifications: json returns the weekly time series in JSON format; csv returns the time series as a CSV (comma separated value) file.
-```  
-
-public enum DIGITAL_CURRENCY_WEEKLY_datatype
-{
-	none,
-	json,
-	csv
-}
-
-```  
   
 
 ***
@@ -154,8 +137,7 @@ namespace Avapi
             IAvapiResponse_DIGITAL_CURRENCY_WEEKLY digital_currency_weeklyResponse = 
             digital_currency_weekly.Query(
                  "MSFT",
-                 null,
-                 Const_DIGITAL_CURRENCY_WEEKLY.DIGITAL_CURRENCY_WEEKLY_datatype.json);
+                 null);
 
             // Printout the results
             Console.WriteLine("******** RAW DATA DIGITAL_CURRENCY_WEEKLY ********");
@@ -237,8 +219,7 @@ namespace WindowsFormsApp1
             m_digital_currency_weeklyResponse = 
                 await m_digital_currency_weekly.QueryAsync(
                      "MSFT",
-                     null,
-                     Const_DIGITAL_CURRENCY_WEEKLY.DIGITAL_CURRENCY_WEEKLY_datatype.json);
+                     null);
 
              // Show the results
             resultTextBox.AppendText("******** RAW DATA DIGITAL_CURRENCY_WEEKLY ********" + "\n");

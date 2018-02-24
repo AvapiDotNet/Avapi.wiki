@@ -39,8 +39,7 @@ To perform a TIME_SERIES_DAILY request you have 2 options:
 ```
 
 IAvapiResponse_TIME_SERIES_DAILY Query(string symbol,
-		TIME_SERIES_DAILY_outputsize outputsize [OPTIONAL],
-		TIME_SERIES_DAILY_datatype datatype [OPTIONAL]);
+		TIME_SERIES_DAILY_outputsize outputsize [OPTIONAL]);
 
 ```  
 
@@ -49,8 +48,7 @@ IAvapiResponse_TIME_SERIES_DAILY Query(string symbol,
 ```
 
 IAvapiResponse_TIME_SERIES_DAILY QueryPrimitive(string symbol,
-		string outputsize [OPTIONAL],
-		string datatype [OPTIONAL]);
+		string outputsize [OPTIONAL]);
 
 ```  
 
@@ -61,8 +59,7 @@ To perform an TIME_SERIES_DAILY asynchronous request you have 2 options:
 ```
 
 async Task<IAvapiResponse_TIME_SERIES_DAILY> QueryAsync(string symbol,
-		TIME_SERIES_DAILY_outputsize outputsize [OPTIONAL],
-		TIME_SERIES_DAILY_datatype datatype [OPTIONAL]);
+		TIME_SERIES_DAILY_outputsize outputsize [OPTIONAL]);
 
 ```  
 
@@ -71,8 +68,7 @@ async Task<IAvapiResponse_TIME_SERIES_DAILY> QueryAsync(string symbol,
 ```
 
 async Task<IAvapiResponse_TIME_SERIES_DAILY> QueryAsync(string symbol,
-		string outputsize [OPTIONAL],
-		string datatype [OPTIONAL]);
+		string outputsize [OPTIONAL]);
 
 ```  
 
@@ -80,7 +76,6 @@ async Task<IAvapiResponse_TIME_SERIES_DAILY> QueryAsync(string symbol,
 The parameters below are needed to perform the TIME_SERIES_DAILY request.  
 * **symbol**: The name of the equity
 * **outputsize [OPTIONAL]**: It is a optional value; compact and full are accepted with the following specifications: compact returns only the latest data points; full returns the full-length time series of up to 20 years of historical data. The "compact" option is recommended if you would like to reduce the data size of each API call.
-* **datatype [OPTIONAL]**: It is a optional value; json and csv are accepted with the following specifications: json returns the daily time series in JSON format; csv returns the time series as a CSV (comma separated value) file.
 
 Please notice that the info above are copied from the official alphavantage documentation, that you can find [here](https://www.alphavantage.co/documentation/).  
 
@@ -88,7 +83,6 @@ Please notice that the info above are copied from the official alphavantage docu
 ## The request with constants
 The request with constants implies the use of different enums:
 * **TIME_SERIES_DAILY_outputsize**
-* **TIME_SERIES_DAILY_datatype**
 
 **TIME_SERIES_DAILY_outputsize**: It is a optional value; compact and full are accepted with the following specifications: compact returns only the latest data points; full returns the full-length time series of up to 20 years of historical data. The "compact" option is recommended if you would like to reduce the data size of each API call.
 ```  
@@ -98,17 +92,6 @@ public enum TIME_SERIES_DAILY_outputsize
 	none,
 	compact,
 	full
-}
-
-```  
-**TIME_SERIES_DAILY_datatype**: It is a optional value; json and csv are accepted with the following specifications: json returns the daily time series in JSON format; csv returns the time series as a CSV (comma separated value) file.
-```  
-
-public enum TIME_SERIES_DAILY_datatype
-{
-	none,
-	json,
-	csv
 }
 
 ```  
@@ -165,8 +148,7 @@ namespace Avapi
             IAvapiResponse_TIME_SERIES_DAILY time_series_dailyResponse = 
             time_series_daily.Query(
                  "MSFT",
-                 Const_TIME_SERIES_DAILY.TIME_SERIES_DAILY_outputsize.compact,
-                 Const_TIME_SERIES_DAILY.TIME_SERIES_DAILY_datatype.json);
+                 Const_TIME_SERIES_DAILY.TIME_SERIES_DAILY_outputsize.compact);
 
             // Printout the results
             Console.WriteLine("******** RAW DATA TIME_SERIES_DAILY ********");
@@ -241,8 +223,7 @@ namespace WindowsFormsApp1
             m_time_series_dailyResponse = 
                 await m_time_series_daily.QueryAsync(
                      "MSFT",
-                     Const_TIME_SERIES_DAILY.TIME_SERIES_DAILY_outputsize.compact,
-                     Const_TIME_SERIES_DAILY.TIME_SERIES_DAILY_datatype.json);
+                     Const_TIME_SERIES_DAILY.TIME_SERIES_DAILY_outputsize.compact);
 
              // Show the results
             resultTextBox.AppendText("******** RAW DATA TIME_SERIES_DAILY ********" + "\n");

@@ -40,8 +40,7 @@ To perform a DIGITAL_CURRENCY_MONTHLY request you have 2 options:
 ```
 
 IAvapiResponse_DIGITAL_CURRENCY_MONTHLY Query(string symbol,
-		string market,
-		DIGITAL_CURRENCY_MONTHLY_datatype datatype [OPTIONAL]);
+		string market);
 
 ```  
 
@@ -50,8 +49,7 @@ IAvapiResponse_DIGITAL_CURRENCY_MONTHLY Query(string symbol,
 ```
 
 IAvapiResponse_DIGITAL_CURRENCY_MONTHLY QueryPrimitive(string symbol,
-		string market,
-		string datatype [OPTIONAL]);
+		string market);
 
 ```  
 
@@ -62,8 +60,7 @@ To perform an DIGITAL_CURRENCY_MONTHLY asynchronous request you have 2 options:
 ```
 
 async Task<IAvapiResponse_DIGITAL_CURRENCY_MONTHLY> QueryAsync(string symbol,
-		string market,
-		DIGITAL_CURRENCY_MONTHLY_datatype datatype [OPTIONAL]);
+		string market);
 
 ```  
 
@@ -72,8 +69,7 @@ async Task<IAvapiResponse_DIGITAL_CURRENCY_MONTHLY> QueryAsync(string symbol,
 ```
 
 async Task<IAvapiResponse_DIGITAL_CURRENCY_MONTHLY> QueryAsync(string symbol,
-		string market,
-		string datatype [OPTIONAL]);
+		string market);
 
 ```  
 
@@ -81,26 +77,13 @@ async Task<IAvapiResponse_DIGITAL_CURRENCY_MONTHLY> QueryAsync(string symbol,
 The parameters below are needed to perform the DIGITAL_CURRENCY_MONTHLY request.  
 * **symbol**: The digital/crypto currency of your choice
 * **market**: The exchange market of your choice
-* **datatype [OPTIONAL]**: It is a optional value; json and csv are accepted with the following specifications: json returns the monthly time series in JSON format; csv returns the time series as a CSV (comma separated value) file.
 
 Please notice that the info above are copied from the official alphavantage documentation, that you can find [here](https://www.alphavantage.co/documentation/).  
 
 ***
 ## The request with constants
 The request with constants implies the use of different enums:
-* **DIGITAL_CURRENCY_MONTHLY_datatype**
 
-**DIGITAL_CURRENCY_MONTHLY_datatype**: It is a optional value; json and csv are accepted with the following specifications: json returns the monthly time series in JSON format; csv returns the time series as a CSV (comma separated value) file.
-```  
-
-public enum DIGITAL_CURRENCY_MONTHLY_datatype
-{
-	none,
-	json,
-	csv
-}
-
-```  
   
 
 ***
@@ -154,8 +137,7 @@ namespace Avapi
             IAvapiResponse_DIGITAL_CURRENCY_MONTHLY digital_currency_monthlyResponse = 
             digital_currency_monthly.Query(
                  "MSFT",
-                 null,
-                 Const_DIGITAL_CURRENCY_MONTHLY.DIGITAL_CURRENCY_MONTHLY_datatype.json);
+                 null);
 
             // Printout the results
             Console.WriteLine("******** RAW DATA DIGITAL_CURRENCY_MONTHLY ********");
@@ -237,8 +219,7 @@ namespace WindowsFormsApp1
             m_digital_currency_monthlyResponse = 
                 await m_digital_currency_monthly.QueryAsync(
                      "MSFT",
-                     null,
-                     Const_DIGITAL_CURRENCY_MONTHLY.DIGITAL_CURRENCY_MONTHLY_datatype.json);
+                     null);
 
              // Show the results
             resultTextBox.AppendText("******** RAW DATA DIGITAL_CURRENCY_MONTHLY ********" + "\n");
